@@ -340,6 +340,7 @@
   .pill:hover { border-color: var(--blue-base); }
   .pill[aria-pressed="true"] { border-color: var(--blue-base); background: var(--blue-light); color: #1225A8; font-weight: 600; }
   .fld.wide { grid-column: 1 / -1; }
+  .fld-closed { height: 44px; display: flex; align-items: center; font-size: 16px; color: var(--n-600); }
   .fld-help { margin-top: 4px; font-size: 12px; color: var(--label); }
   .cn-note { margin-top: 16px; }
   .cn-note textarea { width: 100%; min-height: 96px; padding: 12px; border: 1px solid #D4DCE8; border-radius: var(--r-md); background: var(--white);
@@ -837,9 +838,13 @@
       var opts = done ? [cur] : [cur].concat(nexts, [FINAL_NO]);
       var help = done ? 'This case is closed. You can still add a note.' : 'Statuses are updated in order. Next step: ' +
         nexts.map(function (m) { return esc(m) + (isOpt(m) ? ' (optional)' : ''); }).join(' or ') + '.';
-      var html = '<div class="fld"><label for="cn-f-status">Status <span class="req">*</span></label><select class="inp" id="cn-f-status">' +
-        opts.map(function (m) { return '<option value="' + esc(m) + '"' + (m === st ? ' selected' : '') + '>' + esc(m) + (m === cur ? ' (current)' : '') + '</option>'; }).join('') +
-        '</select><div class="fld-help">' + help + '</div></div>';
+      // "Update Status To": only the moves allowed from here; the stepper above shows where the case is
+      var html = done
+        ? '<div class="fld"><span class="fld-label">Update Status To</span><div class="fld-closed">This case is closed. You can still add a note.</div></div>'
+        : '<div class="fld"><label for="cn-f-status">Update Status To</label><select class="inp" id="cn-f-status">' +
+          '<option value="">Select next status</option>' +
+          nexts.concat([FINAL_NO]).map(function (m) { return '<option value="' + esc(m) + '"' + (changed && m === st ? ' selected' : '') + '>' + esc(m) + (isOpt(m) ? ' (optional)' : '') + '</option>'; }).join('') +
+          '</select></div>';
       if (changed) fieldsFor(st).forEach(function (f) {
         if (f.when && form[f.when[0]] !== f.when[1]) return;
         var id = 'cn-f-' + f.k, v = form[f.k] || '', lab = esc(f.label) + (f.req ? ' <span class="req">*</span>' : '');
@@ -869,7 +874,7 @@
     $('cn-submit').addEventListener('click', function () {
       // Never a disabled button: a message explains what is missing.
       var hint = $('cn-hint'), note = $('cn-note').value.trim(), missing = [], st = form.status || current(), changed = st !== current();
-      if (!changed && !note) { hint.textContent = 'Change the status or add a note before submitting.'; hint.hidden = false; return; }
+      if (!changed && !note) { hint.textContent = 'Choose the next status or add a note before submitting.'; hint.hidden = false; return; }
       if (changed) fieldsFor(st).forEach(function (f) { if (f.req && !form[f.k]) missing.push(f.label); });
       if (form.reason === 'Other' && !note) missing.push('a Note explaining the reason');
       if (missing.length) { hint.textContent = 'Please add: ' + missing.join(', ') + '.'; hint.hidden = false; return; }
