@@ -322,6 +322,14 @@
     .tile-info { grid-template-columns: 1fr 1fr; }
     .dash { grid-template-columns: 1fr; }
   }
+  /* Partner card: the other partner on this case (separate from the case data) */
+  .left-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .dash.stretch .left-col > .card:first-child { flex: 1; }
+  .overview-row.last { border-bottom: 0; padding-bottom: 0; }
+  .overview-row .value-md.plain { color: var(--n-800); font-weight: 400; }
+  .overview-row .value-md.none { color: var(--label); font-weight: 400; }
+  .overview-row .value-md.stop { color: #C00000; }
+  .partner-card .overview-row { row-gap: 16px; }
 </style>
 </head>
 <body>
@@ -441,12 +449,15 @@
         <div class="left-col">
         <div class="card">
           <h2>Case Overview</h2>
-          <div class="overview-row">
+          <div class="overview-row last">
             <div><div class="label-md">Target Home Price</div><div class="value-md">$325,000</div></div>
             <div><div class="label-md">Down Payment</div><div class="value-md">$12,000</div></div>
             <div><div class="label-md">Down Payment Assistance</div><div class="value-md">$10,000</div></div>
           </div>
-          <div class="overview-row loan-row" id="loan-row">
+        </div>
+        <div class="card partner-card">
+          <h2>Lender Details</h2>
+          <div class="overview-row last loan-row" id="loan-row">
             <div><div class="label-md">Lender Partner</div><div class="value-md">Stifel Bank &amp; Trust</div></div>
             <div><div class="label-md">Loan Status</div><div class="value-md" id="loan-status">--</div></div>
           </div>

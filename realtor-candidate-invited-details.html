@@ -407,6 +407,16 @@
   .orb.active { background: var(--white); border: 2px solid var(--success); box-shadow: 0 0 0 3px var(--success-bg); }
   .orb.pending { background: var(--n-200); color: var(--n-500); font-size: 11px; font-weight: 600; }
   .ms-row.pending .lbl { color: var(--n-400); } .ms-row.pending .dt { color: var(--n-300); }
+  .overview-row .value-md.plain { color: var(--n-800); font-weight: 400; }
+  .overview-row .value-md.none { color: var(--label); font-weight: 400; }
+  /* Partner card: the other partner on this case (separate from the case data) */
+  .left-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .dash.stretch .left-col > .card:first-child { flex: 1; }
+  .overview-row.last { border-bottom: 0; padding-bottom: 0; }
+  .overview-row .value-md.plain { color: var(--n-800); font-weight: 400; }
+  .overview-row .value-md.none { color: var(--label); font-weight: 400; }
+  .overview-row .value-md.stop { color: #C00000; }
+  .partner-card .overview-row { row-gap: 16px; }
 </style>
 </head>
 <body>
@@ -526,6 +536,7 @@
 
     <div class="tabpanel" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
     <div class="dash stretch">
+        <div class="left-col">
       <div class="card">
         <h2>Case Overview</h2>
         <div class="overview-row">
@@ -539,6 +550,11 @@
           <div class="d">Once the candidate graduates and agrees to share their data with you, you will be able to view more data.</div>
         </div>
       </div>
+        <div class="card partner-card">
+          <h2>Lender Details</h2>
+          <div class="overview-row last"><div><div class="label-md">Lender Partner</div><div class="value-md plain">Not selected</div></div><div><div class="label-md">Loan Status</div><div class="value-md none">--</div></div></div>
+        </div>
+        </div>
       <div class="card">
         <h2>Activity Tracker</h2>
         <div id="tracker"></div>

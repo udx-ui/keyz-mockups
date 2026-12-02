@@ -439,6 +439,22 @@
   .orb.active { background: var(--white); border: 2px solid var(--success); box-shadow: 0 0 0 3px var(--success-bg); }
   .orb.pending { background: var(--n-200); color: var(--n-500); font-size: 11px; font-weight: 600; }
   .ms-row.pending .lbl { color: var(--n-400); } .ms-row.pending .dt { color: var(--n-300); }
+  .ov-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; max-width: 880px; margin: 8px auto 0; }
+  .ov-tile { border: 1px solid var(--divider); border-radius: var(--r-md); padding: 12px 16px 4px; }
+  .ov-tile h3 { margin: 0 0 4px; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--n-900); }
+  .lr { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 10px 0; border-top: 1px solid var(--divider); }
+  .lr .l { font-size: 16px; color: var(--n-600); }
+  .lr .v { font-size: 18px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lr .v.green { color: var(--success); }
+  .lr .v.dark { font-size: 16px; color: var(--n-800); }
+  /* Partner card: the other partner on this case (separate from the case data) */
+  .left-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .dash.stretch .left-col > .card:first-child { flex: 1; }
+  .overview-row.last { border-bottom: 0; padding-bottom: 0; }
+  .overview-row .value-md.plain { color: var(--n-800); font-weight: 400; }
+  .overview-row .value-md.none { color: var(--label); font-weight: 400; }
+  .overview-row .value-md.stop { color: #C00000; }
+  .partner-card .overview-row { row-gap: 16px; }
 </style>
 </head>
 <body>
@@ -509,47 +525,54 @@
       <button class="tab" role="tab" id="tab-response" aria-controls="panel-response" aria-selected="false" tabindex="-1">
         <svg class="icon"><use href="#i-comment"/></svg>Responses
       </button>
+      <button class="tab" role="tab" id="tab-dpa" aria-controls="panel-dpa" aria-selected="false" tabindex="-1">
+        <svg class="icon"><use href="#i-coin-hand"/></svg>Down Payment Assistance
+      </button>
     </div>
 
     <!-- Dashboard -->
     <div class="tabpanel" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
       <div class="dash">
+        <div class="left-col">
         <div class="card">
           <div class="card-head">
             <h2>Case Overview</h2>
             <button class="link" type="button" id="open-summary">View</button>
           </div>
-          <div class="overview-row">
-            <div><div class="label-md">Gross Monthly Income</div><div class="value-md">$5,000</div></div>
-            <div><div class="label-md">Current Housing Expense</div><div class="value-md none">--</div></div>
-            <div><div class="label-md">Monthly Debt</div><div class="value-md">$167</div></div>
+          <div class="ov-tiles">
+            <section class="ov-tile">
+              <h3>Client Data</h3>
+              <div class="lr"><span class="l">Gross Monthly Income</span><span class="v green">$5,000</span></div>
+              <div class="lr"><span class="l">Current Housing Expense</span><span class="v dark">--</span></div>
+              <div class="lr"><span class="l">Monthly Debt</span><span class="v green">$167</span></div>
+              <div class="lr"><span class="l">Available Assets</span><span class="v green">$0</span></div>
+              <div class="lr"><span class="l">Down Payment</span><span class="v green">$40,843</span></div>
+              <div class="lr"><span class="l">Credit Score</span><span class="v green">703</span></div>
+            </section>
+            <section class="ov-tile">
+              <h3>Loan Parameters</h3>
+              <div class="lr"><span class="l">State</span><span class="v green">IA</span></div>
+              <div class="lr"><span class="l">Loan Type</span><span class="v green">Conventional</span></div>
+              <div class="lr"><span class="l">Loan Term &amp; Amortization</span><span class="v green">30 yr Fixed</span></div>
+              <div class="lr"><span class="l">Attachment Type</span><span class="v green">Detached</span></div>
+              <div class="lr"><span class="l">Construction Method</span><span class="v green">SiteBuilt</span></div>
+              <div class="lr"><span class="l">Financed Unit Count</span><span class="v green">1</span></div>
+            </section>
+            <section class="ov-tile">
+              <h3>Target Loan</h3>
+              <div class="lr"><span class="l">Home Price</span><span class="v dark">$203,843</span></div>
+              <div class="lr"><span class="l">Monthly Housing Expenses</span><span class="v dark">$1,280</span></div>
+              <div class="lr"><span class="l">Interest Rate</span><span class="v dark">6.25%</span></div>
+              <div class="lr"><span class="l">Debt-to-Income Ratio</span><span class="v dark">29%</span></div>
+              <div class="lr"><span class="l">Housing Ratio</span><span class="v dark">26%</span></div>
+              <div class="lr"><span class="l">LTV Ratio</span><span class="v dark">80%</span></div>
+            </section>
           </div>
-          <div class="overview-row">
-            <div><div class="label-md">Available Assets</div><div class="value-md">$0</div></div>
-            <div><div class="label-md">Down Payment</div><div class="value-md">$40,843</div></div>
-            <div><div class="label-md">Credit Score</div><div class="value-md">703</div></div>
-          </div>
-          <div class="overview-row">
-            <div><div class="label-md">State</div><div class="value-md">IA</div></div>
-            <div><div class="label-md">Loan Type</div><div class="value-md">Conventional</div></div>
-            <div><div class="label-md">Loan Term &amp; Amortization</div><div class="value-md">30 yr Fixed</div></div>
-          </div>
-          <div class="overview-row">
-            <div><div class="label-md">Attachment Type</div><div class="value-md">Detached</div></div>
-            <div><div class="label-md">Construction Method</div><div class="value-md">SiteBuilt</div></div>
-            <div><div class="label-md">Financed Unit Count</div><div class="value-md">1</div></div>
-          </div>
-          <div class="overview-row">
-            <div><div class="label-md">Home Price</div><div class="value-md">$203,843</div></div>
-            <div><div class="label-md">Monthly Housing Expenses</div><div class="value-md">$1,280</div></div>
-            <div><div class="label-md">Interest Rate</div><div class="value-md">6.25%</div></div>
-          </div>
-          <div class="overview-row">
-            <div><div class="label-md">Debt-to-Income Ratio</div><div class="value-md">29%</div></div>
-            <div><div class="label-md">Housing Ratio</div><div class="value-md">26%</div></div>
-            <div><div class="label-md">LTV Ratio</div><div class="value-md">80%</div></div>
-          </div>
-          <div class="overview-row last"><div style="grid-column:1/-1"><div class="label-md">DPA Programs</div><div class="dpa">Program 1<i aria-hidden="true">|</i>Program 2</div></div></div>
+        </div>
+        <div class="card partner-card">
+          <h2>Realtor Details</h2>
+          <div class="overview-row last"><div><div class="label-md">Realtor</div><div class="value-md plain">Not selected</div></div><div><div class="label-md">Status</div><div class="value-md none">--</div></div></div>
+        </div>
         </div>
         <div class="card">
           <h2>Activity Tracker</h2>
@@ -594,6 +617,11 @@
         </div>
       </div>
     </div>
+
+    <!-- Down Payment Assistance -->
+    <div class="tabpanel" role="tabpanel" id="panel-dpa" aria-labelledby="tab-dpa" hidden>
+      <div class="dpa-cards" id="dpa-cards"></div>
+    </div>
   </section>
 
   <!-- Graduate Summary modal (DS GraduateSynopsisView) -->
@@ -626,16 +654,23 @@
             <div><div class="label-md">Monthly Housing Expenses</div><div class="value-md">$1,280</div></div>
             <div><div class="label-md">Interest Rate</div><div class="value-md">6.25%</div></div>
           </div>
-          <div class="overview-row">
+          <div class="overview-row last">
             <div><div class="label-md">Debt-to-Income Ratio</div><div class="value-md">29%</div></div>
             <div><div class="label-md">Housing Ratio</div><div class="value-md">26%</div></div>
             <div><div class="label-md">LTV Ratio</div><div class="value-md">80%</div></div>
           </div>
-          <div class="overview-row last"><div style="grid-column:1/-1"><div class="label-md">DPA Programs</div><div class="dpa">Program 1<i aria-hidden="true">|</i>Program 2</div></div></div>
       <div class="actions"><button class="btn-primary" type="button" id="summary-close">Close</button></div>
     </div>
   </div>
 
+  <div class="modal-back" id="dpa-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dpa-modal-title">
+      <div class="modal-head"><h2 id="dpa-modal-title">More Info</h2>
+        <button class="modal-x" type="button" id="dpa-x" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <div id="dpa-body"></div>
+      <div class="actions"><button class="btn-primary" type="button" id="dpa-close">Close</button></div>
+    </div>
+  </div>
 </main>
 
 <script>
@@ -742,7 +777,7 @@
   // Deep link: add #responses, #dashboard, #documents or #closing-notes to the end of the address to open that tab
   (function () {
     var map = { dashboard: ['tab-dashboard'], responses: ['tab-responses', 'tab-response'], response: ['tab-responses', 'tab-response'],
-                documents: ['tab-docs'], 'closing-notes': ['tab-closing'] };
+                documents: ['tab-docs'], dpa: ['tab-dpa'], 'down-payment-assistance': ['tab-dpa'], 'closing-notes': ['tab-closing'] };
     function go() {
       var ids = map[decodeURIComponent(location.hash.slice(1)).toLowerCase()] || [];
       for (var i = 0; i < ids.length; i++) { var t = document.getElementById(ids[i]); if (t) { select(t); return; } }
@@ -886,6 +921,40 @@
       });
     }
     refresh();
+  })();
+  // Down Payment Assistance: tab shows one DS DPA card per program (facts + client registration);
+  // More Info opens a modal; View Details on the Dashboard jumps to the program's card on the tab
+  (function () {
+    var P = [{"title": "Iowa Finance Authority FirstHome Down Payment Assistance", "type": "Loan", "facts": [["Program Type", "2nd Mortgage"], ["Maximum Assistance", "Up to $5,000"], ["Deferred", "Yes, until sale or refinance"], ["Forgiveness", "No"], ["Income Limits By Household Size", "1-2 <i class=\"sep\">|</i> $103,500 <i class=\"sep\">|</i> 3+ <i class=\"sep\">|</i> $119,025"], ["Minimum Buyer Contribution % or $ Amount", "$1,000"], ["Ownership Status", "Must be first-time homebuyer"], ["", ""], ["Home Buyer Education", "Required"], ["Lender Proprietary Program", "No"], ["Funding Available", "Yes"], ["", ""]], "reg": [["Creditor Name", "Demo Creditor 789GHI"], ["Creditor Type", "Government"], ["", ""], ["", ""], ["Source Type", "State Housing Finance Agency"], ["Lien Type", "Second Lien"], ["Monthly Payment", "$0.00"], ["Loan Amount", "$5,000"], ["Is the other new mortgage an affordable second?", "Yes"], ["Is the affordable second payment deferred?", "Yes"], ["If repayment is required before or after 61st month", "No"], ["", ""]]}, {"title": "Des Moines Home Buyer Assistance Program", "type": "Loan", "facts": [["Program Type", "2nd Mortgage"], ["Maximum Assistance", "Up to $10,000"], ["Deferred", "Yes, for 5 years"], ["Forgiveness", "Yes, after 5 years"], ["Income Limits By Household Size", "1-8 <i class=\"sep\">|</i> 80% of Area Median Income"], ["Minimum Buyer Contribution % or $ Amount", "1% of purchase price"], ["Ownership Status", "Must not be current owner"], ["", ""], ["Home Buyer Education", "Required"], ["Lender Proprietary Program", "No"], ["Funding Available", "Yes"], ["", ""]], "reg": [["Creditor Name", "Demo Creditor 321JKL"], ["Creditor Type", "Government"], ["", ""], ["", ""], ["Source Type", "Local Government"], ["Lien Type", "Second Lien"], ["Monthly Payment", "$0.00"], ["Loan Amount", "$10,000"], ["Is the other new mortgage an affordable second?", "Yes"], ["Is the affordable second payment deferred?", "Yes"], ["If repayment is required before or after 61st month", "No"], ["", ""]]}];
+    var m = document.getElementById('dpa-modal'), body = document.getElementById('dpa-body'), opener = null;
+    function grid(rows) { return '<div class="facts">' + rows.map(function (r) { return '<div>' + (r[0] ? '<div class="l">' + r[0] + '</div><div class="v">' + r[1] + '</div>' : '') + '</div>'; }).join('') + '</div>'; }
+    function head(p, i) {
+      return '<div class="dpa-card-head"><div class="t">' + p.title + '<span class="chip-loan">' + p.type + '</span></div>' +
+        (i === undefined ? '' : '<button class="btn-outline-sm" type="button" data-more="' + i + '"><svg class="icon"><use href="#i-info"/></svg>More Info</button>') + '</div>';
+    }
+    document.getElementById('dpa-cards').innerHTML = P.map(function (p, i) {
+      return '<div class="dpa-card" id="dpa-card-' + i + '" tabindex="-1">' + head(p, i) + grid(p.facts) +
+        '<div class="reg-box"><div class="reg-band"><span class="t">Client Registered Program Details</span><span class="s">As provided by the client</span></div>' + grid(p.reg) + '</div></div>';
+    }).join('');
+    function close() { m.hidden = true; if (opener) opener.focus(); }
+    document.getElementById('dpa-cards').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-more]'); if (!b) return;
+      opener = b; var p = P[+b.getAttribute('data-more')];
+      body.innerHTML = '<div class="dpa-card">' + head(p) + '<div class="more"><h3>Program Summary</h3><p>Sample</p><h3>Eligibility</h3><p>Sample</p>' +
+        '<h3>How to Apply</h3><p>Sample</p><h3>Program Contact</h3><p>Sample</p><h3>Program Website</h3><p><a href="#" class="inline-link">Sample</a></p></div></div>';
+      m.hidden = false; document.getElementById('dpa-close').focus();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-dpa]'), function (b) {
+      b.addEventListener('click', function () {
+        select(document.getElementById('tab-dpa'));
+        var card = document.getElementById('dpa-card-' + b.getAttribute('data-dpa'));
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' }); card.focus({ preventScroll: true });
+      });
+    });
+    document.getElementById('dpa-close').addEventListener('click', close);
+    document.getElementById('dpa-x').addEventListener('click', close);
+    m.addEventListener('click', function (e) { if (e.target === m) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
   })();
 </script>
 </body>
