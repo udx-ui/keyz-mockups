@@ -400,7 +400,7 @@
       </div>
       <div class="field">
         <svg class="icon"><use href="#i-co-client"/></svg>
-        <div><div class="label-md">Co-borrower/co-buyer</div><div class="value-md">--</div></div>
+        <div><div class="label-md">Co-client</div><div class="value-md">--</div></div>
       </div>
     </div>
 
@@ -519,8 +519,17 @@
         <div class="hstep" id="cn-steps" role="list" aria-label="Closing progress"></div>
           <div class="form-grid" id="cn-form"></div>
           <div class="fld cn-note">
-            <label for="cn-note">Note</label>
-            <textarea id="cn-note" maxlength="1000" placeholder="Add a note..."></textarea>
+            <label id="cn-note-label">Note</label>
+            <div class="rtf">
+              <div class="rtf-bar" role="toolbar" aria-label="Formatting">
+                <button class="rtf-btn" type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>
+                <button class="rtf-btn" type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button>
+                <span class="rtf-sep"></span>
+                <button class="rtf-btn" type="button" data-cmd="insertUnorderedList" aria-label="Bullet list"><svg viewBox="0 0 24 24"><line x1="9" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="9" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></button>
+                <button class="rtf-btn" type="button" data-cmd="insertOrderedList" aria-label="Numbered list"><svg viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 4v4M3 14h2l-2 3h2" stroke-width="1.5"/></svg></button>
+              </div>
+              <div class="rtf-edit" id="cn-note" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note" data-placeholder="Add a note..."></div>
+            </div>
             <div class="rtf-count" id="cn-count">1000 characters remaining</div>
           </div>
           <p class="hint" id="cn-hint" hidden></p>
@@ -659,7 +668,7 @@
           return '<div><div class="label-sm">' + esc(f.label) + '</div><div class="value-sm">' + esc(show(f, f.k === 'date' ? r.date : r.data[f.k])) + '</div></div>';
         }).join('');
         return '<div class="rec"><div class="rec-head"><span class="' + cls + '">' + esc(r.status) + '</span><span class="msg-meta">' + esc(r.by) + ' &middot; ' + esc(r.at) + '</span></div>' +
-          (cells ? '<div class="rec-grid">' + cells + '</div>' : '') + (r.note ? '<p class="rec-note">' + esc(r.note) + '</p>' : '') + '</div>';
+          (cells ? '<div class="rec-grid">' + cells + '</div>' : '') + (r.note ? '<div class="rec-note">' + (r.noteHtml || esc(r.note)) + '</div>' : '') + '</div>';
       }).join('');
     }
     function renderForm() {
@@ -713,20 +722,27 @@
       var b = e.target.closest('.pill'); if (!b) return;
       form[b.dataset.k] = b.textContent; renderForm();
     });
-    $('cn-note').addEventListener('input', function () { $('cn-count').textContent = (1000 - this.value.length) + ' characters remaining'; });
+    function noteText() { return $('cn-note').innerText.replace(/\u00a0/g, ' ').trim(); }
+    function noteCount() { var ed = $('cn-note'); if (!noteText() && !ed.querySelector('li')) ed.innerHTML = ''; var left = 1000 - noteText().length; $('cn-count').textContent = left + ' characters remaining'; $('cn-count').className = 'rtf-count' + (left < 0 ? ' over' : ''); }
+    $('cn-note').addEventListener('input', noteCount);
+    Array.prototype.forEach.call(document.querySelectorAll('.cn-note .rtf-btn'), function (b) {
+      b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      b.addEventListener('click', function () { $('cn-note').focus(); document.execCommand(b.getAttribute('data-cmd')); noteCount(); });
+    });
     $('cn-submit').addEventListener('click', function () {
       // Never a disabled button: a message explains what is missing.
-      var hint = $('cn-hint'), note = $('cn-note').value.trim(), missing = [], st = form.status || current(), changed = st !== current();
+      var hint = $('cn-hint'), note = noteText(), missing = [], st = form.status || current(), changed = st !== current();
       if (!changed && !note) { hint.textContent = 'Choose the next status or add a note before submitting.'; hint.hidden = false; return; }
       if (changed) fieldsFor(st).forEach(function (f) { if (f.req && !form[f.k]) missing.push(f.label); });
       if (form.reason === 'Other' && !note) missing.push('a Note explaining the reason');
+      if (note.length > 1000) { hint.textContent = 'Shorten your note to 1000 characters or fewer.'; hint.hidden = false; return; }
       if (missing.length) { hint.textContent = 'Please add: ' + missing.join(', ') + '.'; hint.hidden = false; return; }
       if (!changed) { form = { status: st, date: d0() }; }
       hint.hidden = true;
       var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }, h = d.getHours();
-      records.push({ status: form.status, date: form.date, data: form, note: note, noteOnly: !changed, by: CFG.by,
+      records.push({ status: form.status, date: form.date, data: form, note: note, noteHtml: note ? $('cn-note').innerHTML : '', noteOnly: !changed, by: CFG.by,
         at: p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + d.getFullYear() + ', ' + ((h % 12) || 12) + ':' + p(d.getMinutes()) + (h < 12 ? ' AM' : ' PM') });
-      form = {}; $('cn-note').value = ''; $('cn-count').textContent = '1000 characters remaining';
+      form = {}; $('cn-note').innerHTML = ''; $('cn-count').textContent = '1000 characters remaining';
       renderForm(); renderHistory();
     });
     renderForm(); renderHistory();

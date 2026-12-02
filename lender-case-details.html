@@ -140,6 +140,17 @@
   .lr .v { font-size: 18px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .lr .v.green { color: var(--success); }
   .lr .v.dark { font-size: 16px; color: var(--n-800); }
+  .lr .v.stop { color: #C00000; }
+  .left-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  /* Prototype only: realtor status switch (not part of the product) */
+  .demo { padding: 12px 16px; background: var(--white); border: 1px dashed var(--n-300); border-radius: var(--r-md); font-size: 12px; }
+  #demo-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .demo-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: 600; color: var(--n-700); }
+  .demo-x { border: 0; background: none; color: var(--n-500); cursor: pointer; font-size: 16px; line-height: 1; padding: 0 4px; }
+  .demo button.opt { padding: 6px 12px; text-align: left; border: 1px solid var(--divider);
+                     border-radius: var(--r-sm); background: var(--white); color: var(--n-700); font-family: var(--font); font-size: 12px; cursor: pointer; }
+  .demo button.opt[aria-pressed="true"] { border-color: var(--blue-base); background: var(--blue-light); color: #1225A8; font-weight: 600; }
+  .demo-note { margin-top: 8px; color: var(--label); line-height: 1.4; }
   .ov-h { margin: 24px 0 0; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--n-900); }
   .ov-dpa { display: flex; flex-wrap: wrap; align-items: center; padding: 8px 24px 16px; font-size: 16px; color: var(--n-600);
             border-bottom: 1px solid var(--divider); }
@@ -480,7 +491,7 @@
       </div>
       <div class="field">
         <svg class="icon"><use href="#i-co-client"/></svg>
-        <div><div class="label-md">Co-borrower/co-buyer</div><div class="value-md">--</div></div>
+        <div><div class="label-md">Co-client</div><div class="value-md">--</div></div>
       </div>
     </div>
 
@@ -524,6 +535,7 @@
     <!-- Dashboard -->
     <div class="tabpanel" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
       <div class="dash">
+        <div class="left-col">
         <div class="card">
           <div class="card-head">
             <h2>Case Overview</h2>
@@ -556,6 +568,9 @@
               <div class="lr"><span class="l">Debt-to-Income Ratio</span><span class="v dark">28%</span></div>
               <div class="lr"><span class="l">Housing Ratio</span><span class="v dark">28%</span></div>
             </section>
+            <section class="ov-tile" id="realtor-tile">
+              <h3>Realtor Details</h3>
+            </section>
           </div>
 
 
@@ -570,6 +585,14 @@
               <span><button class="link" type="button"><svg class="icon"><use href="#i-download"/></svg>Download</button></span>
             </div>
           </div>
+        </div>
+
+        <!-- Prototype only: switch the realtor's status. Also works from the link: ?realtor=selected, home-search, under-contract, closed, did-not-purchase, none -->
+          <aside class="demo" id="demo" aria-label="Prototype controls">
+            <div class="demo-h">Prototype: Realtor Status <button class="demo-x" type="button" id="demo-x" aria-label="Hide prototype controls">&times;</button></div>
+            <div id="demo-opts"></div>
+            <div class="demo-note">Link: add ?realtor=closed (or another status) to the address.</div>
+          </aside>
         </div>
 
         <div class="card">
@@ -677,8 +700,17 @@
         <div class="hstep" id="cn-steps" role="list" aria-label="Closing progress"></div>
           <div class="form-grid" id="cn-form"></div>
           <div class="fld cn-note">
-            <label for="cn-note">Note</label>
-            <textarea id="cn-note" maxlength="1000" placeholder="Add a note..."></textarea>
+            <label id="cn-note-label">Note</label>
+            <div class="rtf">
+              <div class="rtf-bar" role="toolbar" aria-label="Formatting">
+                <button class="rtf-btn" type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>
+                <button class="rtf-btn" type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button>
+                <span class="rtf-sep"></span>
+                <button class="rtf-btn" type="button" data-cmd="insertUnorderedList" aria-label="Bullet list"><svg viewBox="0 0 24 24"><line x1="9" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="9" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></button>
+                <button class="rtf-btn" type="button" data-cmd="insertOrderedList" aria-label="Numbered list"><svg viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 4v4M3 14h2l-2 3h2" stroke-width="1.5"/></svg></button>
+              </div>
+              <div class="rtf-edit" id="cn-note" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note" data-placeholder="Add a note..."></div>
+            </div>
             <div class="rtf-count" id="cn-count">1000 characters remaining</div>
           </div>
           <p class="hint" id="cn-hint" hidden></p>
@@ -826,7 +858,7 @@
           return '<div><div class="label-sm">' + esc(f.label) + '</div><div class="value-sm">' + esc(show(f, f.k === 'date' ? r.date : r.data[f.k])) + '</div></div>';
         }).join('');
         return '<div class="rec"><div class="rec-head"><span class="' + cls + '">' + esc(r.status) + '</span><span class="msg-meta">' + esc(r.by) + ' &middot; ' + esc(r.at) + '</span></div>' +
-          (cells ? '<div class="rec-grid">' + cells + '</div>' : '') + (r.note ? '<p class="rec-note">' + esc(r.note) + '</p>' : '') + '</div>';
+          (cells ? '<div class="rec-grid">' + cells + '</div>' : '') + (r.note ? '<div class="rec-note">' + (r.noteHtml || esc(r.note)) + '</div>' : '') + '</div>';
       }).join('');
     }
     function renderForm() {
@@ -870,20 +902,27 @@
       var b = e.target.closest('.pill'); if (!b) return;
       form[b.dataset.k] = b.textContent; renderForm();
     });
-    $('cn-note').addEventListener('input', function () { $('cn-count').textContent = (1000 - this.value.length) + ' characters remaining'; });
+    function noteText() { return $('cn-note').innerText.replace(/\u00a0/g, ' ').trim(); }
+    function noteCount() { var ed = $('cn-note'); if (!noteText() && !ed.querySelector('li')) ed.innerHTML = ''; var left = 1000 - noteText().length; $('cn-count').textContent = left + ' characters remaining'; $('cn-count').className = 'rtf-count' + (left < 0 ? ' over' : ''); }
+    $('cn-note').addEventListener('input', noteCount);
+    Array.prototype.forEach.call(document.querySelectorAll('.cn-note .rtf-btn'), function (b) {
+      b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      b.addEventListener('click', function () { $('cn-note').focus(); document.execCommand(b.getAttribute('data-cmd')); noteCount(); });
+    });
     $('cn-submit').addEventListener('click', function () {
       // Never a disabled button: a message explains what is missing.
-      var hint = $('cn-hint'), note = $('cn-note').value.trim(), missing = [], st = form.status || current(), changed = st !== current();
+      var hint = $('cn-hint'), note = noteText(), missing = [], st = form.status || current(), changed = st !== current();
       if (!changed && !note) { hint.textContent = 'Choose the next status or add a note before submitting.'; hint.hidden = false; return; }
       if (changed) fieldsFor(st).forEach(function (f) { if (f.req && !form[f.k]) missing.push(f.label); });
       if (form.reason === 'Other' && !note) missing.push('a Note explaining the reason');
+      if (note.length > 1000) { hint.textContent = 'Shorten your note to 1000 characters or fewer.'; hint.hidden = false; return; }
       if (missing.length) { hint.textContent = 'Please add: ' + missing.join(', ') + '.'; hint.hidden = false; return; }
       if (!changed) { form = { status: st, date: d0() }; }
       hint.hidden = true;
       var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }, h = d.getHours();
-      records.push({ status: form.status, date: form.date, data: form, note: note, noteOnly: !changed, by: CFG.by,
+      records.push({ status: form.status, date: form.date, data: form, note: note, noteHtml: note ? $('cn-note').innerHTML : '', noteOnly: !changed, by: CFG.by,
         at: p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + d.getFullYear() + ', ' + ((h % 12) || 12) + ':' + p(d.getMinutes()) + (h < 12 ? ' AM' : ' PM') });
-      form = {}; $('cn-note').value = ''; $('cn-count').textContent = '1000 characters remaining';
+      form = {}; $('cn-note').innerHTML = ''; $('cn-count').textContent = '1000 characters remaining';
       renderForm(); renderHistory();
     });
     renderForm(); renderHistory();
@@ -1070,6 +1109,37 @@
       });
     }
     refresh();
+  })();
+  // Realtor Details on the Lender Case Overview: comes from the realtor's Closing Notes. Commission and notes are never shown.
+  (function () {
+    var base = [['Realtor', 'Maria Lopez'], ['Brokerage', 'Northern Virginia Homes']];
+    var S = {
+      'none':             { label: 'Nothing recorded yet', rows: [['Realtor', '--'], ['Brokerage', '--'], ['Status', '--'], ['Status Date', '--']] },
+      'selected':         { label: 'Selected', rows: base.concat([['Status', 'Selected'], ['Status Date', '11/06/2026']]) },
+      'home-search':      { label: 'Home Search', rows: base.concat([['Status', 'Home Search'], ['Status Date', '11/20/2026']]) },
+      'under-contract':   { label: 'Under Contract', rows: base.concat([['Status', 'Under Contract'], ['Status Date', '11/30/2026'], ['Offer Price', '$325,000'], ['Expected Closing Date', '12/18/2026']]) },
+      'closed':           { label: 'Closed', rows: base.concat([['Status', 'Closed'], ['Status Date', '12/18/2026'], ['Purchase Price', '$325,000'], ['Property ZIP Code', '20148']]) },
+      'did-not-purchase': { label: 'Did Not Purchase', rows: base.concat([['Status', 'Did Not Purchase'], ['Status Date', '12/02/2026'], ['Reason', 'Financing fell through']]) }
+    };
+    var tile = document.getElementById('realtor-tile'), opts = document.getElementById('demo-opts');
+    function show(key) {
+      if (!S[key]) key = 'selected';
+      Array.prototype.forEach.call(tile.querySelectorAll('.lr'), function (e) { e.remove(); });
+      S[key].rows.forEach(function (r) {
+        var d = document.createElement('div'); d.className = 'lr';
+        d.innerHTML = '<span class="l"></span><span class="v dark"></span>';
+        d.firstChild.textContent = r[0]; d.lastChild.textContent = r[1];
+        if (r[0] === 'Status' && r[1] === 'Did Not Purchase') d.lastChild.className = 'v dark stop';
+        tile.appendChild(d);
+      });
+      Array.prototype.forEach.call(opts.children, function (b) { b.setAttribute('aria-pressed', b.dataset.k === key ? 'true' : 'false'); });
+      var u = new URL(location.href); u.searchParams.set('realtor', key);
+      try { history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+    }
+    opts.innerHTML = Object.keys(S).map(function (k) { return '<button type="button" class="opt" data-k="' + k + '">' + S[k].label + '</button>'; }).join('');
+    opts.addEventListener('click', function (e) { var b = e.target.closest('.opt'); if (b) show(b.dataset.k); });
+    document.getElementById('demo-x').addEventListener('click', function () { document.getElementById('demo').hidden = true; });
+    show(new URLSearchParams(location.search).get('realtor') || 'selected');
   })();
 </script>
 </body>

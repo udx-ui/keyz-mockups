@@ -140,6 +140,7 @@
   .lr .v { font-size: 18px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .lr .v.green { color: var(--success); }
   .lr .v.dark { font-size: 16px; color: var(--n-800); }
+  .ov-tiles.realtor-only { grid-template-columns: minmax(0, 420px); max-width: none; margin: 16px 0 0; }
   .ov-h { margin: 24px 0 0; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--n-900); }
   .ov-dpa { display: flex; flex-wrap: wrap; align-items: center; padding: 8px 24px 16px; font-size: 16px; color: var(--n-600);
             border-bottom: 1px solid var(--divider); }
@@ -493,7 +494,7 @@
       </div>
       <div class="field">
         <svg class="icon"><use href="#i-co-client"/></svg>
-        <div><div class="label-md">Co-borrower/co-buyer</div><div class="value-md">--</div></div>
+        <div><div class="label-md">Co-client</div><div class="value-md">--</div></div>
       </div>
     </div>
 
@@ -532,6 +533,15 @@
           <div><div class="label-md">Invited On</div><div class="value-md">11/01/2026</div></div>
           <div><div class="label-md">Looking to Buy In</div><div class="value-md">Ashburn, VA</div></div>
           <div><div class="label-md">Planning to Buy</div><div class="value-md">3-6 months</div></div>
+        </div>
+        <div class="ov-tiles realtor-only">
+          <section class="ov-tile">
+            <h3>Realtor Details</h3>
+            <div class="lr"><span class="l">Realtor</span><span class="v dark">--</span></div>
+            <div class="lr"><span class="l">Brokerage</span><span class="v dark">--</span></div>
+            <div class="lr"><span class="l">Status</span><span class="v dark">--</span></div>
+            <div class="lr"><span class="l">Status Date</span><span class="v dark">--</span></div>
+          </section>
         </div>
         <div class="waiting">
           <svg class="icon"><use href="#i-hourglass"/></svg>
