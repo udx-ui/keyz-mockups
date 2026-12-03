@@ -330,6 +330,20 @@
   .overview-row .value-md.none { color: var(--label); font-weight: 400; }
   .overview-row .value-md.stop { color: #C00000; }
   .partner-card .overview-row { row-gap: 16px; }
+
+  /* Balanced Dashboard: columns end on the same line; overview boxes 3 across from 1366px; partner fields in one row */
+  .dash { align-items: stretch; }
+  .dash > .card { display: flex; flex-direction: column; }
+  .left-col > .card:first-child, .dash.stretch .left-col > .card:first-child { flex: none; }
+  .dash.stretch .waiting { flex: none; }
+  .left-col > .partner-card { flex: 1; }
+  .partner-card .overview-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (min-width: 1024px) {
+    .ov-tiles { max-width: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .ov-tile { padding: 10px 12px 2px; }
+    .lr { gap: 8px; }
+    .lr .l { font-size: 14px; }
+  }
 </style>
 </head>
 <body>

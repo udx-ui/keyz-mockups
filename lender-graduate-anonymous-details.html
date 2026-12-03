@@ -455,6 +455,18 @@
   .overview-row .value-md.none { color: var(--label); font-weight: 400; }
   .overview-row .value-md.stop { color: #C00000; }
   .partner-card .overview-row { row-gap: 16px; }
+
+  /* Balanced Dashboard: columns end on the same line; overview boxes 3 across from 1366px; partner fields in one row */
+  .dash { align-items: stretch; }
+  .dash > .card { display: flex; flex-direction: column; }
+  .left-col > .card:first-child, .dash.stretch .left-col > .card:first-child { flex: none; }
+  .dash.stretch .waiting { flex: none; }
+  .left-col > .partner-card { flex: 1; }
+  .partner-card .overview-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ov-tiles { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 8px 0 0; }
+  /* Graduate: Case Overview as before, natural height */
+  .dash { align-items: start; }
+  .dash > .card { display: block; }
 </style>
 </head>
 <body>
@@ -533,46 +545,22 @@
     <!-- Dashboard -->
     <div class="tabpanel" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
       <div class="dash">
-        <div class="left-col">
         <div class="card">
           <div class="card-head">
             <h2>Case Overview</h2>
             <button class="link" type="button" id="open-summary">View</button>
           </div>
-          <div class="ov-tiles">
-            <section class="ov-tile">
-              <h3>Client Data</h3>
-              <div class="lr"><span class="l">Gross Monthly Income</span><span class="v green">$5,000</span></div>
-              <div class="lr"><span class="l">Current Housing Expense</span><span class="v dark">--</span></div>
-              <div class="lr"><span class="l">Monthly Debt</span><span class="v green">$167</span></div>
-              <div class="lr"><span class="l">Available Assets</span><span class="v green">$0</span></div>
-              <div class="lr"><span class="l">Down Payment</span><span class="v green">$40,843</span></div>
-              <div class="lr"><span class="l">Credit Score</span><span class="v green">703</span></div>
-            </section>
-            <section class="ov-tile">
-              <h3>Loan Parameters</h3>
-              <div class="lr"><span class="l">State</span><span class="v green">IA</span></div>
-              <div class="lr"><span class="l">Loan Type</span><span class="v green">Conventional</span></div>
-              <div class="lr"><span class="l">Loan Term &amp; Amortization</span><span class="v green">30 yr Fixed</span></div>
-              <div class="lr"><span class="l">Attachment Type</span><span class="v green">Detached</span></div>
-              <div class="lr"><span class="l">Construction Method</span><span class="v green">SiteBuilt</span></div>
-              <div class="lr"><span class="l">Financed Unit Count</span><span class="v green">1</span></div>
-            </section>
-            <section class="ov-tile">
-              <h3>Target Loan</h3>
-              <div class="lr"><span class="l">Home Price</span><span class="v dark">$203,843</span></div>
-              <div class="lr"><span class="l">Monthly Housing Expenses</span><span class="v dark">$1,280</span></div>
-              <div class="lr"><span class="l">Interest Rate</span><span class="v dark">6.25%</span></div>
-              <div class="lr"><span class="l">Debt-to-Income Ratio</span><span class="v dark">29%</span></div>
-              <div class="lr"><span class="l">Housing Ratio</span><span class="v dark">26%</span></div>
-              <div class="lr"><span class="l">LTV Ratio</span><span class="v dark">80%</span></div>
-            </section>
+          <div class="overview-row">
+            <div><div class="label-md">Target Home Price</div><div class="value-md">$203,843</div></div>
+            <div><div class="label-md">Down Payment</div><div class="value-md">$40,843</div></div>
+            <div><div class="label-md">Price Range</div><div class="value-md plain">$180,000 - $210,000</div></div>
           </div>
-        </div>
-        <div class="card partner-card">
-          <h2>Realtor Details</h2>
-          <div class="overview-row last"><div><div class="label-md">Realtor</div><div class="value-md plain">Not selected</div></div><div><div class="label-md">Status</div><div class="value-md none">--</div></div></div>
-        </div>
+          <div class="overview-row">
+            <div><div class="label-md">State</div><div class="value-md">IA</div></div>
+            <div><div class="label-md">City</div><div class="value-md">Des Moines</div></div>
+            <div><div class="label-md">Household Size</div><div class="value-md plain">2</div></div>
+          </div>
+          <div class="overview-row last"><div style="grid-column:1/-1"><div class="label-md">Realtor Details</div><div class="value-md plain">Not selected</div></div></div>
         </div>
         <div class="card">
           <h2>Activity Tracker</h2>
@@ -630,34 +618,14 @@
       <div class="modal-head"><h2 id="summary-title">Graduate Summary</h2>
         <button class="modal-x" type="button" id="summary-x" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg></button></div>
           <div class="overview-row">
-            <div><div class="label-md">Gross Monthly Income</div><div class="value-md">$5,000</div></div>
-            <div><div class="label-md">Current Housing Expense</div><div class="value-md none">--</div></div>
-            <div><div class="label-md">Monthly Debt</div><div class="value-md">$167</div></div>
-          </div>
-          <div class="overview-row">
-            <div><div class="label-md">Available Assets</div><div class="value-md">$0</div></div>
+            <div><div class="label-md">Target Home Price</div><div class="value-md">$203,843</div></div>
             <div><div class="label-md">Down Payment</div><div class="value-md">$40,843</div></div>
-            <div><div class="label-md">Credit Score</div><div class="value-md">703</div></div>
-          </div>
-          <div class="overview-row">
-            <div><div class="label-md">State</div><div class="value-md">IA</div></div>
-            <div><div class="label-md">Loan Type</div><div class="value-md">Conventional</div></div>
-            <div><div class="label-md">Loan Term &amp; Amortization</div><div class="value-md">30 yr Fixed</div></div>
-          </div>
-          <div class="overview-row">
-            <div><div class="label-md">Attachment Type</div><div class="value-md">Detached</div></div>
-            <div><div class="label-md">Construction Method</div><div class="value-md">SiteBuilt</div></div>
-            <div><div class="label-md">Financed Unit Count</div><div class="value-md">1</div></div>
-          </div>
-          <div class="overview-row">
-            <div><div class="label-md">Home Price</div><div class="value-md">$203,843</div></div>
-            <div><div class="label-md">Monthly Housing Expenses</div><div class="value-md">$1,280</div></div>
-            <div><div class="label-md">Interest Rate</div><div class="value-md">6.25%</div></div>
+            <div><div class="label-md">Price Range</div><div class="value-md plain">$180,000 - $210,000</div></div>
           </div>
           <div class="overview-row last">
-            <div><div class="label-md">Debt-to-Income Ratio</div><div class="value-md">29%</div></div>
-            <div><div class="label-md">Housing Ratio</div><div class="value-md">26%</div></div>
-            <div><div class="label-md">LTV Ratio</div><div class="value-md">80%</div></div>
+            <div><div class="label-md">State</div><div class="value-md">IA</div></div>
+            <div><div class="label-md">City</div><div class="value-md">Des Moines</div></div>
+            <div><div class="label-md">Household Size</div><div class="value-md plain">2</div></div>
           </div>
       <div class="actions"><button class="btn-primary" type="button" id="summary-close">Close</button></div>
     </div>

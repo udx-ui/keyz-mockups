@@ -35,8 +35,6 @@ select{font-family:inherit}
 .kz-ghost{height:40px;padding:8px 16px;border:none;border-radius:8px;background:transparent;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .kz-ghost-p{color:#3F0FB7}.kz-ghost-p:hover{background:#E6DDFB;color:#2E098B}
 .kz-ghost-neg{color:#C00000}.kz-ghost-neg:hover{background:#FEF2F2}
-.kz-ib{width:44px;height:44px;border:none;border-radius:9999px;background:transparent;display:flex;align-items:center;justify-content:center}
-.kz-ib:hover{background:#F1EEFC}
 .kz-clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .kz-tag{padding:4px 10px;border-radius:9999px;background:#FEF2F2;color:#991B1B;font-size:12px;line-height:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
 .kz-tag i{width:6px;height:6px;border-radius:50%;background:#C00000}
@@ -190,7 +188,6 @@ select{font-family:inherit}
         '</div>' +
         '<div class="kz-above" style="flex: 0 0 auto; display: flex; align-items: center; gap: 16px; padding-top: 6px">' +
           '<span style="font-size: 16px; white-space: nowrap; color: ' + (rd ? '#64748B' : '#020617') + '; font-weight: ' + (rd ? 400 : 600) + '">' + esc(it.time) + '</span>' +
-          '<button type="button" class="kz-ib" data-act="toggleRead" data-id="' + it.id + '" aria-label="' + (rd ? 'Mark as unread' : 'Mark as read') + '" title="' + (rd ? 'Mark as unread' : 'Mark as read') + '" style="color: ' + (rd ? '#64748B' : '#3F0FB7') + '">' + svg(rd ? 'readBook' : 'unreadBook', 26) + '</button>' +
         '</div>' +
       '</article>';
     });
@@ -228,7 +225,6 @@ select{font-family:inherit}
     else if (act === 'bulkRead') { var r = Object.assign({}, s.read); view.selIds.forEach(function (x) { r[x] = true; }); set({ read: r, sel: {} }); }
     else if (act === 'bulkDelete') doDelete(view.selIds);
     else if (act === 'open') { var r2 = Object.assign({}, s.read); r2[id] = true; set({ read: r2 }); }
-    else if (act === 'toggleRead') { var r3 = Object.assign({}, s.read); r3[id] = !isRead(it); set({ read: r3 }); }
     else if (act === 'more') set({ more: toggleIn(s.more, id) });
     else if (act === 'undo') {
       var d = Object.assign({}, s.deleted);

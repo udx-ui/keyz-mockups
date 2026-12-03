@@ -415,6 +415,37 @@
   .overview-row .value-md.none { color: var(--label); font-weight: 400; }
   .overview-row .value-md.stop { color: #C00000; }
   .partner-card .overview-row { row-gap: 16px; }
+
+  /* Balanced Dashboard: columns end on the same line; overview boxes 3 across from 1366px; partner fields in one row */
+  .dash { align-items: stretch; }
+  .dash > .card { display: flex; flex-direction: column; }
+  .left-col > .card:first-child, .dash.stretch .left-col > .card:first-child { flex: none; }
+  .dash.stretch .waiting { flex: none; }
+  .left-col > .partner-card { flex: 1; }
+  .partner-card .overview-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ov-tiles { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Submitted Documents (Documents & Data tab): same table as Required Documents, no Action column */
+  .docs-card { margin-top: 16px; }
+  .docs-card h2 { margin-bottom: 16px; }
+  .docs-table th, .docs-table td { padding: 14px 12px; vertical-align: middle; }
+  .docs-table .cb { width: 40px; }
+  .docs-table input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--blue-base); }
+  .docs-table .nowrap { white-space: nowrap; }
+  .doc-name { display: inline-flex; align-items: center; gap: 6px; }
+  .doc-name a { color: var(--blue-base); text-decoration: none; font-size: 15px; }
+  .doc-name a:hover { text-decoration: underline; }
+  .doc-name .info-i { width: 16px; height: 16px; color: var(--n-500); }
+  .doc-meta { display: block; font-size: 12px; color: var(--label); margin-top: 2px; }
+  .pager { display: flex; align-items: center; justify-content: flex-end; gap: 24px; padding: 12px 16px; border-top: 1px solid var(--divider); font-size: 14px; color: var(--n-700); }
+  .pager .rpp { display: inline-flex; align-items: center; gap: 4px; }
+  .pager .rpp .icon { width: 14px; height: 14px; }
+  .pager .pg { background: none; border: 0; font-size: 20px; color: var(--n-500); cursor: pointer; padding: 0 4px; }
+  /* Preview: Downloads as its own card under the Activity Tracker */
+  .right-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .dash { align-items: stretch; }
+  .right-col > .card { display: block; flex: 1; }
+  .dl-card .downloads { margin-top: 0; padding-top: 0; border-top: 0; }
 </style>
 </head>
 <body>
@@ -576,11 +607,19 @@
               <div class="lr"><span class="l">Debt-to-Income Ratio</span><span class="v dark">28%</span></div>
               <div class="lr"><span class="l">Housing Ratio</span><span class="v dark">28%</span></div>
             </section>
+            <section class="ov-tile">
+              <h3>Realtor Details</h3>
+              <div id="realtor-row"></div>
+            </section>
           </div>
 
 
+        </div>
+
+
+        <div class="card dl-card">
           <div class="downloads">
-            <h3>Downloads</h3>
+            <h2>Downloads</h2>
             <div class="dl-row">
               <span>MISMO File</span>
               <span><button class="link" type="button"><svg class="icon"><use href="#i-download"/></svg>Download</button></span>
@@ -592,11 +631,6 @@
           </div>
         </div>
 
-        <div class="card partner-card">
-          <h2>Realtor Details</h2>
-          <div class="overview-row last" id="realtor-row"></div>
-        </div>
-
         <!-- Prototype only: switch the realtor's status. Also works from the link: ?realtor=selected, home-search, under-contract, closed, did-not-purchase, none -->
           <aside class="demo" id="demo" aria-label="Prototype controls">
             <div class="demo-h">Prototype: Realtor Status <button class="demo-x" type="button" id="demo-x" aria-label="Hide prototype controls">&times;</button></div>
@@ -605,9 +639,11 @@
           </aside>
         </div>
 
+        <div class="right-col">
         <div class="card">
           <h2>Activity Tracker</h2>
           <div id="tracker"></div>
+        </div>
         </div>
       </div>
     </div>
@@ -694,6 +730,34 @@
             <div><div class="t">Disclosures</div><div class="v">Submitted</div></div>
             <button class="btn-outline" type="button">Details</button>
           </div>
+        </div>
+      </div>
+
+      <div class="card data-card docs-card">
+        <h2>Submitted Documents</h2>
+        <div class="table-wrap">
+          <table class="kz-table docs-table">
+            <thead><tr><th class="cb"><input type="checkbox" aria-label="Select all"></th><th>Name</th><th>Client</th><th>Purpose</th><th>Document Type</th><th>Uploaded</th></tr></thead>
+            <tbody>
+                <tr>
+                  <td class="cb"><input type="checkbox" aria-label="Select W-2 2025.pdf"></td>
+                  <td><span class="doc-name"><a href="#" onclick="return false">W-2 2025.pdf</a><svg class="icon info-i" aria-label="Document details"><use href="#i-info"/></svg></span><span class="doc-meta">412 KB &bull; PDF</span></td>
+                  <td>Rhonda Santos</td><td>Employment</td><td>W-2</td><td class="nowrap">11/02/2026 10:14:22</td>
+                </tr>
+                <tr>
+                  <td class="cb"><input type="checkbox" aria-label="Select Paystub October 2026.pdf"></td>
+                  <td><span class="doc-name"><a href="#" onclick="return false">Paystub October 2026.pdf</a><svg class="icon info-i" aria-label="Document details"><use href="#i-info"/></svg></span><span class="doc-meta">236 KB &bull; PDF</span></td>
+                  <td>Rhonda Santos</td><td>Employment</td><td>Pay Stub</td><td class="nowrap">11/02/2026 10:16:05</td>
+                </tr>
+                <tr>
+                  <td class="cb"><input type="checkbox" aria-label="Select Checking Statement Sept 2026.pdf"></td>
+                  <td><span class="doc-name"><a href="#" onclick="return false">Checking Statement Sept 2026.pdf</a><svg class="icon info-i" aria-label="Document details"><use href="#i-info"/></svg></span><span class="doc-meta">1,100 KB &bull; PDF</span></td>
+                  <td>Rhonda Santos</td><td>Assets</td><td>Bank Statement</td><td class="nowrap">11/03/2026 09:41:57</td>
+                </tr>
+            </tbody>
+          </table>
+          <div class="pager"><span>Rows per page:</span><span class="rpp">5 <svg class="icon"><use href="#i-chevron-down"/></svg></span><span>1&ndash;3 of 3</span>
+            <button type="button" class="pg" aria-label="Previous page">&lsaquo;</button><button type="button" class="pg" aria-label="Next page">&rsaquo;</button></div>
         </div>
       </div>
     </div>
@@ -1136,12 +1200,10 @@
       if (!S[key]) key = 'selected';
       tile.innerHTML = '';
       S[key].rows.forEach(function (r) {
-        var d = document.createElement('div');
-        d.innerHTML = '<div class="label-md"></div><div class="value-md"></div>';
+        var d = document.createElement('div'); d.className = 'lr';
+        d.innerHTML = '<span class="l"></span><span class="v dark"></span>';
         d.firstChild.textContent = r[0]; d.lastChild.textContent = r[1];
-        if (r[1] === '--') d.lastChild.className = 'value-md none';
-        else if (r[1] === 'Not selected') d.lastChild.className = 'value-md plain';
-        else if (r[1] === 'Did Not Purchase') d.lastChild.className = 'value-md stop';
+        if (r[1] === 'Did Not Purchase') d.lastChild.className = 'v stop';
         tile.appendChild(d);
       });
       Array.prototype.forEach.call(opts.children, function (b) { b.setAttribute('aria-pressed', b.dataset.k === key ? 'true' : 'false'); });

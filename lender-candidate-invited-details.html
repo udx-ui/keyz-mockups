@@ -417,6 +417,22 @@
   .overview-row .value-md.none { color: var(--label); font-weight: 400; }
   .overview-row .value-md.stop { color: #C00000; }
   .partner-card .overview-row { row-gap: 16px; }
+
+  /* Balanced Dashboard: columns end on the same line; overview boxes 3 across from 1366px; partner fields in one row */
+  .dash { align-items: stretch; }
+  .dash > .card { display: flex; flex-direction: column; }
+  .left-col > .card:first-child, .dash.stretch .left-col > .card:first-child { flex: 1; }
+  .dash.stretch .waiting { flex: 1; }
+  .left-col > .partner-card { flex: 1; }
+  .partner-card .overview-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ov-tiles { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 8px 0 0; }
+  .dash.stretch .waiting { margin-top: 16px; }
+
+  /* Activity Tracker client selector, as built */
+  .trk-head { align-items: center; margin-bottom: 12px; }
+  .trk-head h2 { margin: 0; }
+  .who-select select { font-family: var(--font); font-size: 16px; color: var(--n-800); height: 44px; padding: 0 36px 0 14px; border: 1px solid var(--n-200);
+    border-radius: var(--r-md); background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='%23334155'/%3E%3C/svg%3E") no-repeat right 10px center/20px; appearance: none; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -457,7 +473,7 @@
 
   <div class="page-head">
     <h1>CaseID: 500-00-512</h1>
-    <span class="badge-blue">Candidate</span>
+    <span class="badge-blue">Invited</span>
     <span class="date">11/02/2026</span>
   </div>
 
@@ -495,11 +511,11 @@
       </div>
       <div class="field">
         <svg class="icon"><use href="#i-clock"/></svg>
-        <div><div class="label-md">Last logged on</div><div class="value-md">--</div></div>
+        <div><div class="label-md">Last Activity</div><div class="value-md">--</div></div>
       </div>
       <div class="field">
         <svg class="icon"><use href="#i-address"/></svg>
-        <div><div class="label-md">Address</div><div class="value-md">--</div></div>
+        <div><div class="label-md">Current Address</div><div class="value-md">--</div></div>
       </div>
       <div class="field">
         <svg class="icon"><use href="#i-co-client"/></svg>
@@ -538,7 +554,7 @@
     <div class="dash stretch">
         <div class="left-col">
       <div class="card">
-        <h2>Case Overview</h2>
+        <h2>Candidate Case Overview</h2>
         <div class="overview-row">
           <div><div class="label-md">Invited On</div><div class="value-md">11/01/2026</div></div>
           <div><div class="label-md">Looking to Buy In</div><div class="value-md">Ashburn, VA</div></div>
@@ -550,13 +566,10 @@
           <div class="d">Once the candidate graduates and agrees to share their data with you, you will be able to view all data.</div>
         </div>
       </div>
-        <div class="card partner-card">
-          <h2>Realtor Details</h2>
-          <div class="overview-row last"><div><div class="label-md">Realtor</div><div class="value-md plain">Not selected</div></div><div><div class="label-md">Status</div><div class="value-md none">--</div></div></div>
-        </div>
         </div>
       <div class="card">
-        <h2>Activity Tracker</h2>
+        <div class="card-head trk-head"><h2>Activity Tracker</h2>
+          <label class="who-select"><select aria-label="Client"><option>Marcus Lee</option></select></label></div>
         <div id="tracker"></div>
       </div>
     </div>
@@ -601,17 +614,17 @@
   var D = 'done', A = 'active', P = 'pending';
   var milestones = [
     { label: "Invited", s: A, date: "11/01/2026", subs: [["Sent", D, "11/01/2026"], ["Accepted", P]] },
-    { label: "Onboarding", s: P, subs: [] },
-    { label: "My Data", s: P, subs: [] },
-    { label: "Assessments", s: P, subs: [] },
-    { label: "Action Plan", s: P, subs: [] }
+    { label: "Onboarding", s: P, subs: [["About Me", P], ["Payment Completed", P], ["Verify Identity", P]] },
+    { label: "My Data", s: P, subs: [["Assets", P], ["Employment & Income", P], ["Budget", P], ["Soft Credit Check", P], ["Required Documents", P]] },
+    { label: "Assessments", s: P, subs: [["Current State", P], ["Target Shared", P]] },
+    { label: "Action Plan", s: P, subs: [["Shared", P], ["In Progress", P], ["Completed", P]] }
   ];
   var check = '<svg viewBox="0 0 24 24"><polyline points="4,12 9,17 20,7"/></svg>';
   function esc(s) { return s.replace(/&/g, "&amp;"); }
   function orb(s, size, n) { return '<span class="orb ' + size + (s === D ? '' : ' ' + s) + '">' + (s === D ? check : s === P && n ? n : '') + '</span>'; }
   function row(label, s, date) { return '<div class="ms-row' + (s === P ? ' pending' : '') + '"><span class="lbl">' + esc(label) + '</span><span class="dt">' + (s === P ? '-- --' : date) + '</span></div>'; }
   document.getElementById("tracker").innerHTML = milestones.map(function (m, i) {
-    var last = i === milestones.length - 1, subs = m.s === P ? [] : m.subs;
+    var last = i === milestones.length - 1, subs = m.subs;
     return '<div class="ms"><div class="ms-rail">' + orb(m.s, 'parent', i + 1) + (last ? '' : '<span class="ms-line"></span>') + '</div><div class="ms-body">' +
       row(m.label, m.s, m.date) + (subs.length ? '<div class="subs">' + subs.map(function (s) {
         return '<div class="sub-row">' + orb(s[1], 'sub') + row(s[0], s[1], s[2]) + '</div>'; }).join('') + '</div>' : '') + '</div></div>';
