@@ -620,9 +620,9 @@
   function orb(s, size, n) { return '<span class="orb ' + size + (s === D ? '' : ' ' + s) + '">' + (s === D ? check : s === P && n ? n : '') + '</span>'; }
   function row(label, s, date) { return '<div class="ms-row' + (s === P ? ' pending' : '') + '"><span class="lbl">' + esc(label) + '</span><span class="dt">' + (s === P ? '-- --' : date) + '</span></div>'; }
   document.getElementById("tracker").innerHTML = milestones.map(function (m, i) {
-    var last = i === milestones.length - 1, subs = m.subs;
+    var last = i === milestones.length - 1, subs = m.subs; // condensed: sub-steps show only for started milestones
     return '<div class="ms"><div class="ms-rail">' + orb(m.s, 'parent', i + 1) + (last ? '' : '<span class="ms-line"></span>') + '</div><div class="ms-body">' +
-      row(m.label, m.s, m.date) + (subs.length ? '<div class="subs">' + subs.map(function (s) {
+      row(m.label, m.s, m.date) + (subs.length && m.s !== P ? '<div class="subs">' + subs.map(function (s) {
         return '<div class="sub-row">' + orb(s[1], 'sub') + row(s[0], s[1], s[2]) + '</div>'; }).join('') + '</div>' : '') + '</div></div>';
   }).join('');
 
@@ -726,8 +726,8 @@
       compose = document.createElement('div');
       compose.className = 'card resp-card compose-card'; compose.hidden = true;
       compose.innerHTML = '<div class="resp-head"><h2 class="resp-h">Send a Message</h2></div>' +
-        '<div class="fld compose-subj"><label class="rtf-label" for="cm-subject">Subject <span class="req">*</span></label><input class="inp" id="cm-subject" maxlength="100"></div>' +
-        '<label class="rtf-label" id="cm-label">Message <span class="req">*</span></label>' +
+        '<div class="fld compose-subj"><label class="rtf-label" for="cm-subject">Subject</label><input class="inp" id="cm-subject" maxlength="100"></div>' +
+        '<label class="rtf-label" id="cm-label">Message</label>' +
         '<div class="rtf"><div class="rtf-bar" role="toolbar" aria-label="Formatting">' +
         '<button class="cm-btn rtf-btn" type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>' +
         '<button class="cm-btn rtf-btn" type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button><span class="rtf-sep"></span>' +

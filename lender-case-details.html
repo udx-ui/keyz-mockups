@@ -429,8 +429,6 @@
   .docs-card { margin-top: 16px; }
   .docs-card h2 { margin-bottom: 16px; }
   .docs-table th, .docs-table td { padding: 14px 12px; vertical-align: middle; }
-  .docs-table .cb { width: 40px; }
-  .docs-table input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--blue-base); }
   .docs-table .nowrap { white-space: nowrap; }
   .doc-name { display: inline-flex; align-items: center; gap: 6px; }
   .doc-name a { color: var(--blue-base); text-decoration: none; font-size: 15px; }
@@ -592,7 +590,7 @@
             </section>
             <section class="ov-tile">
               <h3>Loan Parameters</h3>
-              <div class="lr"><span class="l">State</span><span class="v green">CA</span></div>
+              <div class="lr"><span class="l">Location</span><span class="v green">Sacramento, CA</span></div>
               <div class="lr"><span class="l">Loan Type</span><span class="v green">Conventional</span></div>
               <div class="lr"><span class="l">Loan Term &amp; Amortization</span><span class="v green">30 yr Fixed</span></div>
               <div class="lr"><span class="l">Attachment Type</span><span class="v green">Detached</span></div>
@@ -602,10 +600,11 @@
             <section class="ov-tile">
               <h3>Target Loan</h3>
               <div class="lr"><span class="l">Home Price</span><span class="v dark">$645,008</span></div>
-              <div class="lr"><span class="l">Monthly Housing Expenses</span><span class="v dark">$4,826</span></div>
+              <div class="lr"><span class="l">Estimated Housing Expense</span><span class="v dark">$4,826</span></div>
               <div class="lr"><span class="l">Interest Rate</span><span class="v dark">6%</span></div>
               <div class="lr"><span class="l">Debt-to-Income Ratio</span><span class="v dark">28%</span></div>
               <div class="lr"><span class="l">Housing Ratio</span><span class="v dark">28%</span></div>
+              <div class="lr"><span class="l">LTV Ratio</span><span class="v dark">100%</span></div>
             </section>
             <section class="ov-tile">
               <h3>Realtor Details</h3>
@@ -737,20 +736,17 @@
         <h2>Submitted Documents</h2>
         <div class="table-wrap">
           <table class="kz-table docs-table">
-            <thead><tr><th class="cb"><input type="checkbox" aria-label="Select all"></th><th>Name</th><th>Client</th><th>Purpose</th><th>Document Type</th><th>Uploaded</th></tr></thead>
+            <thead><tr><th>Name</th><th>Client</th><th>Purpose</th><th>Document Type</th><th>Uploaded</th></tr></thead>
             <tbody>
                 <tr>
-                  <td class="cb"><input type="checkbox" aria-label="Select W-2 2025.pdf"></td>
                   <td><span class="doc-name"><a href="#" onclick="return false">W-2 2025.pdf</a><svg class="icon info-i" aria-label="Document details"><use href="#i-info"/></svg></span><span class="doc-meta">412 KB &bull; PDF</span></td>
                   <td>Rhonda Santos</td><td>Employment</td><td>W-2</td><td class="nowrap">11/02/2026 10:14:22</td>
                 </tr>
                 <tr>
-                  <td class="cb"><input type="checkbox" aria-label="Select Paystub October 2026.pdf"></td>
                   <td><span class="doc-name"><a href="#" onclick="return false">Paystub October 2026.pdf</a><svg class="icon info-i" aria-label="Document details"><use href="#i-info"/></svg></span><span class="doc-meta">236 KB &bull; PDF</span></td>
                   <td>Rhonda Santos</td><td>Employment</td><td>Pay Stub</td><td class="nowrap">11/02/2026 10:16:05</td>
                 </tr>
                 <tr>
-                  <td class="cb"><input type="checkbox" aria-label="Select Checking Statement Sept 2026.pdf"></td>
                   <td><span class="doc-name"><a href="#" onclick="return false">Checking Statement Sept 2026.pdf</a><svg class="icon info-i" aria-label="Document details"><use href="#i-info"/></svg></span><span class="doc-meta">1,100 KB &bull; PDF</span></td>
                   <td>Rhonda Santos</td><td>Assets</td><td>Bank Statement</td><td class="nowrap">11/03/2026 09:41:57</td>
                 </tr>
@@ -953,7 +949,7 @@
           '</select></div>';
       if (changed) fieldsFor(st).forEach(function (f) {
         if (f.when && form[f.when[0]] !== f.when[1]) return;
-        var id = 'cn-f-' + f.k, v = form[f.k] || '', lab = esc(f.label) + (f.req ? ' <span class="req">*</span>' : '');
+        var id = 'cn-f-' + f.k, v = form[f.k] || '', lab = esc(f.label);
         if (f.type === 'pills') {
           html += '<div class="fld' + (f.options.length > 2 ? ' wide' : '') + '"><span class="fld-label">' + lab + '</span><div class="pills">' + f.options.map(function (o) {
             return '<button type="button" class="pill" data-k="' + f.k + '" aria-pressed="' + (o === v) + '">' + esc(o) + '</button>'; }).join('') + '</div></div>';
@@ -1072,8 +1068,8 @@
       compose = document.createElement('div');
       compose.className = 'card resp-card compose-card'; compose.hidden = true;
       compose.innerHTML = '<div class="resp-head"><h2 class="resp-h">Send a Message</h2></div>' +
-        '<div class="fld compose-subj"><label class="rtf-label" for="cm-subject">Subject <span class="req">*</span></label><input class="inp" id="cm-subject" maxlength="100"></div>' +
-        '<label class="rtf-label" id="cm-label">Message <span class="req">*</span></label>' +
+        '<div class="fld compose-subj"><label class="rtf-label" for="cm-subject">Subject</label><input class="inp" id="cm-subject" maxlength="100"></div>' +
+        '<label class="rtf-label" id="cm-label">Message</label>' +
         '<div class="rtf"><div class="rtf-bar" role="toolbar" aria-label="Formatting">' +
         '<button class="cm-btn rtf-btn" type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>' +
         '<button class="cm-btn rtf-btn" type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button><span class="rtf-sep"></span>' +
