@@ -464,11 +464,14 @@
   .left-col > .partner-card { flex: 1; }
   .partner-card .overview-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .ov-tiles { max-width: none; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 8px 0 0; }
-  /* Graduate: Case Overview as before, natural height */
-  .dash { align-items: start; }
+  /* Graduate: Activity Tracker stretches to the Case Overview height (same as prospect) */
+  .dash { align-items: stretch; }
   .dash > .card { display: block; }
   /* Partner section inside Case Overview (same as prospect) */
   .sub-h { margin: 20px 0 4px; padding-top: 16px; border-top: 1px solid var(--divider); font-size: 16px; font-weight: 600; color: var(--n-900); }
+  /* Graduate Summary modal: the three sections side by side */
+  .modal .modal-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 24px; }
+  @media (max-width: 1100px) { .modal .modal-tiles { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -552,19 +555,38 @@
             <h2>Case Overview</h2>
             <button class="link" type="button" id="open-summary">View</button>
           </div>
-          <div class="overview-row">
-            <div><div class="label-md">Target Home Price</div><div class="value-md">$203,843</div></div>
-            <div><div class="label-md">Down Payment</div><div class="value-md">$40,843</div></div>
-            <div><div class="label-md">Price Range</div><div class="value-md plain">$180,000 - $210,000</div></div>
-          </div>
-          <div class="overview-row last">
-            <div><div class="label-md">State</div><div class="value-md">IA</div></div>
-            <div><div class="label-md">City</div><div class="value-md">Des Moines</div></div>
-            <div><div class="label-md">Household Size</div><div class="value-md plain">2</div></div>
-          </div>
-          <h3 class="sub-h">Realtor Details</h3>
-          <div class="overview-row last">
-            <div><div class="label-md">Realtor</div><div class="value-md plain">Not selected</div></div>
+          <div class="ov-tiles">
+            <section class="ov-tile">
+              <h3>Client Data</h3>
+              <div class="lr"><span class="l">Gross Monthly Income</span><span class="v green">$6,450</span></div>
+              <div class="lr"><span class="l">Current Housing Expense</span><span class="v green">$1,150</span></div>
+              <div class="lr"><span class="l">Monthly Debt</span><span class="v green">$420</span></div>
+              <div class="lr"><span class="l">Available Assets</span><span class="v green">$52,300</span></div>
+              <div class="lr"><span class="l">Down Payment</span><span class="v green">$40,843</span></div>
+              <div class="lr"><span class="l">Credit Score</span><span class="v green">712</span></div>
+            </section>
+            <section class="ov-tile">
+              <h3>Loan Parameters</h3>
+              <div class="lr"><span class="l">City or County, State</span><span class="v green">Des Moines, IA</span></div>
+              <div class="lr"><span class="l">Loan Type</span><span class="v green">Conventional</span></div>
+              <div class="lr"><span class="l">Loan Term &amp; Amortization</span><span class="v green">30 yr Fixed</span></div>
+              <div class="lr"><span class="l">Attachment Type</span><span class="v green">Detached</span></div>
+              <div class="lr"><span class="l">Construction Method</span><span class="v green">SiteBuilt</span></div>
+              <div class="lr"><span class="l">Financed Unit Count</span><span class="v green">1</span></div>
+            </section>
+            <section class="ov-tile">
+              <h3>Target Loan</h3>
+              <div class="lr"><span class="l">Home Price</span><span class="v dark">$203,843</span></div>
+              <div class="lr"><span class="l">Estimated Housing Expense (PITI + HOA)</span><span class="v dark">$1,512</span></div>
+              <div class="lr"><span class="l">Interest Rate</span><span class="v dark">6%</span></div>
+              <div class="lr"><span class="l">Debt to Income Ratio</span><span class="v dark">30%</span></div>
+              <div class="lr"><span class="l">Housing Ratio</span><span class="v dark">23%</span></div>
+              <div class="lr"><span class="l">LTV Ratio</span><span class="v dark">80%</span></div>
+            </section>
+            <section class="ov-tile">
+              <h3>Realtor Details</h3>
+              <div class="lr"><span class="l">Realtor</span><span class="v dark">Not selected</span></div>
+            </section>
           </div>
         </div>
         <div class="card">
@@ -622,16 +644,35 @@
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="summary-title">
       <div class="modal-head"><h2 id="summary-title">Graduate Summary</h2>
         <button class="modal-x" type="button" id="summary-x" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg></button></div>
-          <div class="overview-row">
-            <div><div class="label-md">Target Home Price</div><div class="value-md">$203,843</div></div>
-            <div><div class="label-md">Down Payment</div><div class="value-md">$40,843</div></div>
-            <div><div class="label-md">Price Range</div><div class="value-md plain">$180,000 - $210,000</div></div>
-          </div>
-          <div class="overview-row last">
-            <div><div class="label-md">State</div><div class="value-md">IA</div></div>
-            <div><div class="label-md">City</div><div class="value-md">Des Moines</div></div>
-            <div><div class="label-md">Household Size</div><div class="value-md plain">2</div></div>
-          </div>
+      <div class="ov-tiles modal-tiles">
+        <section class="ov-tile">
+          <h3>Client Data</h3>
+          <div class="lr"><span class="l">Gross Monthly Income</span><span class="v green">$6,450</span></div>
+          <div class="lr"><span class="l">Current Housing Expense</span><span class="v green">$1,150</span></div>
+          <div class="lr"><span class="l">Monthly Debt</span><span class="v green">$420</span></div>
+          <div class="lr"><span class="l">Available Assets</span><span class="v green">$52,300</span></div>
+          <div class="lr"><span class="l">Down Payment</span><span class="v green">$40,843</span></div>
+          <div class="lr"><span class="l">Credit Score</span><span class="v green">712</span></div>
+        </section>
+        <section class="ov-tile">
+          <h3>Loan Parameters</h3>
+          <div class="lr"><span class="l">City or County, State</span><span class="v green">Des Moines, IA</span></div>
+          <div class="lr"><span class="l">Loan Type</span><span class="v green">Conventional</span></div>
+          <div class="lr"><span class="l">Loan Term &amp; Amortization</span><span class="v green">30 yr Fixed</span></div>
+          <div class="lr"><span class="l">Attachment Type</span><span class="v green">Detached</span></div>
+          <div class="lr"><span class="l">Construction Method</span><span class="v green">SiteBuilt</span></div>
+          <div class="lr"><span class="l">Financed Unit Count</span><span class="v green">1</span></div>
+        </section>
+        <section class="ov-tile">
+          <h3>Target Loan</h3>
+          <div class="lr"><span class="l">Home Price</span><span class="v dark">$203,843</span></div>
+          <div class="lr"><span class="l">Estimated Housing Expense (PITI + HOA)</span><span class="v dark">$1,512</span></div>
+          <div class="lr"><span class="l">Interest Rate</span><span class="v dark">6%</span></div>
+          <div class="lr"><span class="l">Debt to Income Ratio</span><span class="v dark">30%</span></div>
+          <div class="lr"><span class="l">Housing Ratio</span><span class="v dark">23%</span></div>
+          <div class="lr"><span class="l">LTV Ratio</span><span class="v dark">80%</span></div>
+        </section>
+      </div>
       <div class="actions"><button class="btn-primary" type="button" id="summary-close">Close</button></div>
     </div>
   </div>
@@ -729,18 +770,27 @@
     });
     document.getElementById('reply-send').addEventListener('click', function () {
       var rows = Array.prototype.map.call(body.children, function (tr) { return Array.prototype.map.call(tr.querySelectorAll('.inp'), function (i) { return i.value.trim(); }); });
-      if (!rows.length) { hint.textContent = 'Add at least one loan option to send a response.'; hint.hidden = false; return; }
+      // A loan option row left completely blank is ignored; send needs at least one loan option or a comment
+      rows = rows.filter(function (r) { return r.some(function (v) { return v; }); });
+      if (!rows.length && !text()) { hint.textContent = 'Add a loan option or a comment to send a response.'; hint.hidden = false; return; }
       if (rows.some(function (r) { return !r[0] || !r[1] || !r[2]; })) { hint.textContent = 'Each loan option needs a loan type, loan term, and interest rate.'; hint.hidden = false; return; }
       if (text().length > LIMIT) { hint.textContent = 'Shorten your comments to 1000 characters or fewer.'; hint.hidden = false; return; }
       var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }, h = d.getHours();
       var stamp = p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + d.getFullYear() + ', ' + ((h % 12) || 12) + ':' + p(d.getMinutes()) + (h < 12 ? ' AM' : ' PM');
       var fmt = function (v, pre, suf) { return v ? pre + v + suf : '--'; };
       var msg = document.createElement('div'); msg.className = 'msg mine'; msg.style.marginTop = '16px';
-      msg.innerHTML = '<div class="msg-head"><h3>Your Response</h3><span class="msg-meta">Sent ' + stamp + '</span></div><div class="msg-body"><div class="sub-label">Loan Options</div>' +
-        '<div class="table-wrap"><table class="kz-table"><thead><tr><th>Loan Type</th><th>Loan Term</th><th>Interest Rate</th><th>APR</th><th>Points</th><th>Cash to Close</th></tr></thead><tbody>' +
-        rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + fmt(r[2], '', '%') + '</td><td>' + fmt(r[3], '', '%') + '</td><td>' + fmt(r[4], '', '') + '</td><td>' + fmt(r[5], '$', '') + '</td></tr>'; }).join('') +
-        '</tbody></table></div><div class="sub-label">Comments</div><div class="cm"></div></div>';
-      msg.querySelector('.cm').innerHTML = text() ? edit.innerHTML : '--';
+      var head = '<div class="msg-head"><h3>Your Response</h3><span class="msg-meta">Sent ' + stamp + '</span></div>';
+      if (rows.length) {
+        msg.innerHTML = head + '<div class="msg-body"><div class="sub-label">Loan Options</div>' +
+          '<div class="table-wrap"><table class="kz-table"><thead><tr><th>Loan Type</th><th>Loan Term</th><th>Interest Rate</th><th>APR</th><th>Points</th><th>Cash to Close</th></tr></thead><tbody>' +
+          rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + fmt(r[2], '', '%') + '</td><td>' + fmt(r[3], '', '%') + '</td><td>' + fmt(r[4], '', '') + '</td><td>' + fmt(r[5], '$', '') + '</td></tr>'; }).join('') +
+          '</tbody></table></div><div class="sub-label">Comments</div><div class="cm"></div></div>';
+        msg.querySelector('.cm').innerHTML = text() ? edit.innerHTML : '--';
+      } else {
+        // Comment only: no loan options table
+        msg.innerHTML = head + '<div class="msg-body"></div>';
+        msg.querySelector('.msg-body').innerHTML = edit.innerHTML;
+      }
       var form = document.getElementById('resp-form'); form.parentNode.insertBefore(msg, form); form.hidden = true;
       var badge = document.getElementById('needs-reply'); if (badge) badge.remove();
       document.dispatchEvent(new CustomEvent('response-sent'));
@@ -783,8 +833,8 @@
       compose = document.createElement('div');
       compose.className = 'card resp-card compose-card'; compose.hidden = true;
       compose.innerHTML = '<div class="resp-head"><h2 class="resp-h">Send a Message</h2></div>' +
-        '<div class="fld compose-subj"><label class="rtf-label" for="cm-subject">Subject <span class="req">*</span></label><input class="inp" id="cm-subject" maxlength="100"></div>' +
-        '<label class="rtf-label" id="cm-label">Message <span class="req">*</span></label>' +
+        '<div class="fld compose-subj"><label class="rtf-label" for="cm-subject">Subject</label><input class="inp" id="cm-subject" maxlength="100"></div>' +
+        '<label class="rtf-label" id="cm-label">Message</label>' +
         '<div class="rtf"><div class="rtf-bar" role="toolbar" aria-label="Formatting">' +
         '<button class="cm-btn rtf-btn" type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>' +
         '<button class="cm-btn rtf-btn" type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button><span class="rtf-sep"></span>' +
