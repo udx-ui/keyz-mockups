@@ -344,6 +344,10 @@
     .lr { gap: 8px; }
     .lr .l { font-size: 14px; }
   }
+  /* Lender Details as a section inside Case Overview */
+  .sub-h { margin: 20px 0 4px; padding-top: 16px; border-top: 1px solid var(--divider); font-size: 16px; font-weight: 600; color: var(--n-900); }
+  .left-col > .card:first-child { flex: none; }
+  .dash { align-items: start; }
 </style>
 </head>
 <body>
@@ -468,9 +472,7 @@
             <div><div class="label-md">Down Payment</div><div class="value-md">$12,000</div></div>
             <div><div class="label-md">Down Payment Assistance</div><div class="value-md">$10,000</div></div>
           </div>
-        </div>
-        <div class="card partner-card">
-          <h2>Lender Details</h2>
+          <h3 class="sub-h">Lender Details</h3>
           <div class="overview-row last loan-row" id="loan-row">
             <div><div class="label-md">Lender Partner</div><div class="value-md">Stifel Bank &amp; Trust</div></div>
             <div><div class="label-md">Loan Status</div><div class="value-md" id="loan-status">--</div></div>

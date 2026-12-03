@@ -466,6 +466,8 @@
   /* Graduate: Case Overview as before, natural height */
   .dash { align-items: start; }
   .dash > .card { display: block; }
+  /* Partner section inside Case Overview (same as prospect) */
+  .sub-h { margin: 20px 0 4px; padding-top: 16px; border-top: 1px solid var(--divider); font-size: 16px; font-weight: 600; color: var(--n-900); }
 </style>
 </head>
 <body>
@@ -551,12 +553,16 @@
             <div><div class="label-md">Down Payment</div><div class="value-md">$40,843</div></div>
             <div><div class="label-md">Price Range</div><div class="value-md plain">$180,000 - $210,000</div></div>
           </div>
-          <div class="overview-row">
+          <div class="overview-row last">
             <div><div class="label-md">State</div><div class="value-md">IA</div></div>
             <div><div class="label-md">City</div><div class="value-md">Des Moines</div></div>
             <div><div class="label-md">Household Size</div><div class="value-md plain">2</div></div>
           </div>
-          <div class="overview-row last"><div style="grid-column:1/-1"><div class="label-md">Lender Details</div><div class="value-md plain">Not selected</div></div></div>
+          <h3 class="sub-h">Lender Details</h3>
+          <div class="overview-row last">
+            <div><div class="label-md">Lender Partner</div><div class="value-md plain">Not selected</div></div>
+            <div><div class="label-md">Loan Status</div><div class="value-md none">--</div></div>
+          </div>
         </div>
         <div class="card">
           <h2>Activity Tracker</h2>
