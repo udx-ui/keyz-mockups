@@ -479,7 +479,7 @@
           </div>
         </div>
 
-          <!-- Prototype only: switch the lender's loan status. Also works from the link: ?loan=pre-approved, under-contract, rate-locked, closed, did-not-close, none -->
+          <!-- Prototype only: switch the lender's loan status. Also works from the link: ?loan=pre-approved, rate-locked, closed, did-not-close, none -->
           <aside class="demo" id="demo" aria-label="Prototype controls">
             <div class="demo-h">Prototype: Loan Status <button class="demo-x" type="button" id="demo-x" aria-label="Hide prototype controls">&times;</button></div>
             <div id="demo-opts"></div>
@@ -928,7 +928,6 @@
     var S = {
       'none':           { label: '--', fields: [] },
       'pre-approved':   { label: 'Pre-Approved', fields: [['Pre-Approval Amount', '$330,000'], ['Pre-Approval Date', '11/10/2026']] },
-      'under-contract': { label: 'Under Contract', fields: [['Purchase Price', '$325,000'], ['Expected Closing Date', '12/18/2026']] },
       'rate-locked':    { label: 'Rate Locked', fields: [['Interest Rate', '6.25%'], ['Lock Expiration Date', '01/15/2027']] },
       'closed':         { label: 'Closed', fields: [['Closing Date', '12/18/2026'], ['Purchase Price', '$325,000'], ['Loan Amount', '$313,625']] },
       'did-not-close':  { label: 'Did Not Close', fields: [['Reason', 'Loan was not approved']] }
