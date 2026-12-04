@@ -444,6 +444,13 @@
   .dash { align-items: stretch; }
   .right-col > .card { display: block; flex: 1; }
   .dl-card .downloads { margin-top: 0; padding-top: 0; border-top: 0; }
+  /* Target Loan: full width, two columns of three */
+  .ov-tile.wide { grid-column: 1 / -1; background: var(--success-bg); border-color: #BBE5C3; }
+  .modal .modal-tiles .ov-tile.wide { background: var(--success-bg); }
+  .ov-tile.wide .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  /* Realtor Details as a section inside Case Overview (same as the realtor page's Lender Details) */
+  .sub-h { margin: 20px 0 4px; padding-top: 16px; border-top: 1px solid var(--divider); font-size: 16px; font-weight: 600; color: var(--n-900); }
+  .overview-row.loan-row { row-gap: 16px; }
 </style>
 </head>
 <body>
@@ -597,22 +604,24 @@
               <div class="lr"><span class="l">Construction Method</span><span class="v green">SiteBuilt</span></div>
               <div class="lr"><span class="l">Financed Unit Count</span><span class="v green">1</span></div>
             </section>
-            <section class="ov-tile">
+            <section class="ov-tile wide">
               <h3>Target Loan</h3>
-              <div class="lr"><span class="l">Home Price</span><span class="v dark">$645,008</span></div>
-              <div class="lr"><span class="l">Estimated Housing Expense</span><span class="v dark">$4,826</span></div>
-              <div class="lr"><span class="l">Interest Rate</span><span class="v dark">6%</span></div>
-              <div class="lr"><span class="l">Debt-to-Income Ratio</span><span class="v dark">28%</span></div>
-              <div class="lr"><span class="l">Housing Ratio</span><span class="v dark">28%</span></div>
-              <div class="lr"><span class="l">LTV Ratio</span><span class="v dark">100%</span></div>
-            </section>
-            <section class="ov-tile">
-              <h3>Realtor Details</h3>
-              <div id="realtor-row"></div>
+              <div class="cols">
+                <div>
+                  <div class="lr"><span class="l">Home Price</span><span class="v green">$645,008</span></div>
+                  <div class="lr"><span class="l">Estimated Housing Expense</span><span class="v green">$4,826</span></div>
+                  <div class="lr"><span class="l">Interest Rate</span><span class="v green">6%</span></div>
+                </div>
+                <div>
+                  <div class="lr"><span class="l">Debt-to-Income Ratio</span><span class="v green">28%</span></div>
+                  <div class="lr"><span class="l">Housing Ratio</span><span class="v green">28%</span></div>
+                  <div class="lr"><span class="l">LTV Ratio</span><span class="v green">100%</span></div>
+                </div>
+              </div>
             </section>
           </div>
-
-
+          <h3 class="sub-h">Realtor Details</h3>
+          <div class="overview-row last loan-row" id="realtor-row"></div>
         </div>
 
 
@@ -917,7 +926,7 @@
         var label = st === 'stopped' ? FINAL_NO : m, rec = st === 'stopped' ? latest(FINAL_NO) : r;
         var orb = st === 'done' ? check : st === 'stopped' ? '<svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>' : st === 'skipped' ? '&ndash;' : i + 1;
         return '<div class="hstep-item ' + st + '" role="listitem"' + (st === 'active' ? ' aria-current="step"' : '') + '><span class="hstep-orb">' + orb + '</span>' +
-          '<span class="hstep-lbl">' + esc(label) + '</span><span class="hstep-dt">' + (st === 'skipped' ? 'Skipped' : rec ? fmtDate(rec.date) : isOpt(m) ? 'Optional' : '-- --') + '</span></div>';
+          '<span class="hstep-lbl">' + esc(label) + '</span><span class="hstep-dt">' + (st === 'skipped' ? 'Skipped' : rec ? fmtDate(rec.date) : '-- --') + '</span></div>';
       }).join('');
     }
     function renderHistory() {
@@ -939,13 +948,13 @@
       if (!done) { var k = ci + 1; nexts.push(CFG.milestones[k]); while (isOpt(CFG.milestones[k]) && k + 1 < CFG.milestones.length) { k++; nexts.push(CFG.milestones[k]); } }
       var opts = done ? [cur] : [cur].concat(nexts, [FINAL_NO]);
       var help = done ? 'This case is closed. You can still add a note.' : 'Statuses are updated in order. Next step: ' +
-        nexts.map(function (m) { return esc(m) + (isOpt(m) ? ' (optional)' : ''); }).join(' or ') + '.';
+        nexts.map(function (m) { return esc(m); }).join(' or ') + '.';
       // "Update Status To": only the moves allowed from here; the stepper above shows where the case is
       var html = done
         ? '<div class="fld"><span class="fld-label">Update Status To</span><div class="fld-closed">This case is closed. You can still add a note.</div></div>'
         : '<div class="fld"><label for="cn-f-status">Update Status To</label><select class="inp" id="cn-f-status">' +
           '<option value="">Select next status</option>' +
-          nexts.concat([FINAL_NO]).map(function (m) { return '<option value="' + esc(m) + '"' + (changed && m === st ? ' selected' : '') + '>' + esc(m) + (isOpt(m) ? ' (optional)' : '') + '</option>'; }).join('') +
+          nexts.concat([FINAL_NO]).map(function (m) { return '<option value="' + esc(m) + '"' + (changed && m === st ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') +
           '</select></div>';
       if (changed) fieldsFor(st).forEach(function (f) {
         if (f.when && form[f.when[0]] !== f.when[1]) return;
@@ -1186,7 +1195,7 @@
     var S = {
       'none':             { label: 'Nothing recorded yet', rows: [['Realtor', 'Not selected'], ['Status', '--']] },
       'selected':         { label: 'Selected', rows: base.concat([['Status', 'Selected'], ['Status Date', '11/06/2026']]) },
-      'home-search':      { label: 'Home Search', rows: base.concat([['Status', 'Home Search'], ['Status Date', '11/20/2026']]) },
+      'home-search':      { label: 'Began Home Search', rows: base.concat([['Status', 'Began Home Search'], ['Status Date', '11/20/2026']]) },
       'under-contract':   { label: 'Under Contract', rows: base.concat([['Status', 'Under Contract'], ['Status Date', '11/30/2026'], ['Offer Price', '$325,000'], ['Expected Closing Date', '12/18/2026']]) },
       'closed':           { label: 'Closed', rows: base.concat([['Status', 'Closed'], ['Status Date', '12/18/2026'], ['Purchase Price', '$325,000'], ['Property ZIP Code', '20148']]) },
       'did-not-purchase': { label: 'Did Not Purchase', rows: base.concat([['Status', 'Did Not Purchase'], ['Status Date', '12/02/2026'], ['Reason', 'Financing fell through']]) }
@@ -1196,10 +1205,11 @@
       if (!S[key]) key = 'selected';
       tile.innerHTML = '';
       S[key].rows.forEach(function (r) {
-        var d = document.createElement('div'); d.className = 'lr';
-        d.innerHTML = '<span class="l"></span><span class="v dark"></span>';
+        var d = document.createElement('div');
+        d.innerHTML = '<div class="label-md"></div><div class="value-md"></div>';
         d.firstChild.textContent = r[0]; d.lastChild.textContent = r[1];
-        if (r[1] === 'Did Not Purchase') d.lastChild.className = 'v stop';
+        if (r[1] === 'Did Not Purchase') d.lastChild.className = 'value-md stop';
+        if (r[1] === 'Not selected' || r[1] === '--') d.lastChild.className = 'value-md plain';
         tile.appendChild(d);
       });
       Array.prototype.forEach.call(opts.children, function (b) { b.setAttribute('aria-pressed', b.dataset.k === key ? 'true' : 'false'); });

@@ -472,6 +472,12 @@
   /* Graduate Summary modal: the three sections side by side */
   .modal .modal-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 24px; }
   @media (max-width: 1100px) { .modal .modal-tiles { grid-template-columns: 1fr; } }
+  /* Target Loan: full width, two columns of three */
+  .ov-tile.wide { grid-column: 1 / -1; background: var(--success-bg); border-color: #BBE5C3; }
+  .modal .modal-tiles .ov-tile.wide { background: var(--success-bg); }
+  .ov-tile.wide .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .modal .modal-tiles .ov-tile.wide { grid-column: auto; }
+  .modal .modal-tiles .ov-tile.wide .cols { grid-template-columns: 1fr; }
 </style>
 </head>
 <body>
@@ -574,14 +580,20 @@
               <div class="lr"><span class="l">Construction Method</span><span class="v green">SiteBuilt</span></div>
               <div class="lr"><span class="l">Financed Unit Count</span><span class="v green">1</span></div>
             </section>
-            <section class="ov-tile">
+            <section class="ov-tile wide">
               <h3>Target Loan</h3>
-              <div class="lr"><span class="l">Home Price</span><span class="v dark">$203,843</span></div>
-              <div class="lr"><span class="l">Estimated Housing Expense</span><span class="v dark">$1,512</span></div>
-              <div class="lr"><span class="l">Interest Rate</span><span class="v dark">6%</span></div>
-              <div class="lr"><span class="l">Debt-to-Income Ratio</span><span class="v dark">30%</span></div>
-              <div class="lr"><span class="l">Housing Ratio</span><span class="v dark">23%</span></div>
-              <div class="lr"><span class="l">LTV Ratio</span><span class="v dark">80%</span></div>
+              <div class="cols">
+                <div>
+                  <div class="lr"><span class="l">Home Price</span><span class="v green">$203,843</span></div>
+                  <div class="lr"><span class="l">Estimated Housing Expense</span><span class="v green">$1,512</span></div>
+                  <div class="lr"><span class="l">Interest Rate</span><span class="v green">6%</span></div>
+                </div>
+                <div>
+                  <div class="lr"><span class="l">Debt-to-Income Ratio</span><span class="v green">30%</span></div>
+                  <div class="lr"><span class="l">Housing Ratio</span><span class="v green">23%</span></div>
+                  <div class="lr"><span class="l">LTV Ratio</span><span class="v green">80%</span></div>
+                </div>
+              </div>
             </section>
           </div>
         </div>
@@ -659,14 +671,20 @@
           <div class="lr"><span class="l">Construction Method</span><span class="v green">SiteBuilt</span></div>
           <div class="lr"><span class="l">Financed Unit Count</span><span class="v green">1</span></div>
         </section>
-        <section class="ov-tile">
+        <section class="ov-tile wide">
           <h3>Target Loan</h3>
-          <div class="lr"><span class="l">Home Price</span><span class="v dark">$203,843</span></div>
-          <div class="lr"><span class="l">Estimated Housing Expense</span><span class="v dark">$1,512</span></div>
-          <div class="lr"><span class="l">Interest Rate</span><span class="v dark">6%</span></div>
-          <div class="lr"><span class="l">Debt-to-Income Ratio</span><span class="v dark">30%</span></div>
-          <div class="lr"><span class="l">Housing Ratio</span><span class="v dark">23%</span></div>
-          <div class="lr"><span class="l">LTV Ratio</span><span class="v dark">80%</span></div>
+          <div class="cols">
+            <div>
+              <div class="lr"><span class="l">Home Price</span><span class="v green">$203,843</span></div>
+              <div class="lr"><span class="l">Estimated Housing Expense</span><span class="v green">$1,512</span></div>
+              <div class="lr"><span class="l">Interest Rate</span><span class="v green">6%</span></div>
+            </div>
+            <div>
+              <div class="lr"><span class="l">Debt-to-Income Ratio</span><span class="v green">30%</span></div>
+              <div class="lr"><span class="l">Housing Ratio</span><span class="v green">23%</span></div>
+              <div class="lr"><span class="l">LTV Ratio</span><span class="v green">80%</span></div>
+            </div>
+          </div>
         </section>
       </div>
       <div class="actions"><button class="btn-primary" type="button" id="summary-close">Close</button></div>

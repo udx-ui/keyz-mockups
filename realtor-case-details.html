@@ -660,7 +660,7 @@
   })();
   // Closing Notes: status updates after selection, saved as a read-only history (newest on top)
   (function () {
-    var CFG = {"by": "Maria Lopez, Realtor", "outcomeOk": "Home Purchased", "notClosed": "Did Not Purchase", "milestones": ["Selected", "Home Search", "Under Contract", "Closed"], "fields": {"Home Search": [], "Under Contract": [{"k": "price", "label": "Offer Price", "type": "money", "req": true}, {"k": "expClose", "label": "Expected Closing Date", "type": "date", "req": true}], "Closed": [{"k": "price", "label": "Purchase Price", "type": "money", "req": true}, {"k": "zip", "label": "Property ZIP Code", "type": "text", "req": true}, {"k": "commRate", "label": "Commission Rate (%)", "type": "number", "req": true}, {"k": "commAmt", "label": "Commission Amount", "type": "money", "req": true}, {"k": "commPaidBy", "label": "Commission Paid By", "type": "select", "options": ["Seller", "Buyer", "Split"], "req": true}], "Did Not Purchase": [{"k": "reason", "label": "Reason", "type": "select", "req": true, "options": ["Client chose another realtor", "Financing fell through", "Client stopped responding", "Client paused or changed their mind", "No suitable home in budget", "Other"]}]}, "seed": [{"status": "Selected", "date": "2026-11-06", "data": {}, "note": "Client selected you as their realtor in the Marketplace.", "by": "Keyz", "at": "11/06/2026, 9:40 AM"}], "optional": []};
+    var CFG = {"by": "Maria Lopez, Realtor", "outcomeOk": "Home Purchased", "notClosed": "Did Not Purchase", "milestones": ["Selected", "Began Home Search", "Under Contract", "Closed"], "fields": {"Began Home Search": [], "Under Contract": [{"k": "price", "label": "Offer Price", "type": "money", "req": true}, {"k": "expClose", "label": "Expected Closing Date", "type": "date", "req": true}], "Closed": [{"k": "price", "label": "Purchase Price", "type": "money", "req": true}, {"k": "zip", "label": "Property ZIP Code", "type": "text", "req": true}, {"k": "commRate", "label": "Commission Rate (%)", "type": "number", "req": true}, {"k": "commAmt", "label": "Commission Amount", "type": "money", "req": true}, {"k": "commPaidBy", "label": "Commission Paid By", "type": "select", "options": ["Seller", "Buyer", "Split"], "req": true}], "Did Not Purchase": [{"k": "reason", "label": "Reason", "type": "select", "req": true, "options": ["Client chose another realtor", "Financing fell through", "Client stopped responding", "Client paused or changed their mind", "No suitable home in budget", "Other"]}]}, "seed": [{"status": "Selected", "date": "2026-11-06", "data": {}, "note": "Client selected you as their realtor in the Marketplace.", "by": "Keyz", "at": "11/06/2026, 9:40 AM"}], "optional": []};
     var $ = function (id) { return document.getElementById(id); };
     var check = '<svg viewBox="0 0 24 24"><polyline points="4,12 9,17 20,7"/></svg>';
     var records = CFG.seed.slice(), form = {}, FINAL_OK = CFG.milestones[CFG.milestones.length - 1], FINAL_NO = CFG.notClosed;
@@ -716,7 +716,7 @@
           '</select></div>';
       if (changed) fieldsFor(st).forEach(function (f) {
         if (f.when && form[f.when[0]] !== f.when[1]) return;
-        var id = 'cn-f-' + f.k, v = form[f.k] || '', lab = esc(f.label) + (f.req ? ' <span class="req">*</span>' : '');
+        var id = 'cn-f-' + f.k, v = form[f.k] || '', lab = esc(f.label);
         if (f.type === 'pills') {
           html += '<div class="fld' + (f.options.length > 2 ? ' wide' : '') + '"><span class="fld-label">' + lab + '</span><div class="pills">' + f.options.map(function (o) {
             return '<button type="button" class="pill" data-k="' + f.k + '" aria-pressed="' + (o === v) + '">' + esc(o) + '</button>'; }).join('') + '</div></div>';
@@ -810,8 +810,8 @@
       compose = document.createElement('div');
       compose.className = 'card resp-card compose-card'; compose.hidden = true;
       compose.innerHTML = '<div class="resp-head"><h2 class="resp-h">Send a Message</h2></div>' +
-        '<div class="fld compose-subj"><label class="rtf-label" for="cm-subject">Subject <span class="req">*</span></label><input class="inp" id="cm-subject" maxlength="100"></div>' +
-        '<label class="rtf-label" id="cm-label">Message <span class="req">*</span></label>' +
+        '<div class="fld compose-subj"><label class="rtf-label" for="cm-subject">Subject</label><input class="inp" id="cm-subject" maxlength="100"></div>' +
+        '<label class="rtf-label" id="cm-label">Message</label>' +
         '<div class="rtf"><div class="rtf-bar" role="toolbar" aria-label="Formatting">' +
         '<button class="cm-btn rtf-btn" type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button>' +
         '<button class="cm-btn rtf-btn" type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button><span class="rtf-sep"></span>' +
