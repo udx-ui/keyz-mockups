@@ -348,6 +348,11 @@
   .sub-h { margin: 20px 0 4px; padding-top: 16px; border-top: 1px solid var(--divider); font-size: 16px; font-weight: 600; color: var(--n-900); }
   .left-col > .card:first-child { flex: none; }
   .dash { align-items: start; }
+  /* Case Overview stretches to the Activity Tracker height (white, no gap) */
+  .dash { align-items: stretch; }
+  .dash > .card { display: block; }
+  .dash > .left-col { display: flex; flex-direction: column; }
+  .dash > .left-col > .card:first-child { flex: 1; }
 </style>
 </head>
 <body>
