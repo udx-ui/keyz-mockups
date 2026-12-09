@@ -479,12 +479,12 @@
           </div>
           <h3 class="sub-h">Lender Details</h3>
           <div class="overview-row last loan-row" id="loan-row">
-            <div><div class="label-md">Lender Partner</div><div class="value-md">Stifel Bank &amp; Trust</div></div>
+            <div><div class="label-md">Lender Partner</div><div class="value-md" id="lender-partner">Stifel Bank &amp; Trust</div></div>
             <div><div class="label-md">Loan Status</div><div class="value-md" id="loan-status">--</div></div>
           </div>
         </div>
 
-          <!-- Prototype only: switch the lender's loan status. Also works from the link: ?loan=pre-approved, rate-locked, closed, did-not-close, none -->
+          <!-- Prototype only: switch the lender's loan status. Also works from the link: ?loan=no-lender, none, pre-approved, rate-locked, closed, did-not-close -->
           <aside class="demo" id="demo" aria-label="Prototype controls">
             <div class="demo-h">Prototype: Loan Status <button class="demo-x" type="button" id="demo-x" aria-label="Hide prototype controls">&times;</button></div>
             <div id="demo-opts"></div>
@@ -931,6 +931,7 @@
   // Loan Status on the Realtor Case Overview: comes from the lender's Closing Notes; the details shown depend on the status
   (function () {
     var S = {
+      'no-lender':      { label: '--', lender: '--', fields: [] },
       'none':           { label: '--', fields: [] },
       'pre-approved':   { label: 'Pre-Approved', fields: [['Pre-Approval Amount', '$330,000'], ['Pre-Approval Date', '11/10/2026']] },
       'rate-locked':    { label: 'Rate Locked', fields: [['Interest Rate', '6.25%'], ['Lock Expiration Date', '01/15/2027']] },
@@ -942,6 +943,7 @@
       if (!S[key]) key = 'pre-approved';
       var st = S[key];
       status.textContent = st.label; status.className = 'value-md' + (key === 'did-not-close' ? ' stop' : '');
+      document.getElementById('lender-partner').textContent = st.lender || 'Stifel Bank & Trust';
       Array.prototype.forEach.call(row.querySelectorAll('.loan-extra'), function (e) { e.remove(); });
       st.fields.forEach(function (f) {
         var d = document.createElement('div'); d.className = 'loan-extra';
@@ -952,7 +954,7 @@
       var u = new URL(location.href); u.searchParams.set('loan', key);
       try { history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
     }
-    opts.innerHTML = Object.keys(S).map(function (k) { return '<button type="button" class="opt" data-k="' + k + '">' + (k === 'none' ? 'Nothing recorded yet' : S[k].label) + '</button>'; }).join('');
+    opts.innerHTML = Object.keys(S).map(function (k) { return '<button type="button" class="opt" data-k="' + k + '">' + (k === 'none' ? 'Nothing recorded yet' : k === 'no-lender' ? 'No lender selected yet' : S[k].label) + '</button>'; }).join('');
     opts.addEventListener('click', function (e) { var b = e.target.closest('.opt'); if (b) show(b.dataset.k); });
     document.getElementById('demo-x').addEventListener('click', function () { document.getElementById('demo').hidden = true; });
     show(new URLSearchParams(location.search).get('loan') || 'pre-approved');
