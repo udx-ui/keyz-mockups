@@ -468,14 +468,6 @@
   .dash > .card { display: block; }
   /* Partner section inside Case Overview (same as prospect) */
   .sub-h { margin: 20px 0 4px; padding-top: 16px; border-top: 1px solid var(--divider); font-size: 16px; font-weight: 600; color: var(--n-900); }
-  /* Realtor graduate: Case Overview is locked until the graduate chooses this realtor */
-  .dash { align-items: stretch; }
-  .dash > .card:first-child { display: flex; flex-direction: column; }
-  .locked { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 24px; }
-  .locked .lock-ic { width: 64px; height: 64px; border-radius: 50%; background: var(--n-100, #F2F4F7); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
-  .locked .lock-ic svg { width: 28px; height: 28px; fill: none; stroke: var(--n-600); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-  .locked h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; color: var(--n-900); }
-  .locked p { margin: 0; font-size: 16px; color: var(--n-600); max-width: 360px; }
 </style>
 </head>
 <body>
@@ -552,11 +544,19 @@
     <div class="tabpanel" role="tabpanel" id="panel-dashboard" aria-labelledby="tab-dashboard">
       <div class="dash">
         <div class="card">
-          <h2>Case Overview</h2>
-          <div class="locked">
-            <span class="lock-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="1.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><line x1="12" y1="15" x2="12" y2="17.5"/></svg></span>
-            <h3>Data Locked</h3>
-            <p>This data will be available once the graduate chooses you as their realtor.</p>
+          <div class="card-head">
+            <h2>Case Overview</h2>
+            <button class="link" type="button" id="open-summary">View</button>
+          </div>
+          <div class="overview-row">
+            <div><div class="label-md">Target Home Price</div><div class="value-md">$203,843</div></div>
+            <div><div class="label-md">Down Payment</div><div class="value-md">$40,843</div></div>
+            <div><div class="label-md">Price Range</div><div class="value-md">$180,000 - $210,000</div></div>
+          </div>
+          <div class="overview-row last">
+            <div><div class="label-md">State</div><div class="value-md">IA</div></div>
+            <div><div class="label-md">City</div><div class="value-md">Des Moines</div></div>
+            <div><div class="label-md">Household Size</div><div class="value-md">2</div></div>
           </div>
         </div>
         <div class="card">
@@ -599,6 +599,24 @@
     </div>
   </section>
 
+  <!-- Graduate Summary modal (DS GraduateSynopsisView) -->
+  <div class="modal-back" id="summary" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="summary-title">
+      <div class="modal-head"><h2 id="summary-title">Graduate Summary</h2>
+        <button class="modal-x" type="button" id="summary-x" aria-label="Close"><svg class="icon" viewBox="0 0 24 24"><line x1="4" y1="4" x2="20" y2="20"/><line x1="20" y1="4" x2="4" y2="20"/></svg></button></div>
+          <div class="overview-row">
+            <div><div class="label-md">Target Home Price</div><div class="value-md">$203,843</div></div>
+            <div><div class="label-md">Down Payment</div><div class="value-md">$40,843</div></div>
+            <div><div class="label-md">Price Range</div><div class="value-md">$180,000 - $210,000</div></div>
+          </div>
+          <div class="overview-row last">
+            <div><div class="label-md">State</div><div class="value-md">IA</div></div>
+            <div><div class="label-md">City</div><div class="value-md">Des Moines</div></div>
+            <div><div class="label-md">Household Size</div><div class="value-md">2</div></div>
+          </div>
+      <div class="actions"><button class="btn-primary" type="button" id="summary-close">Close</button></div>
+    </div>
+  </div>
 
 </main>
 
@@ -645,7 +663,6 @@
   // Graduate Summary modal
   (function () {
     var m = document.getElementById('summary'), opener = document.getElementById('open-summary');
-    if (!m || !opener) return;
     function close() { m.hidden = true; opener.focus(); }
     opener.addEventListener('click', function () { m.hidden = false; document.getElementById('summary-close').focus(); });
     document.getElementById('summary-close').addEventListener('click', close);
