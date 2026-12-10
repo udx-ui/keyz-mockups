@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us and Report an Issue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Keyz Design System tokens (src/tokens). Portal colour follows the portal the form is opened from. */
+  :root {
+    --n-900: #020617; --n-800: #0F172A; --n-700: #1E293B; --n-600: #334155; --n-500: #475569;
+    --n-400: #94A3B8; --n-300: #AEBDCC; --n-200: #CBD5E1; --label: #64748B; --divider: #E2E8F0;
+    --subtle: #F8FAFC; --field: #FAFBFD; --white: #FFFFFF;
+    --success: #008800; --success-bg: #F0FDF4; --error: #C00000;
+    --warn: #ED6C02; --warn-bg: #FFF1DA;
+    --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px; --r-full: 9999px;
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08); --shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+    --font: Inter, sans-serif;
+    /* Client Portal (purple) by default */
+    --p: #3F0FB7; --p-hover: #2E098B; --p-light: #F1EEFC; --p-100: #E6DDFB; --p-on: #FFFFFF; --p-text: #3F0FB7;
+  }
+  body[data-portal="partner"] { --p: #2342EE; --p-hover: #1633CF; --p-light: #E9EDFF; --p-100: #DDE6FF; --p-on: #FFFFFF; --p-text: #2342EE; }
+  /* Operation Portal: yellow fill, purple text (DS Operational rule) */
+  body[data-portal="ops"] { --p: #F5C400; --p-hover: #DDB000; --p-light: #FFF8DB; --p-100: #FBE9A3; --p-on: #3F0FB7; --p-text: #3F0FB7; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: var(--font); font-size: 14px; line-height: 1.5; color: var(--n-700); background: #F0F3FD; -webkit-font-smoothing: antialiased; }
+  .icon { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  [hidden] { display: none !important; }
+
+  /* Prototype bar (not part of the design) */
+  .proto { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 24px;
+           background: var(--white); border-bottom: 1px dashed var(--n-300); font-size: 12px; color: var(--n-600); }
+  .proto b { color: var(--n-800); }
+  .seg { display: inline-flex; border: 1px solid var(--divider); border-radius: var(--r-md); overflow: hidden; }
+  .seg button { border: 0; background: var(--white); padding: 6px 12px; font: 500 12px var(--font); color: var(--n-600); cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--divider); }
+  .seg button[aria-pressed="true"] { background: var(--n-800); color: var(--white); }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
+  .opt-h { display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--label); }
+  .opt-sub { margin: 0 0 16px; font-size: 14px; color: var(--n-500); }
+
+  /* ===== Option A: Contact Us page ===== */
+  .contact { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); background: var(--white); border-radius: var(--r-xl); box-shadow: var(--shadow-md); overflow: hidden; }
+  .aside { position: relative; padding: 36px 32px; background: var(--p-light); color: var(--n-700); overflow: hidden; }
+  .aside::after { content: ""; position: absolute; right: -80px; bottom: -80px; width: 240px; height: 240px; border-radius: 50%; background: var(--p-100); opacity: .7; }
+  .aside h1 { margin: 0 0 8px; font-size: 28px; font-weight: 600; line-height: 1.3; color: var(--n-900); }
+  .aside p { margin: 0 0 24px; font-size: 16px; color: var(--n-600); }
+  .steps { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+  .steps li { display: flex; gap: 12px; }
+  .steps .n { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+              background: var(--p); color: var(--p-on); font-weight: 600; font-size: 13px; }
+  .steps b { display: block; font-size: 15px; color: var(--n-800); }
+  .steps span { font-size: 14px; color: var(--n-500); }
+  .direct { position: relative; z-index: 1; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(15,23,42,.08); font-size: 14px; color: var(--n-600); }
+  .direct a { color: var(--p-text); font-weight: 600; text-decoration: none; }
+
+  .form { padding: 32px 36px 36px; }
+  .q { margin: 0 0 10px; font-size: 16px; font-weight: 600; color: var(--n-900); }
+  .topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .topic { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; text-align: left; cursor: pointer;
+           background: var(--white); border: 1px solid var(--divider); border-radius: var(--r-lg); font: inherit; color: var(--n-700);
+           transition: border-color .15s, box-shadow .15s, transform .15s; }
+  .topic:hover { border-color: var(--p); transform: translateY(-1px); }
+  .topic .ti { width: 36px; height: 36px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; background: var(--subtle); color: var(--n-600); }
+  .topic b { font-size: 14px; color: var(--n-800); }
+  .topic small { font-size: 12px; color: var(--n-500); line-height: 1.4; }
+  .topic[aria-pressed="true"] { border-color: var(--p); box-shadow: 0 0 0 3px var(--p-light); }
+  .topic[aria-pressed="true"] .ti { background: var(--p); color: var(--p-on); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+  .full { grid-column: 1 / -1; }
+  .fld label, .fld .fl { display: block; margin-bottom: 6px; font-size: 14px; color: var(--n-600); }
+  .fld .opt { color: var(--label); }
+  .inp { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--n-200); border-radius: var(--r-sm); background: var(--field);
+         font: 16px var(--font); color: var(--n-900); }
+  select.inp { appearance: none; background: var(--field) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z' fill='%23334155'/%3E%3C/svg%3E") no-repeat right 10px center/20px; padding-right: 36px; }
+  .inp:hover { border-color: var(--n-400); }
+  .inp:focus { outline: none; border-color: var(--p-text); box-shadow: 0 0 0 3px rgba(63,15,183,.10); }
+  .ro { min-height: 44px; display: flex; align-items: center; gap: 10px; font-size: 16px; color: var(--n-800); }
+  .ro small { font-size: 13px; color: var(--label); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { height: 40px; padding: 0 16px; border: 1px solid var(--n-200); border-radius: var(--r-full); background: var(--white); cursor: pointer;
+          font: 14px var(--font); color: var(--n-600); display: inline-flex; align-items: center; gap: 8px; }
+  .pill:hover { border-color: var(--p); }
+  .pill[aria-pressed="true"] { border-color: var(--p); background: var(--p-light); color: var(--n-900); font-weight: 600; }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; }
+  .other { padding: 16px; border: 1px solid var(--divider); border-radius: var(--r-md); background: var(--subtle); }
+  .other .grid { gap: 14px 16px; }
+
+  .rtf { border: 1px solid #D4DCE8; border-radius: var(--r-md); background: var(--white); }
+  .rtf:focus-within { border-color: var(--p-text); box-shadow: 0 0 0 3px rgba(63,15,183,.10); }
+  .rtf-bar { display: flex; gap: 4px; padding: 4px 8px; border-bottom: 1px solid var(--divider); }
+  .rtf-btn { width: 28px; height: 28px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--n-600); font: 14px var(--font); cursor: pointer; }
+  .rtf-btn:hover { background: var(--subtle); }
+  .rtf-edit { min-height: 120px; padding: 12px; font-size: 16px; color: var(--n-900); outline: none; }
+  .rtf-edit:empty::before { content: attr(data-placeholder); color: var(--n-300); }
+  .count { margin-top: 4px; text-align: right; font-size: 12px; color: var(--label); }
+  .count.over { color: var(--error); }
+
+  .drop { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px dashed var(--n-300); border-radius: var(--r-md); background: var(--field); cursor: pointer; }
+  .drop:hover { border-color: var(--p); }
+  .drop .di { width: 40px; height: 40px; border-radius: var(--r-md); background: var(--white); border: 1px solid var(--divider); display: flex; align-items: center; justify-content: center; color: var(--n-500); }
+  .drop b { display: block; font-size: 14px; color: var(--n-800); }
+  .drop span { font-size: 12px; color: var(--label); }
+  .file { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 10px; border-radius: var(--r-full); background: var(--p-light); font-size: 13px; color: var(--n-800); }
+  .file button { border: 0; background: none; color: var(--n-500); cursor: pointer; font-size: 16px; line-height: 1; }
+
+  .auto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--r-md); background: var(--subtle); font-size: 13px; color: var(--n-500); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--r-full); background: var(--white); border: 1px solid var(--divider); color: var(--n-700); }
+
+  .actions { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+  .btn { height: 44px; padding: 0 28px; border-radius: var(--r-md); font: 500 16px var(--font); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .btn-p { border: 1px solid var(--p); background: var(--p); color: var(--p-on); }
+  .btn-p:hover { background: var(--p-hover); border-color: var(--p-hover); }
+  .btn-o { border: 1px solid var(--p-text); background: var(--white); color: var(--p-text); }
+  .btn-o:hover { background: var(--p-light); }
+  .hint { margin: 10px 0 0; font-size: 13px; color: var(--error); }
+  .sendto { font-size: 13px; color: var(--label); }
+
+  .done { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 56px 24px; }
+  .done .ok { width: 64px; height: 64px; border-radius: 50%; background: var(--success-bg); color: var(--success); display: flex; align-items: center; justify-content: center; }
+  .done .ok svg { width: 32px; height: 32px; stroke-width: 2; }
+  .done h2 { margin: 6px 0 0; font-size: 22px; font-weight: 600; color: var(--n-900); }
+  .done p { margin: 0; max-width: 440px; font-size: 15px; color: var(--n-500); }
+  .ref { margin-top: 6px; padding: 8px 14px; border-radius: var(--r-md); background: var(--subtle); font-size: 14px; color: var(--n-700); }
+  .ref b { font-variant-numeric: tabular-nums; }
+
+  /* ===== Option B: Report an Issue panel (header icon) ===== */
+  .stage { position: relative; height: 760px; border-radius: var(--r-xl); overflow: hidden; background: var(--white); box-shadow: var(--shadow-md); }
+  .fakebar { height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 20px; border-bottom: 1px solid var(--divider); background: var(--p-light); }
+  .fakebar .logo { font-size: 22px; font-weight: 700; color: var(--n-900); }
+  .fakebar .pt { font-size: 18px; font-weight: 600; color: var(--p-text); }
+  .fakebar .sp { flex: 1; }
+  .hdr-btn { position: relative; width: 40px; height: 40px; border-radius: var(--r-full); border: 1px solid transparent; background: transparent; color: var(--n-600); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .hdr-btn:hover, .hdr-btn[aria-expanded="true"] { background: var(--white); border-color: var(--divider); color: var(--p-text); }
+  .hdr-btn .icon { width: 22px; height: 22px; }
+  .tip { position: absolute; top: 46px; right: -6px; white-space: nowrap; padding: 4px 8px; border-radius: var(--r-sm); background: var(--n-800); color: var(--white); font-size: 12px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .hdr-btn:hover .tip { opacity: 1; }
+  .ghost { padding: 24px; display: grid; grid-template-columns: 1.9fr 1fr; gap: 16px; }
+  .ghost div { height: 120px; border-radius: var(--r-md); background: linear-gradient(90deg, #F1F5F9, #F8FAFC); }
+  .ghost div.t { height: 300px; }
+  .scrim { position: absolute; inset: 64px 0 0 0; background: rgba(15,23,42,.25); }
+  .panel { position: absolute; top: 64px; right: 0; bottom: 0; width: 460px; max-width: 100%; display: flex; flex-direction: column; background: var(--white); box-shadow: -8px 0 24px rgba(0,0,0,.10); }
+  .panel-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 24px 24px 12px; }
+  .panel-h h2 { margin: 0; font-size: 20px; font-weight: 600; color: var(--n-900); }
+  .panel-h p { margin: 4px 0 0; font-size: 14px; color: var(--n-500); }
+  .x { width: 36px; height: 36px; border: 0; border-radius: var(--r-full); background: none; color: var(--n-600); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .x:hover { background: var(--subtle); }
+  .panel-b { flex: 1; overflow: auto; padding: 8px 24px 24px; display: flex; flex-direction: column; gap: 18px; }
+  .panel-f { padding: 16px 24px; border-top: 1px solid var(--divider); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .panel .rtf-edit { min-height: 100px; }
+  .btn { white-space: nowrap; }
+  .panel-f .btn { padding: 0 20px; }
+  .panel-f .sendto { line-height: 1.3; }
+  .impact { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .impact .pill { justify-content: center; border-radius: var(--r-md); padding: 0 8px; font-size: 13px; }
+
+  @media (max-width: 900px) {
+    .contact { grid-template-columns: 1fr; }
+    .topics { grid-template-columns: 1fr 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    .ghost { grid-template-columns: 1fr; }
+  }
+
+  /* ===== Single entry: help icon (header) + Contact Us link (footer) open one side panel ===== */
+  .stage { height: 860px; display: flex; flex-direction: column; }
+  .fakefoot { margin-top: auto; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; border-top: 1px solid var(--divider); font-size: 13px; color: var(--label); background: var(--white); }
+  .fakefoot a { color: var(--p-text); font-weight: 500; text-decoration: none; cursor: pointer; margin-left: 20px; }
+  .fakefoot a:hover { text-decoration: underline; }
+  .panel { width: 540px; }
+  .panel .topics { grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+  .panel .topic { flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; }
+  .panel .topic .ti { width: 32px; height: 32px; }
+  .panel .topic div { display: flex; flex-direction: column; }
+  .panel .grid { grid-template-columns: 1fr; gap: 16px; }
+</style>
+</head>
+<body data-portal="client">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bug" viewBox="0 0 24 24"><path d="M8 6.5V5a4 4 0 0 1 8 0v1.5"/><rect x="6" y="6.5" width="12" height="14" rx="6"/><line x1="12" y1="10" x2="12" y2="20"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="3" y1="18" x2="6.5" y2="16.5"/><line x1="21" y1="18" x2="17.5" y2="16.5"/><line x1="3" y1="6" x2="6.5" y2="8"/><line x1="21" y1="6" x2="17.5" y2="8"/></symbol>
+  <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5"/><path d="M9.2 9.2a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.7"/><circle cx="12" cy="17.2" r=".6"/></symbol>
+  <symbol id="i-idea" viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.7V18h6v-2c0-.7.3-1.3.8-1.7A6.5 6.5 0 0 0 12 2.5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="1.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><line x1="12" y1="15" x2="12" y2="17.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M22.5,17c0,0.828-0.672,1.5-1.5,1.5H3c-0.828,0-1.5-0.672-1.5-1.5V6c0-0.829,0.672-1.5,1.5-1.5h18c0.828,0,1.5,0.671,1.5,1.5V17z"/><polyline points="22,5 12,13 2,5"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="1.5" y="3.5" width="21" height="17" rx="1.5"/><circle cx="8" cy="9" r="2"/><polyline points="22.5,16 16.5,10.5 7,19.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="4,12 9,17 20,7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><polygon points="22.5,1.5 1.5,10 9,13 12,22.5"/><line x1="22.5" y1="1.5" x2="9" y2="13"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3"/><path d="M12 22.5S4.5 15 4.5 9a7.5 7.5 0 0 1 15 0c0 6-7.5 13.5-7.5 13.5z"/></symbol>
+</svg>
+
+<div class="proto" aria-label="Prototype controls">
+  <b>Prototype</b>
+  <span>Opened from:</span>
+  <span class="seg" id="portal-seg">
+    <button type="button" data-portal="client" aria-pressed="true">Client Portal</button>
+    <button type="button" data-portal="partner" aria-pressed="false">Partner Portal</button>
+    <button type="button" data-portal="ops" aria-pressed="false">Operation Portal</button>
+  </span>
+  <span>Click the help icon in the header or Contact Us in the footer to open the form.</span>
+</div>
+
+<main class="wrap">
+  <div class="stage">
+    <div class="fakebar">
+      <span class="logo">Keyz</span><span class="pt" id="portal-name">Client Portal</span><span class="sp"></span>
+      <button type="button" class="hdr-btn" id="open-hdr" aria-expanded="true" aria-controls="panel" aria-label="Contact Us"><svg class="icon"><use href="#i-question"/></svg><span class="tip">Contact Us</span></button>
+    </div>
+    <div class="ghost"><div class="t"></div><div class="t"></div><div></div><div></div></div>
+    <div class="fakefoot"><span>&copy; 2026 Keyz, LLC</span><span><a>Privacy</a><a>Terms</a><a id="open-foot">Contact Us</a></span></div>
+    <div class="scrim" id="scrim"></div>
+
+    <aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="p-title">
+      <div class="panel-h">
+        <div><h2 id="p-title">Contact Us</h2><p>Tell us what's going on and Keyz Support will reply by email.</p></div>
+        <button type="button" class="x" id="close" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+
+      <div class="panel-b" id="form">
+        <div class="fld">
+          <p class="q">What do you need help with?</p>
+          <div class="topics" id="topics">
+            <button type="button" class="topic" data-t="issue" aria-pressed="false"><span class="ti"><svg class="icon"><use href="#i-bug"/></svg></span><div><b>Report an Issue</b><small>Something isn't working</small></div></button>
+            <button type="button" class="topic" data-t="question" aria-pressed="false"><span class="ti"><svg class="icon"><use href="#i-question"/></svg></span><div><b>Ask a Question</b><small>How do I…?</small></div></button>
+            <button type="button" class="topic" data-t="feedback" aria-pressed="false"><span class="ti"><svg class="icon"><use href="#i-idea"/></svg></span><div><b>Share Feedback</b><small>Ideas and suggestions</small></div></button>
+            <button type="button" class="topic" data-t="access" aria-pressed="false"><span class="ti"><svg class="icon"><use href="#i-lock"/></svg></span><div><b>Account &amp; Access</b><small>Sign in, users, permissions</small></div></button>
+          </div>
+        </div>
+
+        <div class="grid" id="fields" hidden>
+          <div class="fld">
+            <label for="portal">Portal</label>
+            <select class="inp" id="portal">
+              <option value="client">Client Portal</option>
+              <option value="partner">Partner Portal</option>
+              <option value="ops">Operation Portal</option>
+            </select>
+          </div>
+          <div class="fld"><span class="fl">From</span><div class="ro">Uma Das <small>uma.das@keyzforme.com</small></div></div>
+
+          <div class="fld" data-show="issue access">
+            <span class="fl">Who is this for?</span>
+            <div class="pills" id="for">
+              <button type="button" class="pill" data-v="me" aria-pressed="true">Myself</button>
+              <button type="button" class="pill" data-v="other" aria-pressed="false">Someone else</button>
+            </div>
+          </div>
+          <div class="other" id="other" hidden>
+            <div class="fld" style="margin-bottom:12px"><label for="oname">Their Name</label><input class="inp" id="oname"></div>
+            <div class="fld"><label for="oemail">Their Email</label><input class="inp" id="oemail" inputmode="email"></div>
+          </div>
+
+          <div class="fld"><label for="subject">Subject</label><input class="inp" id="subject" maxlength="100"></div>
+
+          <div class="fld" data-show="issue">
+            <span class="fl">How much is this affecting you?</span>
+            <div class="impact pills" id="impact">
+              <button type="button" class="pill" data-v="Blocking my work" aria-pressed="false">Blocking my work</button>
+              <button type="button" class="pill" data-v="Slowing me down" aria-pressed="false">Slowing me down</button>
+              <button type="button" class="pill" data-v="Minor" aria-pressed="false">Minor</button>
+            </div>
+          </div>
+
+          <div class="fld">
+            <span class="fl" id="msg-l">What happened?</span>
+            <div class="rtf">
+              <div class="rtf-bar"><button class="rtf-btn" type="button" data-cmd="bold"><b>B</b></button><button class="rtf-btn" type="button" data-cmd="italic"><i>I</i></button><button class="rtf-btn" type="button" data-cmd="insertUnorderedList">&bull;</button></div>
+              <div class="rtf-edit" id="msg" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="msg-l" data-placeholder=""></div>
+            </div>
+            <div class="count" id="count">1000 characters remaining</div>
+          </div>
+
+          <div class="fld" data-show="issue feedback">
+            <span class="fl">Screenshot <span class="opt">(optional)</span></span>
+            <div class="drop" data-file="file"><span class="di"><svg class="icon"><use href="#i-image"/></svg></span><div><b>Add a screenshot</b><span>PNG or JPG, up to 10 MB</span></div></div>
+            <div id="file"></div>
+          </div>
+
+          <div class="fld" data-show="issue">
+            <div class="auto"><span>Included automatically:</span><span class="chip" id="auto-portal">Client Portal</span><span class="chip">Page: Case Details</span><span class="chip">Chrome on Mac</span><span class="chip" id="auto-time">--</span></div>
+          </div>
+        </div>
+        <p class="hint" id="hint" hidden></p>
+      </div>
+
+      <div class="panel-b done" id="done" hidden>
+        <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span>
+        <h2>Thanks, we've got it</h2>
+        <p>Your message went to Keyz Support. We'll reply to <b>uma.das@keyzforme.com</b>.</p>
+        <div class="ref">Reference <b id="ref">KZ-10482</b></div>
+      </div>
+
+      <div class="panel-f">
+        <span class="sendto">To support@keyzforme.com</span>
+        <span style="display:flex;gap:12px"><button type="button" class="btn btn-o" id="cancel">Cancel</button><button type="button" class="btn btn-p" id="send">Send</button></span>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var NAMES = { client: 'Client Portal', partner: 'Partner Portal', ops: 'Operation Portal' };
+  var COPY = {
+    issue: ['What happened?', 'What were you doing, and what did you expect to happen?'],
+    question: ['Your question', 'Ask us anything about Keyz.'],
+    feedback: ['Your feedback', 'What would make Keyz better for you?'],
+    access: ['What do you need?', 'For example: add a user, reset access, change a role.']
+  };
+  var LIMIT = 1000, ref = 10481;
+  function stamp() { var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }, h = d.getHours();
+    return p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + d.getFullYear() + ', ' + ((h % 12) || 12) + ':' + p(d.getMinutes()) + (h < 12 ? ' AM' : ' PM'); }
+  function press(group, btn) { Array.prototype.forEach.call(group.querySelectorAll('[aria-pressed]'), function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); }); }
+  function val(group) { var b = group.querySelector('[aria-pressed="true"]'); return b ? (b.dataset.v || b.dataset.t) : ''; }
+  function text() { return $('msg').innerText.replace(/\u00a0/g, ' ').trim(); }
+
+  function setPortal(p) {
+    document.body.dataset.portal = p; press($('portal-seg'), $('portal-seg').querySelector('[data-portal="' + p + '"]'));
+    $('portal').value = p; $('auto-portal').textContent = NAMES[p]; $('portal-name').textContent = NAMES[p];
+  }
+  $('portal-seg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setPortal(b.dataset.portal); });
+  $('portal').addEventListener('change', function () { $('auto-portal').textContent = NAMES[this.value]; });
+
+  function upd() { var ed = $('msg'); if (!text() && !ed.querySelector('li')) ed.innerHTML = ''; var left = LIMIT - text().length; $('count').textContent = left + ' characters remaining'; $('count').className = 'count' + (left < 0 ? ' over' : ''); }
+  $('msg').addEventListener('input', upd);
+  Array.prototype.forEach.call(document.querySelectorAll('.rtf-btn'), function (b) {
+    b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    b.addEventListener('click', function () { $('msg').focus(); document.execCommand(b.dataset.cmd); upd(); });
+  });
+  document.querySelector('.drop').addEventListener('click', function () {
+    var box = $('file'); box.innerHTML = '<span class="file"><svg class="icon" style="width:16px;height:16px"><use href="#i-image"/></svg>screenshot.png <button type="button" aria-label="Remove">&times;</button></span>';
+    box.querySelector('button').addEventListener('click', function () { box.innerHTML = ''; });
+  });
+  $('for').addEventListener('click', function (e) { var b = e.target.closest('.pill'); if (!b) return; press($('for'), b); $('other').hidden = b.dataset.v !== 'other'; });
+  $('impact').addEventListener('click', function (e) { var b = e.target.closest('.pill'); if (b) press($('impact'), b); });
+
+  function applyTopic() {
+    var t = val($('topics'));
+    $('fields').hidden = !t; if (!t) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#fields [data-show]'), function (el) { el.hidden = el.dataset.show.split(' ').indexOf(t) < 0; });
+    $('other').hidden = ['issue', 'access'].indexOf(t) < 0 || val($('for')) !== 'other';
+    $('msg-l').textContent = COPY[t][0]; $('msg').dataset.placeholder = COPY[t][1];
+    $('hint').hidden = true;
+  }
+  $('topics').addEventListener('click', function (e) { var b = e.target.closest('.topic'); if (!b) return; press($('topics'), b); applyTopic(); });
+
+  function reset() {
+    press($('topics'), null); press($('impact'), null); press($('for'), $('for').querySelector('[data-v="me"]'));
+    ['subject', 'oname', 'oemail'].forEach(function (id) { $(id).value = ''; });
+    $('msg').innerHTML = ''; upd(); $('file').innerHTML = ''; $('auto-time').textContent = stamp();
+    $('form').hidden = false; $('done').hidden = true; $('send').hidden = false; $('cancel').textContent = 'Cancel'; $('hint').hidden = true; applyTopic();
+  }
+  function show(open) { $('panel').hidden = !open; $('scrim').hidden = !open; $('open-hdr').setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  $('open-hdr').addEventListener('click', function () { reset(); show(true); });
+  $('open-foot').addEventListener('click', function () { reset(); show(true); });
+  $('close').addEventListener('click', function () { show(false); });
+  $('cancel').addEventListener('click', function () { show(false); });
+  $('scrim').addEventListener('click', function () { show(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('panel').hidden) show(false); });
+
+  $('send').addEventListener('click', function () {
+    var t = val($('topics')), miss = [], h = $('hint');
+    if (!t) { h.textContent = 'Choose what you need help with.'; h.hidden = false; return; }
+    if (!$('other').hidden) { if (!$('oname').value.trim()) miss.push('Their Name'); if (!$('oemail').value.trim()) miss.push('Their Email'); }
+    if (!$('subject').value.trim()) miss.push('Subject');
+    if (t === 'issue' && !val($('impact'))) miss.push('How much is this affecting you');
+    if (!text()) miss.push(COPY[t][0].replace('?', ''));
+    if (miss.length) { h.textContent = 'Please add: ' + miss.join(', ') + '.'; h.hidden = false; return; }
+    if (text().length > LIMIT) { h.textContent = 'Shorten your message to 1000 characters or fewer.'; h.hidden = false; return; }
+    $('ref').textContent = 'KZ-' + (++ref); $('form').hidden = true; $('done').hidden = false; $('send').hidden = true; $('cancel').textContent = 'Close';
+  });
+
+  // Deep link: #partner or #ops sets the portal
+  var h0 = location.hash.slice(1); if (NAMES[h0]) setPortal(h0);
+  reset();
+})();
+</script>
+</body>
+</html>
