@@ -351,6 +351,7 @@
   .pill:hover { border-color: var(--blue-base); }
   .pill[aria-pressed="true"] { border-color: var(--blue-base); background: var(--blue-light); color: #1225A8; font-weight: 600; }
   .fld.wide { grid-column: 1 / -1; }
+  .fld-ro { height: 44px; display: flex; align-items: center; font-size: 16px; font-weight: 500; color: var(--n-800); }
   .fld-closed { height: 44px; display: flex; align-items: center; font-size: 16px; color: var(--n-600); }
   .fld-help { margin-top: 4px; font-size: 12px; color: var(--label); }
   .cn-note { margin-top: 16px; }
@@ -629,11 +630,11 @@
           <div class="downloads">
             <h2>Downloads</h2>
             <div class="dl-row">
-              <span>MISMO File</span>
+              <span>iLAD File (MISMO v3.4)</span>
               <span><button class="link" type="button"><svg class="icon"><use href="#i-download"/></svg>Download</button></span>
             </div>
             <div class="dl-row">
-              <span>Data and Documents</span>
+              <span>Submitted Documents</span>
               <span><button class="link" type="button"><svg class="icon"><use href="#i-download"/></svg>Download</button></span>
             </div>
           </div>
@@ -717,8 +718,8 @@
         <div class="card-head">
           <h2>Client Data</h2>
           <div class="data-actions">
-            <button class="link" type="button"><svg class="icon"><use href="#i-download"/></svg>All Data</button>
-            <button class="link" type="button"><svg class="icon"><use href="#i-download"/></svg>MISMO</button>
+            <button class="link" type="button"><svg class="icon"><use href="#i-download"/></svg>Submitted Documents</button>
+            <button class="link" type="button"><svg class="icon"><use href="#i-download"/></svg>iLAD File (MISMO v3.4)</button>
           </div>
         </div>
         <div class="data-list">
@@ -902,7 +903,7 @@
   })();
   // Closing Notes: status updates after selection, saved as a read-only history (newest on top)
   (function () {
-    var CFG = {"by": "Jordan Blake, Lender", "outcomeOk": "Loan Closed", "notClosed": "Did Not Close", "milestones": ["Selected", "Pre-Approved", "Rate Locked", "Closed"], "fields": {"Pre-Approved": [{"k": "preAmt", "label": "Pre-Approval Amount", "type": "money", "req": true}, {"k": "loanType", "label": "Loan Type", "type": "select", "options": ["Conventional", "FHA", "VA", "USDA", "Other"], "req": true}], "Rate Locked": [{"k": "rate", "label": "Interest Rate (%)", "type": "number", "req": true}, {"k": "lockExp", "label": "Lock Expiration Date", "type": "date", "req": true}], "Closed": [{"k": "loanType", "label": "Loan Type", "type": "select", "options": ["Conventional", "FHA", "VA", "USDA", "Other"], "req": true}, {"k": "loanAmt", "label": "Loan Amount", "type": "money", "req": true}, {"k": "price", "label": "Purchase Price", "type": "money", "req": true}], "Did Not Close": [{"k": "reason", "label": "Reason", "type": "select", "req": true, "options": ["Client chose another lender", "Loan was not approved", "Client stopped responding", "Client paused or changed their mind", "Client could not find a home", "Other"]}]}, "seed": [{"status": "Selected", "date": "2026-11-06", "data": {}, "note": "Client selected you as their lender in the Marketplace.", "by": "Keyz", "at": "11/06/2026, 9:40 AM"}], "optional": ["Rate Locked"]};
+    var CFG = {"by": "Jordan Blake, Lender", "outcomeOk": "Loan Closed", "notClosed": "Did Not Close", "milestones": ["Selected", "Pre-Approved", "Rate Locked", "Closed"], "fields": {"Pre-Approved": [{"k": "preAmt", "label": "Pre-Approval Amount", "type": "money", "req": true}, {"k": "loanType", "label": "Loan Type", "type": "select", "options": ["Conventional", "FHA", "VA", "USDA", "Other"], "req": true}], "Rate Locked": [{"k": "rate", "label": "Interest Rate (%)", "type": "number", "req": true}, {"k": "lockExp", "label": "Lock Expiration Date", "type": "date", "req": true}], "Closed": [{"k": "loanAmt", "label": "Loan Amount", "type": "money", "req": true}, {"k": "price", "label": "Purchase Price", "type": "money", "req": true}, {"k": "rate", "label": "Interest Rate (%)", "type": "number", "req": true}, {"k": "loanType", "label": "Loan Type", "type": "select", "options": ["Conventional", "FHA", "VA", "USDA", "Other"], "req": true}], "Did Not Close": [{"k": "reason", "label": "Reason", "type": "select", "req": true, "options": ["Client chose another lender", "Loan was not approved", "Client stopped responding", "Client paused or changed their mind", "Client could not find a home", "Other"]}]}, "seed": [{"status": "Selected", "date": "2026-11-06", "data": {}, "note": "Client selected you as their lender in the Marketplace.", "by": "Keyz", "at": "11/06/2026, 9:40 AM"}], "optional": ["Rate Locked"]};
     var $ = function (id) { return document.getElementById(id); };
     var check = '<svg viewBox="0 0 24 24"><polyline points="4,12 9,17 20,7"/></svg>';
     var records = CFG.seed.slice(), form = {}, FINAL_OK = CFG.milestones[CFG.milestones.length - 1], FINAL_NO = CFG.notClosed;
@@ -926,7 +927,7 @@
         var label = st === 'stopped' ? FINAL_NO : m, rec = st === 'stopped' ? latest(FINAL_NO) : r;
         var orb = st === 'done' ? check : st === 'stopped' ? '<svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>' : st === 'skipped' ? '&ndash;' : i + 1;
         return '<div class="hstep-item ' + st + '" role="listitem"' + (st === 'active' ? ' aria-current="step"' : '') + '><span class="hstep-orb">' + orb + '</span>' +
-          '<span class="hstep-lbl">' + esc(label) + '</span><span class="hstep-dt">' + (st === 'skipped' ? 'Skipped' : rec ? fmtDate(rec.date) : '-- --') + '</span></div>';
+          '<span class="hstep-lbl">' + esc(label) + '</span><span class="hstep-dt">' + (st === 'skipped' ? '-- --' : rec ? fmtDate(rec.date) : '-- --') + '</span></div>';
       }).join('');
     }
     function renderHistory() {
@@ -957,6 +958,13 @@
           nexts.concat([FINAL_NO]).map(function (m) { return '<option value="' + esc(m) + '"' + (changed && m === st ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') +
           '</select></div>';
       if (changed) fieldsFor(st).forEach(function (f) {
+        // Closed: Loan Type comes from Pre-Approved and shows read-only
+        var pa = latest('Pre-Approved');
+        if (st === 'Closed' && f.k === 'loanType' && pa && pa.data.loanType) {
+          form.loanType = pa.data.loanType;
+          html += '<div class="fld"><span class="fld-label">' + esc(f.label) + '</span><div class="fld-ro">' + esc(pa.data.loanType) + '</div></div>';
+          return;
+        }
         if (f.when && form[f.when[0]] !== f.when[1]) return;
         var id = 'cn-f-' + f.k, v = form[f.k] || '', lab = esc(f.label);
         if (f.type === 'pills') {
@@ -999,6 +1007,12 @@
       if (!changed) { form = { status: st, date: d0() }; }
       hint.hidden = true;
       var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }, h = d.getHours();
+      // Rate Locked not recorded before Closed: fill it in from Closed (same date, Closed's interest rate)
+      if (form.status === 'Closed' && !latest('Rate Locked')) {
+        var d0_ = new Date(), p0 = function (n) { return (n < 10 ? '0' : '') + n; }, h0 = d0_.getHours();
+        records.push({ status: 'Rate Locked', date: form.date, data: { rate: form.rate }, note: '', noteHtml: '', noteOnly: false, by: CFG.by,
+          at: p0(d0_.getMonth() + 1) + '/' + p0(d0_.getDate()) + '/' + d0_.getFullYear() + ', ' + ((h0 % 12) || 12) + ':' + p0(d0_.getMinutes()) + (h0 < 12 ? ' AM' : ' PM') });
+      }
       records.push({ status: form.status, date: form.date, data: form, note: note, noteHtml: note ? $('cn-note').innerHTML : '', noteOnly: !changed, by: CFG.by,
         at: p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + d.getFullYear() + ', ' + ((h % 12) || 12) + ':' + p(d.getMinutes()) + (h < 12 ? ' AM' : ' PM') });
       form = {}; $('cn-note').innerHTML = ''; $('cn-count').textContent = '1000 characters remaining';
