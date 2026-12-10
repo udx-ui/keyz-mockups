@@ -220,14 +220,6 @@
 
         <div class="grid">
           <div class="fld">
-            <label for="a-portal">Portal</label>
-            <select class="inp" id="a-portal">
-              <option value="client">Client Portal</option>
-              <option value="partner">Partner Portal</option>
-              <option value="ops">Operation Portal</option>
-            </select>
-          </div>
-          <div class="fld">
             <span class="fl">From</span>
             <div class="ro">Uma Das <small>uma.das@keyzforme.com</small></div>
           </div>
@@ -311,10 +303,9 @@
   // Prototype: portal + option switch
   function setPortal(p) {
     document.body.dataset.portal = p; press($('portal-seg'), $('portal-seg').querySelector('[data-portal="' + p + '"]'));
-    $('a-portal').value = p; $('a-auto-portal').textContent = NAMES[p];
+    $('a-auto-portal').textContent = NAMES[p];
   }
   $('portal-seg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setPortal(b.dataset.portal); });
-  $('a-portal').addEventListener('change', function () { $('a-auto-portal').textContent = NAMES[this.value]; });
   // Shared bits
   function wireRtf(ed, count) {
     function upd() { if (!text(ed) && !ed.querySelector('li')) ed.innerHTML = ''; var left = LIMIT - text(ed).length; count.textContent = left + ' characters remaining'; count.className = 'count' + (left < 0 ? ' over' : ''); }
