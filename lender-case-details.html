@@ -463,6 +463,9 @@
   .btn-cancel { height: 44px; padding: 0 28px; border-radius: var(--r-md); border: 1px solid var(--blue-base); background: var(--white);
                 color: var(--blue-base); font-family: var(--font); font-size: 16px; cursor: pointer; }
   .rec .hint { margin: 8px 0 0; }
+  .modal.sm { max-width: 560px; padding: 24px; }
+  .modal.sm p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--n-700); }
+  .modal.sm .modal-actions { display: flex; gap: 16px; margin-top: 24px; }
 </style>
 </head>
 <body>
@@ -808,7 +811,7 @@
           <p class="hint" id="cn-hint" hidden></p>
           <div class="actions"><button class="btn-primary" type="button" id="cn-submit">Submit</button></div>
           </div>
-          <p class="cn-closed" id="cn-closed" hidden>This case is closed.</p>
+          <p class="cn-closed" id="cn-closed" hidden>Final status recorded. No more updates can be made.</p>
 
         <div class="cn-section">
           <h3>History</h3>
@@ -819,6 +822,14 @@
   </section>
 
   <!-- DPA program detail modal -->
+  <div class="modal-back" id="final-modal" hidden>
+    <div class="modal sm" role="dialog" aria-modal="true" aria-labelledby="final-title">
+      <div class="modal-head"><h2 id="final-title">Confirm Final Status</h2>
+        <button class="modal-x" type="button" id="final-x" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <p id="final-msg"></p>
+      <div class="modal-actions"><button class="btn-primary" type="button" id="final-ok">Submit</button><button class="btn-cancel" type="button" id="final-cancel">Cancel</button></div>
+    </div>
+  </div>
   <div class="modal-back" id="dpa-modal" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dpa-modal-title">
       <div class="modal-head"><h2 id="dpa-modal-title">More Info</h2>
@@ -957,7 +968,7 @@
         if (f.type === 'select') return '<div class="fld"><label for="' + id + '">' + lab + '</label><select class="inp" id="' + id + '" data-ek="' + f.k + '"><option value="">Select</option>' +
           f.options.map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></div>';
         return '<div class="fld"><label for="' + id + '">' + lab + '</label><input class="inp" id="' + id + '" data-ek="' + f.k + '" value="' + esc(v) + '"' +
-          (f.type === 'date' ? ' type="date"' : f.type === 'money' ? ' inputmode="decimal" placeholder="$"' : f.type === 'number' ? ' inputmode="numeric"' : '') + '></div>';
+          (f.type === 'date' ? ' type="date"' + (f.k === 'date' ? ' max="' + d0() + '"' : '') : f.type === 'money' ? ' inputmode="decimal" placeholder="$"' : f.type === 'number' ? ' inputmode="numeric"' : '') + '></div>';
       }).join('');
       return (html ? '<div class="form-grid">' + html + '</div>' : '') +
         '<div class="rtf"><div class="rtf-bar" role="toolbar" aria-label="Formatting"><button class="rtf-btn" type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button><button class="rtf-btn" type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button><span class="rtf-sep"></span><button class="rtf-btn" type="button" data-cmd="insertUnorderedList" aria-label="Bullet list"><svg viewBox="0 0 24 24"><line x1="9" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="9" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></button><button class="rtf-btn" type="button" data-cmd="insertOrderedList" aria-label="Numbered list"><svg viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 4v4M3 14h2l-2 3h2" stroke-width="1.5"/></svg></button></div><div class="rtf-edit" id="cn-e-note" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note" data-placeholder="Add a note...">' + (ed._note !== undefined ? ed._note : (r.noteHtml || esc(r.note || ''))) + '</div></div>' +
@@ -978,6 +989,7 @@
       if (ed.reason === 'Other' && !note) missing.push('a Note explaining the reason');
       if (r.noteOnly && !note) missing.push('a Note');
       if (note.length > 1000) { hint.textContent = 'Shorten your note to 1000 characters or fewer.'; hint.hidden = false; return; }
+      if (ed.date > d0()) { hint.textContent = 'Date cannot be in the future.'; hint.hidden = false; return; }
       if (missing.length) { hint.textContent = 'Please add: ' + missing.join(', ') + '.'; hint.hidden = false; return; }
       r.date = ed.date || r.date; var d = JSON.parse(JSON.stringify(ed)); delete d.date; delete d._note; d.status = r.data && r.data.status; r.data = d;
       r.note = note; r.noteHtml = note ? el.innerHTML : '';
@@ -1009,11 +1021,11 @@
       var nexts = [];
       if (!done) { var k = ci + 1; nexts.push(CFG.milestones[k]); while (isOpt(CFG.milestones[k]) && k + 1 < CFG.milestones.length) { k++; nexts.push(CFG.milestones[k]); } }
       var opts = done ? [cur] : [cur].concat(nexts, [FINAL_NO]);
-      var help = done ? 'This case is closed. You can still add a note.' : 'Statuses are updated in order. Next step: ' +
+      var help = done ? 'Final status recorded. No more updates can be made.' : 'Statuses are updated in order. Next step: ' +
         nexts.map(function (m) { return esc(m); }).join(' or ') + '.';
       // "Update Status To": only the moves allowed from here; the stepper above shows where the case is
       var html = done
-        ? '<div class="fld"><span class="fld-label">Update Status To</span><div class="fld-closed">This case is closed. You can still add a note.</div></div>'
+        ? '<div class="fld"><span class="fld-label">Update Status To</span><div class="fld-closed">Final status recorded. No more updates can be made.</div></div>'
         : '<div class="fld"><label for="cn-f-status">Update Status To</label><select class="inp" id="cn-f-status">' +
           '<option value="">Select next status</option>' +
           nexts.concat([FINAL_NO]).map(function (m) { return '<option value="' + esc(m) + '"' + (changed && m === st ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') +
@@ -1036,7 +1048,7 @@
             f.options.map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></div>';
         } else {
           html += '<div class="fld"><label for="' + id + '">' + lab + '</label><input class="inp" id="' + id + '" data-k="' + f.k + '" value="' + esc(v) + '"' +
-            (f.type === 'date' ? ' type="date"' : f.type === 'money' ? ' inputmode="decimal" placeholder="$"' : f.type === 'number' ? ' inputmode="numeric"' : '') + '></div>';
+            (f.type === 'date' ? ' type="date"' + (f.k === 'date' ? ' max="' + d0() + '"' : '') : f.type === 'money' ? ' inputmode="decimal" placeholder="$"' : f.type === 'number' ? ' inputmode="numeric"' : '') + '></div>';
         }
       });
       $('cn-form').innerHTML = html;
@@ -1061,13 +1073,27 @@
     $('cn-submit').addEventListener('click', function () {
       // Never a disabled button: a message explains what is missing.
       var hint = $('cn-hint'), note = noteText(), missing = [], st = form.status || current(), changed = st !== current();
-      if (!changed && !note) { hint.textContent = 'Choose the next status or add a note before submitting.'; hint.hidden = false; return; }
+      if (!changed) { hint.textContent = 'Choose the next status before submitting.'; hint.hidden = false; return; }
       if (changed) fieldsFor(st).forEach(function (f) { if (f.req && !form[f.k]) missing.push(f.label); });
       if (form.reason === 'Other' && !note) missing.push('a Note explaining the reason');
       if (note.length > 1000) { hint.textContent = 'Shorten your note to 1000 characters or fewer.'; hint.hidden = false; return; }
+      if (changed && form.date > d0()) { hint.textContent = 'Date cannot be in the future.'; hint.hidden = false; return; }
       if (missing.length) { hint.textContent = 'Please add: ' + missing.join(', ') + '.'; hint.hidden = false; return; }
-      if (!changed) { form = { status: st, date: d0() }; }
       hint.hidden = true;
+      // Final status (Closed or Did Not Close): confirm first, since everything locks after it
+      if (form.status === FINAL_OK || form.status === FINAL_NO) {
+        $('final-msg').innerHTML = '<strong>' + esc(form.status) + '</strong> is the final status. After you submit, you will not be able to add or change anything in Closing Notes, including History.';
+        $('final-modal').hidden = false; $('final-ok').focus(); return;
+      }
+      saveStatus(note);
+    });
+    function closeFinal() { $('final-modal').hidden = true; }
+    $('final-x').addEventListener('click', closeFinal);
+    $('final-cancel').addEventListener('click', closeFinal);
+    $('final-modal').addEventListener('click', function (e) { if (e.target === this) closeFinal(); });
+    $('final-ok').addEventListener('click', function () { closeFinal(); saveStatus(noteText()); });
+    function saveStatus(note) {
+      var changed = true;
       var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }, h = d.getHours();
       // Rate Locked not recorded before Closed: fill it in from Closed (same date, Closed's interest rate)
       if (form.status === 'Closed' && !latest('Rate Locked')) {
@@ -1079,7 +1105,7 @@
         at: p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + d.getFullYear() + ', ' + ((h % 12) || 12) + ':' + p(d.getMinutes()) + (h < 12 ? ' AM' : ' PM') });
       form = {}; $('cn-note').innerHTML = ''; $('cn-count').textContent = '1000 characters remaining';
       renderForm(); renderHistory();
-    });
+    }
     renderForm(); renderHistory();
   })();
   // Deep link: add #responses, #dashboard, #documents or #closing-notes to the end of the address to open that tab
