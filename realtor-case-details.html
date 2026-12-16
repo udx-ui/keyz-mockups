@@ -378,6 +378,8 @@
   .modal-x:hover { background: var(--surface-subtle); }
   .modal-x .icon { width: 14px; height: 14px; stroke-width: 1.5; }
   .modal.sm { max-width: 560px; padding: 24px; }
+  /* Opens next to the Submit button, so it stays in view when the page is shown inside a tall frame (Justinmind) */
+  #final-modal { align-items: flex-start; }
   .modal.sm p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--n-700); }
   .modal.sm .modal-actions { display: flex; gap: 16px; margin-top: 24px; }
 </style>
@@ -866,7 +868,10 @@
       // Final status (Closed or Did Not Purchase): confirm first, since everything locks after it
       if (form.status === FINAL_OK || form.status === FINAL_NO) {
         $('final-msg').innerHTML = '<strong>' + esc(form.status) + '</strong> is the final status. After you submit, you will not be able to add or change anything in Closing Notes, including History.';
-        $('final-modal').hidden = false; $('final-ok').focus(); return;
+        $('final-modal').hidden = false;
+        var bt = $('cn-submit').getBoundingClientRect().top, box = $('final-modal').querySelector('.modal');
+        box.style.marginTop = Math.max(0, Math.min(bt - 240, window.innerHeight - box.offsetHeight - 64)) + 'px';
+        box.scrollIntoView({ block: 'nearest' }); $('final-ok').focus({ preventScroll: true }); return;
       }
       saveStatus(note);
     });
@@ -874,7 +879,9 @@
     $('final-x').addEventListener('click', closeFinal);
     $('final-cancel').addEventListener('click', closeFinal);
     $('final-modal').addEventListener('click', function (e) { if (e.target === this) closeFinal(); });
-    $('final-ok').addEventListener('click', function () { closeFinal(); saveStatus(noteText()); });
+    $('final-ok').addEventListener('click', function () { closeFinal(); saveStatus(noteText());
+      // The page gets shorter once the form is removed: bring the Closing Notes card back into view so the screen is never blank
+      $('cn-closed').closest('.card, section') ? $('cn-closed').closest('.card, section').scrollIntoView({ block: 'start' }) : $('cn-closed').scrollIntoView({ block: 'center' }); });
     function saveStatus(note) {
       var changed = true;
       var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; }, h = d.getHours();
