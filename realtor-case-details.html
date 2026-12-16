@@ -378,8 +378,6 @@
   .modal-x:hover { background: var(--surface-subtle); }
   .modal-x .icon { width: 14px; height: 14px; stroke-width: 1.5; }
   .modal.sm { max-width: 560px; padding: 24px; }
-  /* Opens next to the Submit button, so it stays in view when the page is shown inside a tall frame (Justinmind) */
-  #final-modal { align-items: flex-start; }
   .modal.sm p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--n-700); }
   .modal.sm .modal-actions { display: flex; gap: 16px; margin-top: 24px; }
 </style>
@@ -869,12 +867,24 @@
       if (form.status === FINAL_OK || form.status === FINAL_NO) {
         $('final-msg').innerHTML = '<strong>' + esc(form.status) + '</strong> is the final status. After you submit, you will not be able to add or change anything in Closing Notes, including History.';
         $('final-modal').hidden = false;
-        var bt = $('cn-submit').getBoundingClientRect().top, box = $('final-modal').querySelector('.modal');
-        box.style.marginTop = Math.max(0, Math.min(bt - 240, window.innerHeight - box.offsetHeight - 64)) + 'px';
-        box.scrollIntoView({ block: 'nearest' }); $('final-ok').focus({ preventScroll: true }); return;
+        placeFinal(); $('final-ok').focus({ preventScroll: true }); return;
       }
       saveStatus(note);
     });
+    // Center the modal in the part of the page the person can see. Inside Justinmind the page sits in a tall frame,
+    // so the browser window is not the visible area: ask the browser which part of the frame is on screen.
+    function placeFinal() {
+      var box = $('final-modal').querySelector('.modal');
+      box.style.marginTop = '0px';
+      if (window.self === window.top || !window.IntersectionObserver) { $('final-modal').style.alignItems = 'center'; return; }
+      $('final-modal').style.alignItems = 'flex-start';
+      var io = new IntersectionObserver(function (entries) {
+        io.disconnect();
+        var r = entries[0].intersectionRect, top = r.height ? r.top : 0, h = r.height || window.innerHeight;
+        box.style.marginTop = Math.max(0, top + (h - box.offsetHeight) / 2 - 32) + 'px';
+      });
+      io.observe(document.documentElement);
+    }
     function closeFinal() { $('final-modal').hidden = true; }
     $('final-x').addEventListener('click', closeFinal);
     $('final-cancel').addEventListener('click', closeFinal);
