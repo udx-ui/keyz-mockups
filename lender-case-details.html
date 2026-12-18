@@ -470,6 +470,10 @@
   .orb.active { background: var(--white); border: 2px solid var(--success); box-shadow: 0 0 0 3px var(--success-bg); }
   .orb.pending { background: var(--n-200); color: var(--n-500); font-size: 11px; font-weight: 600; }
   .ms-row.pending .lbl { color: var(--n-400); } .ms-row.pending .dt { color: var(--n-300); }
+  /* DS TextField startAdornment "$" for money fields */
+  .adorn { position: relative; }
+  .adorn .pre { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; line-height: 1; color: var(--n-500); pointer-events: none; user-select: none; }
+  .adorn .inp { padding-left: 26px; }
 </style>
 </head>
 <body>
@@ -972,8 +976,8 @@
           return '<button type="button" class="pill" data-ek="' + f.k + '" aria-pressed="' + (o === v) + '">' + esc(o) + '</button>'; }).join('') + '</div></div>';
         if (f.type === 'select') return '<div class="fld"><label for="' + id + '">' + lab + '</label><select class="inp" id="' + id + '" data-ek="' + f.k + '"><option value="">Select</option>' +
           f.options.map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></div>';
-        return '<div class="fld"><label for="' + id + '">' + lab + '</label><input class="inp" id="' + id + '" data-ek="' + f.k + '" value="' + esc(v) + '"' +
-          (f.type === 'date' ? ' type="date"' + (f.k === 'date' ? ' max="' + d0() + '"' : '') : f.type === 'money' ? ' inputmode="decimal" placeholder="$"' : f.type === 'number' ? ' inputmode="numeric"' : '') + '></div>';
+        return '<div class="fld"><label for="' + id + '">' + lab + '</label>' + (f.type === 'money' ? '<div class="adorn"><span class="pre" aria-hidden="true">$</span>' : '') + '<input class="inp" id="' + id + '" data-ek="' + f.k + '" value="' + esc(v) + '"' +
+          (f.type === 'date' ? ' type="date"' + (f.k === 'date' ? ' max="' + d0() + '"' : '') : f.type === 'money' ? ' inputmode="decimal"' : f.type === 'number' ? ' inputmode="numeric"' : '') + '>' + (f.type === 'money' ? '</div>' : '') + '</div>';
       }).join('');
       return (html ? '<div class="form-grid">' + html + '</div>' : '') +
         '<div class="rtf"><div class="rtf-bar" role="toolbar" aria-label="Formatting"><button class="rtf-btn" type="button" data-cmd="bold" aria-label="Bold"><b>B</b></button><button class="rtf-btn" type="button" data-cmd="italic" aria-label="Italic"><i>I</i></button><span class="rtf-sep"></span><button class="rtf-btn" type="button" data-cmd="insertUnorderedList" aria-label="Bullet list"><svg viewBox="0 0 24 24"><line x1="9" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="9" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></button><button class="rtf-btn" type="button" data-cmd="insertOrderedList" aria-label="Numbered list"><svg viewBox="0 0 24 24"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 4v4M3 14h2l-2 3h2" stroke-width="1.5"/></svg></button></div><div class="rtf-edit" id="cn-e-note" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note" data-placeholder="Add a note...">' + (ed._note !== undefined ? ed._note : (r.noteHtml || esc(r.note || ''))) + '</div></div>' +
@@ -1007,6 +1011,7 @@
     function renderTracker() {
       var closedRec = latest('Closed') || latest(FINAL_NO), locked = isLocked();
       var post = [
+        { label: 'Graduated', rec: { date: '2026-10-25' } },
         { label: 'Final Selection', rec: latest('Selected') },
         { label: 'Pre-Approval', rec: latest('Pre-Approved') },
         { label: 'Rate Lock', rec: latest('Rate Locked') },
@@ -1076,8 +1081,8 @@
           html += '<div class="fld"><label for="' + id + '">' + lab + '</label><select class="inp" id="' + id + '" data-k="' + f.k + '"><option value="">Select</option>' +
             f.options.map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></div>';
         } else {
-          html += '<div class="fld"><label for="' + id + '">' + lab + '</label><input class="inp" id="' + id + '" data-k="' + f.k + '" value="' + esc(v) + '"' +
-            (f.type === 'date' ? ' type="date"' + (f.k === 'date' ? ' max="' + d0() + '"' : '') : f.type === 'money' ? ' inputmode="decimal" placeholder="$"' : f.type === 'number' ? ' inputmode="numeric"' : '') + '></div>';
+          html += '<div class="fld"><label for="' + id + '">' + lab + '</label>' + (f.type === 'money' ? '<div class="adorn"><span class="pre" aria-hidden="true">$</span>' : '') + '<input class="inp" id="' + id + '" data-k="' + f.k + '" value="' + esc(v) + '"' +
+            (f.type === 'date' ? ' type="date"' + (f.k === 'date' ? ' max="' + d0() + '"' : '') : f.type === 'money' ? ' inputmode="decimal"' : f.type === 'number' ? ' inputmode="numeric"' : '') + '>' + (f.type === 'money' ? '</div>' : '') + '</div>';
         }
       });
       $('cn-form').innerHTML = html;
