@@ -380,6 +380,10 @@
   .modal.sm { max-width: 560px; padding: 24px; }
   .modal.sm p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--n-700); }
   .modal.sm .modal-actions { display: flex; gap: 16px; margin-top: 24px; }
+  /* SCRUM-461: post-prospect steps use the DS VerticalMilestoneStepper states (done, active, pending) */
+  .orb.active { background: var(--white); border: 2px solid var(--success); box-shadow: 0 0 0 3px var(--success-bg); }
+  .orb.pending { background: var(--n-200); color: var(--n-500); font-size: 11px; font-weight: 600; }
+  .ms-row.pending .lbl { color: var(--n-400); } .ms-row.pending .dt { color: var(--n-300); }
 </style>
 </head>
 <body>
@@ -778,7 +782,31 @@
     $('cn-history').addEventListener('mousedown', function (e) { if (e.target.closest('.rtf-btn')) e.preventDefault(); });
     $('cn-history').addEventListener('input', function (e) { if (e.target.id === 'cn-e-note') { ed._note = e.target.innerHTML; return; } var k = e.target.dataset && e.target.dataset.ek; if (k) ed[k] = e.target.value; });
     $('cn-history').addEventListener('change', function (e) { var k = e.target.dataset && e.target.dataset.ek; if (k) { ed[k] = e.target.value; if (e.target.tagName === 'SELECT') renderHistory(); } });
+    // Activity Tracker (SCRUM-461): the counselling steps stay complete; the post-prospect steps follow Closing Notes
+    function renderTracker() {
+      var locked = isLocked();
+      var post = [
+        { label: 'Final Selection', rec: latest('Selected') },
+        { label: 'Began Home Search', rec: latest('Began Home Search') },
+        { label: 'Under Contract', rec: latest('Under Contract') },
+        { label: 'Closed', rec: latest('Closed') || latest(FINAL_NO) }
+      ];
+      var activeSet = false;
+      var all = milestones.map(function (m) { return { label: m.label, s: 'done', date: m.date, subs: m.subs }; }).concat(post.map(function (p) {
+        var s = p.rec ? 'done' : (!locked && !activeSet ? (activeSet = true, 'active') : 'pending');
+        return { label: p.label, s: s, date: p.rec ? fmtDate(p.rec.date) : '', subs: [] };
+      }));
+      function orb(st, size, n) { return '<span class="orb ' + size + (st === 'done' ? '' : ' ' + st) + '">' + (st === 'done' ? check : st === 'pending' && n ? n : '') + '</span>'; }
+      function row(label, st, date) { return '<div class="ms-row' + (st === 'pending' ? ' pending' : '') + '"><span class="lbl">' + esc(label) + '</span><span class="dt">' + (st === 'pending' ? '-- --' : date) + '</span></div>'; }
+      $('tracker').innerHTML = all.map(function (m, i) {
+        var last = i === all.length - 1;
+        return '<div class="ms"><div class="ms-rail">' + orb(m.s, 'parent', i + 1) + (last ? '' : '<span class="ms-line"></span>') + '</div><div class="ms-body">' +
+          row(m.label, m.s, m.date) + (m.subs.length ? '<div class="subs">' + m.subs.map(function (sb) {
+            return '<div class="sub-row">' + orb('done', 'sub') + row(sb[0], 'done', sb[1]) + '</div>'; }).join('') + '</div>' : '') + '</div></div>';
+      }).join('');
+    }
     function renderHistory() {
+      renderTracker();
       renderSteps();
       var locked = isLocked(); if (locked) editing = null;
       $('cn-history').innerHTML = records.map(function (r, i) { return [r, i]; }).reverse().map(function (ri) {
