@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Personal Information mock</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--p:#3F0FB7;--ph:#2E098B;--p50:#F1EEFC;--n900:#020617;--n800:#0F172A;--n700:#1E293B;--n600:#334155;--n500:#475569;--n400:#94A3B8;--n300:#AEBDCC;--n200:#CBD5E1;--div:#E2E8F0;--err:#C00000;--ring:0 0 0 3px #3F0FB71A}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding:20px 0 90px}
+body{margin:0;background:#fff;color:var(--n900);font:14px/1.5 Inter,sans-serif}
+a{color:var(--p);text-decoration:none;font-weight:500}p{margin:0}
+svg{fill:none;stroke:currentColor;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+main{padding:16px 24px 0}
+.bc{color:var(--n500)}h1{font-size:28px;line-height:1.3;font-weight:500;margin:8px 0 4px;display:flex;align-items:center;gap:16px}h1 svg{width:20px;color:var(--n400)}
+#lang-other-wrap{margin-top:12px}.lead{font-size:16px;color:var(--n500)}.sl{margin-bottom:16px}.sl h2{font-size:16px;font-weight:600;margin:0 0 4px}.sl p{color:var(--n500)}
+.sh h2{font-size:24px;line-height:1.3;font-weight:500;color:var(--n800);margin:0 0 4px}.sh p{color:var(--n600);margin-bottom:12px}
+form{padding-top:24px}.stack{display:flex;flex-direction:column;gap:24px}hr{border:0;border-top:1px solid var(--div);margin:16px 0}
+fieldset{border:0;margin:0;padding:0}
+.q{padding:0;font-size:16px;font-weight:600;display:flex;align-items:center;gap:4px;margin-bottom:12px}.q.x{margin-bottom:4px}.ex{color:var(--n500);margin-bottom:12px}
+.h{flex:none;width:32px;height:32px;border:0;background:none;color:var(--n400);cursor:pointer;padding:7px;border-radius:50%}.h:hover{color:var(--n700)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px}.w{grid-column:1/-1}
+.f{position:relative;display:block}
+.f input{display:block;width:100%;height:44px;border:1px solid var(--n200);border-radius:4px;background:#fff;color:var(--n900);font:18px/24px Inter,sans-serif;padding:9px 12px}
+.f input::placeholder{color:transparent}.f input:focus::placeholder{color:var(--n300)}
+.f input:hover{border-color:var(--n400)}.f input:focus,.f input.open{outline:0;border-color:var(--p);box-shadow:var(--ring)}
+.f span{position:absolute;left:12px;top:-10px;padding:0 2px;background:#fff;font-size:13.5px;line-height:20px;color:var(--n500);pointer-events:none}
+.f input:placeholder-shown:not(:focus):not(.fix)+span{font-size:18px;top:12px;background:none}
+.f:focus-within span{color:var(--p)}.bad input,.bad input:hover{border-color:var(--err);box-shadow:none}.bad span,.bad:focus-within span{color:var(--err)}
+.he{color:var(--err);font-size:12px;margin-top:4px}.e{color:var(--err);margin-top:8px}.he:empty,.e:empty{display:none}
+.f i{position:absolute;left:14px;top:9px;font:18px/24px Inter,sans-serif;color:var(--n500)}.f i+input,.m input{padding-left:33px}
+.cal>svg{position:absolute;right:12px;top:10px;width:24px;fill:var(--n500);stroke:none;pointer-events:none}.cal input{cursor:pointer;padding-right:44px}
+input[type=date]::-webkit-calendar-picker-indicator{opacity:0;width:28px;height:28px;cursor:pointer}
+.og{display:grid;gap:8px;max-width:560px}
+.o{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--n200);border-radius:8px;background:#fff;font-size:16px;line-height:1.4;font-weight:500;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.o b{flex:1;font-weight:inherit}.o:hover{border-color:var(--n400);box-shadow:none}.o:has(:checked){background:var(--p50);border-color:var(--p);font-weight:600;box-shadow:none}
+.o:has(:focus-visible){outline:3px solid var(--p);outline-offset:2px}.o input,.c input{outline:0}
+.o input{appearance:none;flex:none;width:20px;height:20px;margin:0;border:2px solid var(--n300);border-radius:50%;cursor:pointer}
+.o input:checked{border-color:var(--p);background:radial-gradient(var(--p) 4.6px,transparent 5.4px)}
+.o [type=checkbox]{border-radius:4px}.o [type=checkbox]:checked{background:var(--p) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M3.500 8l3 3 6-6'/%3E%3C/svg%3E") center/16px}
+.oerr .o{border-color:var(--err)}.oerr .o input{border-color:var(--err)}
+.cs{display:flex;flex-wrap:wrap;gap:8px}
+.c{position:relative;display:flex;align-items:center;height:32px;padding:0 12px;border:1px solid var(--n300);border-radius:9999px;color:#64748B;cursor:pointer}
+.c input{position:absolute;opacity:0}.c:hover{background:#F8FAFC;border-color:var(--n400);color:var(--n600)}
+.c:has(:checked){background:#E6DDFB;border-color:#C8B8FF;color:var(--p);font-weight:500;padding-left:6px}.c:has(:checked)::before{content:"";width:16px;height:16px;margin-right:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233F0FB7'%3E%3Cpath d='M9 16.170 4.830 12l-1.420 1.410L9 19 21 7l-1.410-1.410z'/%3E%3C/svg%3E")}
+.c:has(:focus-visible){outline:2px solid var(--n400);outline-offset:2px}.c:has(:disabled){opacity:.45;pointer-events:none}
+.l2{margin:12px 0 0 16px;padding-left:16px;border-left:3px solid var(--p);display:flex;flex-direction:column;gap:12px}.l2 .og{gap:6px;max-width:520px}.l2>b{font-weight:600;color:var(--n700)}
+footer{position:sticky;bottom:0;z-index:10;margin:24px -24px 0;background:#fff;border-top:1px solid var(--div);box-shadow:0 4px 12px rgba(0,0,0,.08);padding:12px 24px;display:flex;justify-content:center;gap:16px}
+.b{height:40px;padding:0 24px;border:1px solid var(--p);border-radius:8px;background:#fff;color:var(--p);font:600 14px Inter,sans-serif;cursor:pointer}.b:hover{background:var(--p50)}.b.pr{background:var(--p);color:#fff}.b.pr:hover{background:var(--ph)}
+.pop{position:absolute;z-index:15;background:#fff;border:1px solid var(--div);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.1);padding:16px}
+#why{width:min(420px,calc(100vw - 32px));color:var(--n700)}#why strong{display:block;font-size:16px;font-weight:600;color:var(--n900);margin-bottom:4px}#why ol{margin:8px 0 0;padding-left:20px}
+#mp{top:50px;left:0;width:320px}.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mh button,.mg button{border:0;background:none;font:500 14px Inter,sans-serif;color:var(--n700);cursor:pointer;height:40px;border-radius:8px}.mh button{min-width:40px;font-weight:600}.mh svg{width:12px}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-height:216px;overflow-y:auto}.mh button:hover,.mg button:hover{background:var(--p50)}.mg .on,.mg .on:hover{background:var(--p);color:#fff}.mg :disabled{color:var(--n300);pointer-events:none}
+#k{position:fixed;z-index:12;right:20px;bottom:84px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#5EEAD4,#6B3FE4 50%,#7C18C1);box-shadow:0 0 8px 2px rgba(255,166,63,.5),0 0 18px 5px rgba(255,166,63,.18);color:#fff;display:grid;place-items:center;font-weight:700;font-size:24px}#k svg{position:absolute;right:8px;top:11px;width:10px;fill:#fff;stroke:none}
+@media(max-width:599px){main{padding-inline:16px}footer{margin-inline:-16px;padding-inline:16px}.row{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<main><div class="bc"><a>Home</a> / <a>About Me</a> / Personal Information</div>
+<h1><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.5"/><polyline points="15.5,5.5 7,12 15.5,18.5"/></svg>Personal Information</h1>
+<p class="lead">All requested information is used to evaluate your mortgage potential, or access down payment assistance.</p>
+<form id="form" novalidate>
+<div class="stack" id="req"><div class="sl"><h2>Required</h2><p>The following are required to run your readiness evaluation. Your counselor cannot run the evaluation without them.</p></div>
+<div class="sh"><h2>What's your current living situation?</h2><p>This information is used to establish a baseline for your application and to identify financial aid opportunities you qualify for.</p></div></div>
+<hr>
+<div class="stack" id="opt"><div class="sl"><h2>Optional information</h2><p>These fields support your loan application and are useful but not mandatory.</p></div></div>
+<footer><button class="b pr" id="save">Save</button><button type="button" class="b">Back to About Me</button></footer>
+</form></main>
+<div class="pop" id="why" hidden></div>
+<div id="k">K<svg viewBox="0 0 10 10"><path d="M5 0 6.300 3.700 10 5 6.300 6.300 5 10 3.700 6.300 0 5 3.700 3.700z"/></svg></div>
+<script>{
+const $=i=>document.getElementById(i),now=new Date(),Y=now.getFullYear(),M=now.getMonth();
+const MN='January February March April May June July August September October November December'.split(' ');
+const HELP='<svg viewBox="0 0 24 24"><circle cx="11.5" cy="12.5" r="11"/><path d="M8.5,10c0-1.656,1.343-3,3-3c1.656,0,3,1.344,3,3c0,1.658-1.344,3-3,3v3"/><circle cx="11.5" cy="18.5" r=".5"/></svg>';
+const CAL='<svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.110 0-1.990.9-1.990 2L3 19c0 1.100.890 2 2 2h14c1.100 0 2-.9 2-2V5c0-1.100-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>';
+const why={};
+// q = one question block, f = text field, cards = OptionCardGroup, chips = ChipGroup
+const q=(id,text,body,o={})=>{if(o.why)why[id]=o.why;return `<fieldset class="qb" id="q-${id}"${o.hide?' hidden':''}><legend class="q${o.ex?' x':''}">${text}${o.why?`<button type="button" class="h" data-why="${id}" aria-label="Why do we ask this?">${HELP}</button>`:''}</legend>${o.ex?`<p class="ex">${o.ex}</p>`:''}${body}<p class="e" id="e-${id}"></p></fieldset>`};
+const f=(id,label,o={})=>`<div class="${o.c||''}"${o.w?` style="max-width:${o.w}px"`:''}><label class="f${o.$?' m':''}"><input id="${id}" placeholder="${o.ph||' '}" value="${o.v||''}" autocomplete="off"${o.a||''}><span>${label}</span>${o.$?'<i>$</i>':''}</label><p class="he"></p></div>`;
+const cards=(n,list,o={})=>`<div class="og">${list.map((l,i)=>{const c=`<input type="${o.multi?'checkbox':'radio'}" name="${n}" id="${n}${i}" value="${l}"${o.v==l?' checked':''}>`;return `<label class="o">${o.left?c:''}<b>${l}</b>${o.left?'':c}</label>`}).join('')}</div>`;
+const chips=(n,list,v)=>`<div class="cs">${list.map((l,i)=>`<label class="c"><input type="radio" name="${n}" id="${n}${i}" value="${l}"${v==l?' checked':''}>${l}</label>`).join('')}</div>`;
+const addr=(p,v=[])=>`<div class="row">${f(p+'-street','Street Address',{c:'w',ph:'123 Main St',v:v[0]})}${f(p+'-unit','Unit / Apt',{c:'w',w:220,ph:'Apt 2B'})}${f(p+'-city','City',{v:v[1]})}${f(p+'-state','State',{ph:'TX',v:v[2]})}${f(p+'-zip','Zip Code',{ph:'78701',v:v[3]})}</div>`;
+const PNA='Prefer Not to Answer',HOME=['Own','Rent','Living Rent Free'];
+const OWN=['Mortgage principal and interest','Property taxes','Homeowners insurance'];
+// Previous addresses repeat until the start dates reach back 2 years
+const MAXP=24,PREV=Array.from({length:MAXP},(_,i)=>i+1);
+const month=(id,v='')=>`<div class="f cal" style="max-width:320px"><input id="${id}" class="my" readonly placeholder=" " value="${v}" aria-haspopup="dialog" aria-label="Month and Year"><span>Month and Year</span>${CAL}</div>`;
+const other=n=>`<div id="${n}-wrap" hidden>${f(n,'Other Description',{w:400,ph:n=='lang-other'?'Enter your language':'Enter description'})}</div>`;
+
+$('req').insertAdjacentHTML('beforeend',[
+ q('cur','What is your current address?',addr('c',['310 Fillmore','Taft','CA','93268']),{why:'Your current address is required for us to evaluate your mortgage eligibility.'}),
+ q('since0','When did you start living at this address?',month('since0')),
+ ...PREV.map(i=>q('prev'+i,i==1?'What was your previous address?':'What was your address before that?',addr('p'+i),{hide:1})
+  +q('since'+i,'When did you start living there?',month('since'+i),{hide:1})
+  +q('ph'+i,i==1?'At your previous address, did you…':'At that address, did you…',cards('ph'+i,HOME),{hide:1})),
+ q('ch','Do you currently…',cards('ch',HOME,{v:'Rent'}),{why:'This helps us and your counselor better understand your position.'}),
+ q('rent','What is your monthly rent?',f('rent','Monthly Amount',{$:1,w:320,v:'1800'}),{why:'Enter the rent you currently pay each month.'}),
+ ...OWN.map((l,i)=>q('own'+i,l+' per month',f('own'+i,l,{$:1,w:320}),{hide:1,why:'Enter each cost separately, including taxes and insurance paid through escrow. Divide annual costs by 12. Enter 0 if a cost does not apply.'})),
+ q('before','Have you owned a home before?',chips('before',['Yes','No'],'No'),{why:'First time home buyers are eligible for far more assistance programs.'}),
+ q('last','When did you last own a home?',chips('last',['Within 3 years','More than 3 years ago']),{hide:1}),
+ q('mar','What is your marital status?',chips('mar',['Married','Separated','Unmarried'],'Unmarried')),
+ q('cit','What is your citizenship status?',chips('cit',['US Citizen','Permanent Resident Alien','Non-Permanent Resident Alien'],'US Citizen')),
+ q('dob','What is your date of birth?',`<div class="f cal" style="max-width:320px"><input type="date" class="fix" id="dob" value="2004-07-12" min="1900-01-01"><span>Date of Birth</span>${CAL}</div>`),
+ q('ssn','What is your Social Security Number (SSN), or Individual Taxpayer Identification Number (ITIN)?',f('ssn','SSN / ITIN',{w:280,ph:'XXX-XX-XXXX'}),{why:'Your SSN/ITIN is needed to pull your credit information and verify your identity. This will not be shared with anyone else in Keyz outside of the following:<ol><li>When you make your final lender selection, the lender needs it to start your application.</li><li>To verify your identity and pull your credit history.</li></ol>'}),
+ q('race','What is your race?',cards('race',['American Indian or Alaska Native','Asian','Black or African American','Native Hawaiian or Other Pacific Islander','White',PNA],{multi:1,left:1})
+  +`<div class="l2" id="asian-l2" hidden><b>Which best describes your Asian background?</b>${cards('asian',['Asian Indian','Chinese','Filipino','Japanese','Korean','Vietnamese','Other Asian'],{multi:1,left:1})}<p class="e" id="e-asian"></p>${other('asian-other')}</div>`
+  +`<div class="l2" id="pac-l2" hidden><b>Which best describes your Pacific Islander background?</b>${cards('pac',['Native Hawaiian','Guamanian or Chamorro','Samoan','Other Pacific Islander'],{multi:1,left:1})}<p class="e" id="e-pac"></p>${other('pac-other')}</div>`,{ex:'Select all that apply.'}),
+ q('eth','What is your ethnicity?',cards('eth',['Hispanic or Latino','Not Hispanic or Latino',PNA],{left:1})
+  +`<div class="l2" id="his-l2" hidden><b>Which best describes your Hispanic or Latino background?</b>${cards('his',['Mexican','Puerto Rican','Cuban','Other'],{multi:1,left:1})}${other('his-other')}</div>`)
+].join(''));
+$('opt').insertAdjacentHTML('beforeend',[
+ q('lang','What is your preferred language?',chips('lang',['English','Chinese','Korean','Spanish','Tagalog','Vietnamese','Other',PNA])+`${other("lang-other")}`),
+ q('gen','What is your gender?',chips('gen',['Female','Male',PNA])),
+ q('vet','What is your veteran status?',chips('vet',['Active Duty','Veteran','Reserve/National Guard (Never Activated)','Not a Veteran'])),
+ q('dep','How many dependents do you have?',f('dep','Number of Dependents',{w:220,ph:'e.g. 1'})),
+ q('edu','What is your highest level of education?',chips('edu',['Less Than High School','High School or GED','Some College','Associate Degree',"Bachelor's Degree","Master's Degree",'PhD','MD'])),
+ q('dis','Do you have a disability?',chips('dis',['Yes','No']))
+].join(''));
+
+const val=n=>document.querySelector(`[name=${n}]:checked`)?.value||'';
+const has=(n,v)=>[...document.querySelectorAll(`[name=${n}]:checked`)].some(x=>x.value==v);
+const show=(id,on)=>$(id).hidden=!on;
+const since=i=>{const [m,y]=$('since'+i).value.split(' ');return y?+y*12+MN.indexOf(m):null};
+const ORDER='This date must be before you moved to the next address.';
+function update(){
+  const st=val('ch'),NOW=Y*12+M;
+  let d=since(0),more=d!=null&&NOW-d<24;
+  for(const i of PREV){
+    for(const k of ['prev','since','ph'])show('q-'+k+i,more);
+    const own=since(i),e=$('e-since'+i),wrong=more&&own!=null&&own>d;
+    if(wrong){e.textContent=ORDER;$('since'+i).closest('.f').classList.add('bad')}
+    else if(e.textContent==ORDER){e.textContent='';$('since'+i).closest('.f').classList.remove('bad')}
+    more=more&&own!=null&&!wrong&&NOW-own<24;d=own;
+  }
+  show('q-rent',st=='Rent');OWN.forEach((_,i)=>show('q-own'+i,st=='Own'));
+  if(st=='Own')$('before0').checked=true;
+  for(const i of [0,1])$('before'+i).disabled=st=='Own';
+  show('q-last',st!='Own'&&val('before')=='Yes');
+  show('asian-l2',has('race','Asian'));show('pac-l2',has('race','Native Hawaiian or Other Pacific Islander'));show('his-l2',val('eth')=='Hispanic or Latino');
+  show('asian-other-wrap',has('asian','Other Asian'));show('pac-other-wrap',has('pac','Other Pacific Islander'));show('his-other-wrap',has('his','Other'));show('lang-other-wrap',val('lang')=='Other');
+}
+const fail=(id,msg)=>{const w=$(id).closest('.f');w.classList.add('bad');const h=w.parentElement.querySelector(':scope>.he');(h||$('e-'+id)).textContent=msg};
+$('form').addEventListener('input',e=>{const t=e.target,w=t.closest('.f');
+  if(w){w.classList.remove('bad');const h=w.parentElement.querySelector(':scope>.he');if(h)h.textContent=''}
+  if(t.id=='ssn'){const d=t.value.replace(/\D/g,'').slice(0,9);t.value=[d.slice(0,3),d.slice(3,5),d.slice(5)].filter(Boolean).join('-')}
+  if(/-state$/.test(t.id))t.value=t.value.toUpperCase().slice(0,2);
+  if(/^(rent|own\d)$/.test(t.id))t.value=t.value.replace(/[^\d.]/g,'');
+  if(t.id=='dep')t.value=t.value.replace(/\D/g,'');
+  if(t.name=='race'&&t.checked)document.querySelectorAll('[name=race]').forEach(x=>{if((x.value==PNA)!=(t.value==PNA))x.checked=false});
+  const b=t.closest('.l2')||t.closest('.qb');b.querySelectorAll('.e').forEach(x=>x.textContent='');b.classList.remove('oerr');update()});
+$('form').addEventListener('submit',e=>{e.preventDefault();
+  document.querySelectorAll('.e,.he').forEach(x=>x.textContent='');document.querySelectorAll('.bad,.oerr').forEach(x=>x.classList.remove('bad','oerr'));update();
+  const vis=i=>!$(i).hidden,pick=(n,msg='Please select an option.')=>{if(vis('q-'+n)&&!val(n)){$('e-'+n).textContent=msg;$('q-'+n).classList.add('oerr')}};
+  const shown=PREV.filter(i=>vis('q-prev'+i));
+  for(const p of ['c',...shown.map(i=>'p'+i)])for(const [k,l] of [['street','Street Address'],['city','City'],['state','State'],['zip','Zip Code']]){const v=$(p+'-'+k).value.trim();
+    if(!v)fail(p+'-'+k,l+' is required.');else if(k=='zip'&&!/^\d{5}(-\d{4})?$/.test(v))fail(p+'-zip','Enter a valid postal code (e.g. 78701 or 78701-1234).')}
+  for(const i of [0,...shown])if(since(i)==null)fail('since'+i,'Enter the month and year.');
+  shown.forEach(i=>pick('ph'+i));pick('ch');
+  if(vis('q-rent')){const v=$('rent').value;if(!v)fail('rent','Enter your monthly rent.');else if(!(+v>0))fail('rent','Monthly rent must be greater than $0.')}
+  OWN.forEach((_,i)=>{if(vis('q-own'+i)&&!$('own'+i).value)fail('own'+i,'Enter a monthly amount, or 0 if this cost does not apply.')});
+  pick('before');pick('last');pick('mar');pick('cit');
+  const b=$('dob').value;if(!b)fail('dob','Enter your date of birth.');else if(new Date(b+'T00:00')>new Date(Y-18,M,now.getDate()))fail('dob','You must be at least 18 years old.');
+  const n=$('ssn').value.replace(/\D/g,'').length;if(!n)fail('ssn','Enter your SSN or ITIN.');else if(n<9)fail('ssn','SSN/ITIN must be 9 digits.');
+  pick('race',"Please select at least one option, or 'Prefer Not to Answer'.");pick('eth',"Please select an option, or 'Prefer Not to Answer'.");
+  for(const k of ['asian','pac'])if(vis(k+'-l2')&&!val(k))$('e-'+k).textContent='Please select at least one option.';
+  const bad=[...document.querySelectorAll('.e,.he')].find(x=>x.textContent);
+  if(bad)bad.scrollIntoView({block:'center'});else{const t=$('save');t.textContent='Saved';setTimeout(()=>t.textContent='Save',1800)}
+});
+
+// Month and year picker (design system DatePicker, month/year views)
+let py,cur=null,years=false;
+const mp=document.createElement('div');mp.className='pop';mp.id='mp';mp.hidden=true;mp.setAttribute('role','dialog');mp.setAttribute('aria-label','Choose month and year');
+const idx=()=>+cur.id.slice(5);
+// A previous address cannot start after the one that followed it
+const last=()=>idx()?since(idx()-1):Y*12+M;
+const CH=d=>`<svg viewBox="0 0 24 24" stroke-width="2"><path d="${d}"/></svg>`;
+function draw(){const d=since(idx()),mx=last(),my=Math.floor(mx/12);
+  mp.innerHTML=`<div class="mh"><button type="button" data-y="-1" aria-label="Previous year">${CH('M17 1 6 12l11 11')}</button><button type="button" data-t aria-label="Choose year, ${py}">${py}</button><button type="button" data-y="1" aria-label="Next year"${py>=my?' style="visibility:hidden"':''}>${CH('m7 1 11 11L7 23')}</button></div><div class="mg">`
+  +(years?Array.from({length:my-Y+81},(_,i)=>my-i).map(y=>`<button type="button" data-yr="${y}" class="${y==py?'on':''}">${y}</button>`):MN.map((m,i)=>`<button type="button" data-m="${i}" class="${d==py*12+i?'on':''}"${py*12+i>mx?' disabled':''}>${m.slice(0,3)}</button>`)).join('')+'</div>'}
+const openP=inp=>{if(cur)cur.classList.remove('open');cur=inp;mp.hidden=!inp;
+  if(inp){inp.closest('.f').append(mp);inp.classList.add('open');py=Math.floor(Math.min(since(idx())??last(),last())/12);years=false;draw()}};
+const focusP=()=>mp.querySelector('.on:not(:disabled),[data-m]:not(:disabled)')?.focus({preventScroll:true});
+document.querySelectorAll('.my').forEach(x=>{x.addEventListener('click',()=>openP(cur==x?null:x));
+  x.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '||e.key=='ArrowDown'){e.preventDefault();openP(x);focusP()}})});
+mp.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const z=b.dataset;
+  if(z.m){const c=cur;c.value=MN[z.m]+' '+py;openP(null);c.dispatchEvent(new Event('input',{bubbles:true}));c.focus({preventScroll:true});return}
+  if(z.y)py=Math.max(Y-80,Math.min(Math.floor(last()/12),py+ +z.y));else if(z.yr){py=+z.yr;years=false}else years=!years;
+  draw();focusP()});
+// "Why?" help popover
+document.addEventListener('click',e=>{const h=e.target.closest('.h'),w=$('why');
+  if(!e.target.closest('.cal'))openP(null);
+  if(h&&(w.hidden||w.dataset.k!=h.dataset.why)){w.dataset.k=h.dataset.why;w.innerHTML='<strong>Why?</strong>'+why[h.dataset.why];w.hidden=false;const r=h.getBoundingClientRect();w.style.top=r.bottom+scrollY+4+'px';w.style.left=Math.max(16,Math.min(r.left,innerWidth-w.offsetWidth-16))+'px'}
+  else if(!e.target.closest('#why'))w.hidden=true});
+addEventListener('keydown',e=>{if(e.key=='Escape'){openP(null);$('why').hidden=true}});
+update();
+}</script>
+</body></html>
