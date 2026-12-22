@@ -42,21 +42,21 @@
 
   .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
   .opt-h { display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--label); }
-  .opt-sub { margin: 0 0 16px; font-size: 14px; color: var(--n-500); }
+  .opt-sub { margin: 0 0 16px; font-size: 14px; color: var(--n-700); }
 
   /* ===== Option A: Contact Us page ===== */
   .contact { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); background: var(--white); border-radius: var(--r-xl); box-shadow: var(--shadow-md); overflow: hidden; }
   .aside { position: relative; padding: 36px 32px; background: var(--p-light); color: var(--n-700); overflow: hidden; }
   .aside::after { content: ""; position: absolute; right: -80px; bottom: -80px; width: 240px; height: 240px; border-radius: 50%; background: var(--p-100); opacity: .7; }
   .aside h1 { margin: 0 0 8px; font-size: 28px; font-weight: 600; line-height: 1.3; color: var(--n-900); }
-  .aside p { margin: 0 0 24px; font-size: 16px; color: var(--n-600); }
+  .aside p { margin: 0 0 24px; font-size: 16px; color: var(--n-700); }
   .steps { position: relative; z-index: 1; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
   .steps li { display: flex; gap: 12px; }
   .steps .n { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
               background: var(--p); color: var(--p-on); font-weight: 600; font-size: 13px; }
   .steps b { display: block; font-size: 15px; color: var(--n-800); }
-  .steps span { font-size: 14px; color: var(--n-500); }
-  .direct { position: relative; z-index: 1; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(15,23,42,.08); font-size: 14px; color: var(--n-600); }
+  .steps span { font-size: 14px; color: var(--n-700); }
+  .direct { position: relative; z-index: 1; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(15,23,42,.08); font-size: 14px; color: var(--n-700); }
   .direct a { color: var(--p-text); font-weight: 600; text-decoration: none; }
 
   .form { padding: 32px 36px 36px; }
@@ -68,7 +68,7 @@
   .topic:hover { border-color: var(--p); transform: translateY(-1px); }
   .topic .ti { width: 36px; height: 36px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; background: var(--subtle); color: var(--n-600); }
   .topic b { font-size: 14px; color: var(--n-800); }
-  .topic small { font-size: 12px; color: var(--n-500); line-height: 1.4; }
+  .topic small { font-size: 12px; color: var(--n-700); line-height: 1.4; }
   .topic[aria-pressed="true"] { border-color: var(--p); box-shadow: 0 0 0 3px var(--p-light); }
   .topic[aria-pressed="true"] .ti { background: var(--p); color: var(--p-on); }
 
@@ -110,7 +110,7 @@
   .file { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 6px 10px; border-radius: var(--r-full); background: var(--p-light); font-size: 13px; color: var(--n-800); }
   .file button { border: 0; background: none; color: var(--n-500); cursor: pointer; font-size: 16px; line-height: 1; }
 
-  .auto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--r-md); background: var(--subtle); font-size: 13px; color: var(--n-500); }
+  .auto { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--r-md); background: var(--subtle); font-size: 13px; color: var(--n-700); }
   .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--r-full); background: var(--white); border: 1px solid var(--divider); color: var(--n-700); }
 
   .actions { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
@@ -126,7 +126,7 @@
   .done .ok { width: 64px; height: 64px; border-radius: 50%; background: var(--success-bg); color: var(--success); display: flex; align-items: center; justify-content: center; }
   .done .ok svg { width: 32px; height: 32px; stroke-width: 2; }
   .done h2 { margin: 6px 0 0; font-size: 22px; font-weight: 600; color: var(--n-900); }
-  .done p { margin: 0; max-width: 440px; font-size: 15px; color: var(--n-500); }
+  .done p { margin: 0; max-width: 440px; font-size: 15px; color: var(--n-700); }
   .ref { margin-top: 6px; padding: 8px 14px; border-radius: var(--r-md); background: var(--subtle); font-size: 14px; color: var(--n-700); }
   .ref b { font-variant-numeric: tabular-nums; }
 
@@ -148,7 +148,7 @@
   .panel { position: absolute; top: 64px; right: 0; bottom: 0; width: 460px; max-width: 100%; display: flex; flex-direction: column; background: var(--white); box-shadow: -8px 0 24px rgba(0,0,0,.10); }
   .panel-h { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 24px 24px 12px; }
   .panel-h h2 { margin: 0; font-size: 20px; font-weight: 600; color: var(--n-900); }
-  .panel-h p { margin: 4px 0 0; font-size: 14px; color: var(--n-500); }
+  .panel-h p { margin: 4px 0 0; font-size: 14px; color: var(--n-700); }
   .x { width: 36px; height: 36px; border: 0; border-radius: var(--r-full); background: none; color: var(--n-600); cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .x:hover { background: var(--subtle); }
   .panel-b { flex: 1; overflow: auto; padding: 8px 24px 24px; display: flex; flex-direction: column; gap: 18px; }
@@ -201,11 +201,11 @@
     <div class="contact">
       <aside class="aside">
         <h1>How can we help?</h1>
-        <p>Tell us what's going on and the Keyz Support team will get back to you by email.</p>
+        <p id="a-intro">Tell us what's going on and your housing counselor will get back to you by email.</p>
         <ol class="steps">
           <li><span class="n">1</span><div><b>Pick a topic</b><span>So your message reaches the right person.</span></div></li>
           <li><span class="n">2</span><div><b>Tell us the details</b><span>For an issue, a screenshot helps us fix it faster.</span></div></li>
-          <li><span class="n">3</span><div><b>We reply by email</b><span>You'll get a reference number right away.</span></div></li>
+          <li><span class="n">3</span><div><b>We reply by email</b></div></li>
         </ol>
       </aside>
 
@@ -271,16 +271,14 @@
 
         <p class="hint" id="a-hint" hidden></p>
         <div class="actions">
-          <button type="button" class="btn btn-p" id="a-send"><svg class="icon"><use href="#i-send"/></svg>Send to Support</button>
-          <span class="sendto">Goes to support@keyzforme.com</span>
+          <button type="button" class="btn btn-p" id="a-send"><svg class="icon"><use href="#i-send"/></svg>Send</button>
         </div>
       </div>
 
       <div class="form done" id="a-done" hidden>
         <span class="ok"><svg class="icon"><use href="#i-check"/></svg></span>
         <h2>Thanks, we've got it</h2>
-        <p>Your message went to Keyz Support. We'll reply to <b>uma.das@keyzforme.com</b>.</p>
-        <div class="ref">Reference <b id="a-ref">KZ-10482</b></div>
+        <p id="a-done-p">Your message went to your housing counselor. They'll reply to <b>uma.das@keyzforme.com</b>.</p>
         <div class="actions"><button type="button" class="btn btn-o" id="a-again">Send Another Message</button></div>
       </div>
     </div>
@@ -304,6 +302,9 @@
   function setPortal(p) {
     document.body.dataset.portal = p; press($('portal-seg'), $('portal-seg').querySelector('[data-portal="' + p + '"]'));
     $('a-auto-portal').textContent = NAMES[p];
+    var hc = p === 'client';
+    $('a-intro').textContent = 'Tell us what\'s going on and ' + (hc ? 'your housing counselor' : 'the Keyz Support team') + ' will get back to you by email.';
+    $('a-done-p').innerHTML = hc ? 'Your message went to your housing counselor. They\'ll reply to <b>uma.das@keyzforme.com</b>.' : 'Your message went to Keyz Support. We\'ll reply to <b>uma.das@keyzforme.com</b>.';
   }
   $('portal-seg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setPortal(b.dataset.portal); });
   // Shared bits
@@ -354,7 +355,7 @@
     var h = $('a-hint');
     if (miss.length) { h.textContent = 'Please add: ' + miss.join(', ') + '.'; h.hidden = false; return; }
     if (text($('a-msg')).length > LIMIT) { h.textContent = 'Shorten your message to 1000 characters or fewer.'; h.hidden = false; return; }
-    $('a-ref').textContent = 'KZ-' + (++ref); $('a-form').hidden = true; $('a-done').hidden = false;
+    $('a-form').hidden = true; $('a-done').hidden = false;
   });
   $('a-again').addEventListener('click', function () {
     $('a-subject').value = ''; $('a-msg').innerHTML = ''; aUpd(); $('a-file').innerHTML = ''; press($('a-impact'), null);
