@@ -40,7 +40,7 @@
   .seg button + button { border-left: 1px solid var(--divider); }
   .seg button[aria-pressed="true"] { background: var(--n-800); color: var(--white); }
 
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
+  .wrap { padding: 24px; }
   .opt-h { display: flex; align-items: baseline; gap: 12px; margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--label); }
   .opt-sub { margin: 0 0 16px; font-size: 14px; color: var(--n-700); }
 
@@ -165,6 +165,11 @@
     .topics { grid-template-columns: 1fr 1fr; }
     .grid { grid-template-columns: 1fr; }
     .ghost { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 599px) {
+    .wrap { padding: 16px; }
+    .aside { padding: 24px 16px; }
+    .form { padding: 24px 16px; }
   }
 </style>
 </head>
