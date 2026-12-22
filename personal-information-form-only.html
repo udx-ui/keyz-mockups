@@ -24,7 +24,7 @@ fieldset{border:0;margin:0;padding:0}
 .f input::placeholder{color:transparent}.f input:focus::placeholder{color:var(--n300)}
 .f input:hover{border-color:var(--n400)}.f input:focus,.f input.open{outline:0;border-color:var(--p);box-shadow:var(--ring)}
 .f span{position:absolute;left:12px;top:-10px;padding:0 2px;background:#fff;font-size:13.5px;line-height:20px;color:var(--n500);pointer-events:none}
-.f input:placeholder-shown:not(:focus):not(.fix)+span{font-size:18px;top:12px;background:none}
+.f:not(.m) input:placeholder-shown:not(:focus):not(.fix)+span{font-size:18px;top:12px;background:none}
 .f:focus-within span{color:var(--p)}.bad input,.bad input:hover{border-color:var(--err);box-shadow:none}.bad span,.bad:focus-within span{color:var(--err)}
 .he{color:var(--err);font-size:12px;margin-top:4px}.e{color:var(--err);margin-top:8px}.he:empty,.e:empty{display:none}
 .f i{position:absolute;left:14px;top:9px;font:18px/24px Inter,sans-serif;color:var(--n500)}.f i+input,.m input{padding-left:33px}
@@ -44,6 +44,7 @@ input[type=date]::-webkit-calendar-picker-indicator{opacity:0;width:28px;height:
 .c:has(:checked){background:#E6DDFB;border-color:#C8B8FF;color:var(--p);font-weight:500;padding-left:6px}.c:has(:checked)::before{content:"";width:16px;height:16px;margin-right:4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233F0FB7'%3E%3Cpath d='M9 16.170 4.830 12l-1.420 1.410L9 19 21 7l-1.410-1.410z'/%3E%3C/svg%3E")}
 .c:has(:focus-visible){outline:2px solid var(--n400);outline-offset:2px}.c:has(:disabled){opacity:.45;pointer-events:none}
 .l2{margin:12px 0 0 16px;padding-left:16px;border-left:3px solid var(--p);display:flex;flex-direction:column;gap:12px}.l2 .og{gap:6px;max-width:520px}.l2>b{font-weight:600;color:var(--n700)}
+.pv{margin-left:16px;padding-left:16px;border-left:3px solid var(--p);display:flex;flex-direction:column;gap:24px}
 footer{position:sticky;bottom:0;z-index:10;margin:24px -24px 0;background:#fff;border-top:1px solid var(--div);box-shadow:0 4px 12px rgba(0,0,0,.08);padding:12px 24px;display:flex;justify-content:center;gap:16px}
 .b{height:40px;padding:0 24px;border:1px solid var(--p);border-radius:8px;background:#fff;color:var(--p);font:600 14px Inter,sans-serif;cursor:pointer}.b:hover{background:var(--p50)}.b.pr{background:var(--p);color:#fff}.b.pr:hover{background:var(--ph)}
 .pop{position:absolute;z-index:15;background:#fff;border:1px solid var(--div);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.1);padding:16px}
@@ -87,13 +88,13 @@ const other=n=>`<div id="${n}-wrap" hidden>${f(n,'Other Description',{w:400,ph:n
 
 $('req').insertAdjacentHTML('beforeend',[
  q('cur','What is your current address?',addr('c',['310 Fillmore','Taft','CA','93268']),{why:'Your current address is required for us to evaluate your mortgage eligibility.'}),
- q('since0','When did you start living at this address?',month('since0')),
- ...PREV.map(i=>q('prev'+i,i==1?'What was your previous address?':'What was your address before that?',addr('p'+i),{hide:1})
-  +q('since'+i,'When did you start living there?',month('since'+i),{hide:1})
-  +q('ph'+i,i==1?'At your previous address, did you…':'At that address, did you…',cards('ph'+i,HOME),{hide:1})),
- q('ch','Do you currently…',cards('ch',HOME,{v:'Rent'}),{why:'This helps us and your counselor better understand your position.'}),
- q('rent','What is your monthly rent?',f('rent','Monthly Amount',{$:1,w:320,v:'1800'}),{why:'Enter the rent you currently pay each month.'}),
+ q('ch','At this address, do you currently…',cards('ch',HOME),{why:'This helps us and your counselor better understand your position.'}),
+ q('rent','What is your monthly rent?',f('rent','Monthly Amount',{$:1,w:320}),{why:'Enter the rent you currently pay each month.'}),
  ...OWN.map((l,i)=>q('own'+i,l+' per month',f('own'+i,l,{$:1,w:320}),{hide:1,why:'Enter each cost separately, including taxes and insurance paid through escrow. Divide annual costs by 12. Enter 0 if a cost does not apply.'})),
+ q('since0','When did you start living at this address?',month('since0')),
+ ...PREV.map(i=>`<div class="pv" id="pv${i}" hidden>`+q('prev'+i,i==1?'What was your previous address?':'What was your address before that?',addr('p'+i),{hide:1})
+  +q('ph'+i,i==1?'At your previous address, did you…':'At that address, did you…',cards('ph'+i,HOME),{hide:1})
+  +q('since'+i,'When did you start living there?',month('since'+i),{hide:1})+'</div>'),
  q('before','Have you owned a home before?',chips('before',['Yes','No'],'No'),{why:'First time home buyers are eligible for far more assistance programs.'}),
  q('last','When did you last own a home?',chips('last',['Within 3 years','More than 3 years ago']),{hide:1}),
  q('mar','What is your marital status?',chips('mar',['Married','Separated','Unmarried'],'Unmarried')),
@@ -124,7 +125,7 @@ function update(){
   const st=val('ch'),NOW=Y*12+M;
   let d=since(0),more=d!=null&&NOW-d<24;
   for(const i of PREV){
-    for(const k of ['prev','since','ph'])show('q-'+k+i,more);
+    for(const k of ['prev','since','ph'])show('q-'+k+i,more);show('pv'+i,more);
     const own=since(i),e=$('e-since'+i),wrong=more&&own!=null&&own>d;
     if(wrong){e.textContent=ORDER;$('since'+i).closest('.f').classList.add('bad')}
     else if(e.textContent==ORDER){e.textContent='';$('since'+i).closest('.f').classList.remove('bad')}
