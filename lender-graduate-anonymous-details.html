@@ -141,7 +141,7 @@
   .lr .v.green { color: var(--success); }
   .lr .v.dark { font-size: 16px; color: var(--n-800); }
   .ov-h { margin: 24px 0 0; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--n-900); }
-  .ov-dpa { display: flex; flex-wrap: wrap; align-items: center; padding: 8px 24px 16px; font-size: 16px; color: var(--n-600);
+  .ov-dpa { display: flex; flex-wrap: wrap; align-items: center; padding: 8px 24px 16px; font-size: 16px; color: var(--n-700);
             border-bottom: 1px solid var(--divider); }
   .ov-dpa i { margin: 0 16px; color: #D4DCE8; font-style: normal; }
   .downloads { margin-top: 28px; }
@@ -205,7 +205,7 @@
   .reg-band { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px; padding: 12px 20px; background: var(--success-bg);
               border-bottom: 1px solid rgba(0,136,0,0.33); }
   .reg-band .t { font-size: 18px; font-weight: 600; color: var(--n-900); }
-  .reg-band .s { font-size: 14px; color: var(--n-500); }
+  .reg-band .s { font-size: 14px; color: var(--n-700); }
   .reg-box .facts { padding: 16px 20px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .more { padding: 16px 24px 24px; }
   .more h3 { margin: 16px 0 4px; font-size: 16px; font-weight: 600; color: var(--n-900); }
@@ -243,7 +243,7 @@
            background: #FAFBFD; min-height: 260px; }
   .empty .icon { width: 40px; height: 40px; color: var(--n-300); margin-bottom: 4px; }
   .empty .t { font-size: 14px; font-weight: 600; color: var(--n-700); line-height: 1.3; }
-  .empty .d { font-size: 12px; color: var(--n-500); max-width: 320px; }
+  .empty .d { font-size: 12px; color: var(--n-700); max-width: 320px; }
 
   /* Responses tab: DS ClientQuestionPanel + response + RichTextField */
   .resp-card { padding: 20px 24px 24px; }
@@ -327,8 +327,8 @@
   .form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 20px; }
   .fld label, .fld .fld-label { display: block; font-size: 14px; color: var(--n-600); margin-bottom: 4px; }
   .fld .req { color: #C00000; }
-  .inp { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--n-200); border-radius: var(--r-sm); background: #FAFBFD;
-         font-family: var(--font); font-size: 16px; color: var(--n-900); }
+  .inp { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--n-200); border-radius: var(--r-sm); background: var(--white);
+         font-family: var(--font); font-size: 18px; color: var(--n-900); }
   .inp:hover { border-color: var(--n-400); }
   .inp:focus { outline: none; border-color: var(--blue-base); box-shadow: 0 0 0 3px rgba(35,66,238,0.10); }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -362,8 +362,8 @@
   .ask-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(35,66,238,0.10); }
   .ask-btn .icon { width: 16px; height: 16px; }
   .compose-subj { max-width: 560px; margin-bottom: 16px; }
-  .compose-subj .inp { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--n-200); border-radius: var(--r-sm); background: #FAFBFD;
-                       font-family: var(--font); font-size: 16px; color: var(--n-900); }
+  .compose-subj .inp { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--n-200); border-radius: var(--r-sm); background: var(--white);
+                       font-family: var(--font); font-size: 18px; color: var(--n-900); }
   .compose-subj .inp:focus { outline: none; border-color: var(--blue-base); box-shadow: 0 0 0 3px rgba(35,66,238,0.10); }
   .compose-card .req { color: #C00000; }
   .compose-card .btn-outline { height: 44px; padding: 0 28px; border-radius: var(--r-md); border: 1px solid var(--blue-base); background: var(--white);
@@ -372,7 +372,7 @@
   .resp-empty, .prev-none { margin: 0; font-size: 14px; color: var(--label); }
   .kz-table.prev td { vertical-align: top; line-height: 1.5; }
   .kz-table.prev td.q, .kz-table.prev td.r { min-width: 200px; }
-  .kz-table.prev td.dt, .kz-table.prev td.who { white-space: nowrap; color: var(--n-600); }
+  .kz-table.prev td.dt, .kz-table.prev td.who { white-space: nowrap; color: var(--n-700); }
   .kz-table.prev td p { margin: 0; } .kz-table.prev td p + p { margin-top: 8px; }
   .kz-table.prev .subj { font-weight: 600; color: var(--n-900); }
   .kz-table.prev .view-opts { display: block; margin-top: 8px; font-size: 14px; }
@@ -399,14 +399,14 @@
   .home-ready img { width: 40px; height: 40px; }
   .tile.thin .tile-top { align-items: center; }
   .tile.thin .tile-client { flex: 1; }
-  .anon-note { margin-top: 4px; font-size: 14px; color: var(--n-500); }
+  .anon-note { margin-top: 4px; font-size: 14px; color: var(--n-700); }
   .syn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
   .srow { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--divider); }
   .srow .l { font-size: 16px; color: var(--n-600); }
   .srow .v { font-size: 18px; font-weight: 600; color: var(--success); white-space: nowrap; font-variant-numeric: tabular-nums; }
   .srow .v.none { font-size: 16px; color: var(--label); }
   .sec-h { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--n-700); }
-  .dpa { display: flex; flex-wrap: wrap; align-items: center; padding-top: 12px; font-size: 16px; color: var(--n-600); }
+  .dpa { display: flex; flex-wrap: wrap; align-items: center; padding-top: 12px; font-size: 16px; color: var(--n-700); }
   .dpa i { margin: 0 16px; color: #D4DCE8; font-style: normal; }
   .resp-form { display: flex; flex-direction: column; gap: 16px; }
   .kz-table td .inp { height: 44px; min-width: 88px; }
@@ -483,7 +483,7 @@
              min-height: 220px; padding: 24px; margin-top: 16px; border: 1px dashed var(--n-200); border-radius: var(--r-md); }
   .waiting .icon { width: 48px; height: 48px; color: var(--n-400); margin-bottom: 8px; stroke-width: 1; }
   .waiting .t { font-size: 18px; font-weight: 600; color: var(--n-800); line-height: 1.35; }
-  .waiting .d { font-size: 14px; color: var(--n-500); max-width: 380px; }
+  .waiting .d { font-size: 14px; color: var(--n-700); max-width: 380px; }
   .dash > .card:first-child { display: flex; flex-direction: column; }
   .dash > .card:first-child .waiting { flex: 1; }
 </style>
