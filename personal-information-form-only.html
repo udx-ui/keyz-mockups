@@ -49,9 +49,7 @@ footer{position:sticky;bottom:0;z-index:10;margin:24px -24px 0;background:#fff;b
 .b{height:40px;padding:0 24px;border:1px solid var(--p);border-radius:8px;background:#fff;color:var(--p);font:600 14px Inter,sans-serif;cursor:pointer}.b:hover{background:var(--p50)}.b.pr{background:var(--p);color:#fff}.b.pr:hover{background:var(--ph)}
 .pop{position:absolute;z-index:15;background:#fff;border:1px solid var(--div);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.1);padding:16px}
 #why{width:min(420px,calc(100vw - 32px));color:var(--n700)}#why strong{display:block;font-size:16px;font-weight:600;color:var(--n900);margin-bottom:4px}#why ol{margin:8px 0 0;padding-left:20px}
-#mp{top:50px;left:0;width:320px}.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.mh button,.mg button{border:0;background:none;font:500 14px Inter,sans-serif;color:var(--n700);cursor:pointer;height:40px;border-radius:8px}.mh button{min-width:40px;font-weight:600}.mh svg{width:12px}
-.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-height:216px;overflow-y:auto}.mh button:hover,.mg button:hover{background:var(--p50)}.mg .on,.mg .on:hover{background:var(--p);color:#fff}.mg :disabled{color:var(--n300);pointer-events:none}
+.du{display:flex;gap:16px}.du .f{width:120px}
 #k{position:fixed;z-index:12;right:20px;bottom:84px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#5EEAD4,#6B3FE4 50%,#7C18C1);box-shadow:0 0 8px 2px rgba(255,166,63,.5),0 0 18px 5px rgba(255,166,63,.18);color:#fff;display:grid;place-items:center;font-weight:700;font-size:24px}#k svg{position:absolute;right:8px;top:11px;width:10px;fill:#fff;stroke:none}
 @media(max-width:599px){main{padding-inline:16px}footer{margin-inline:-16px;padding-inline:16px}.row{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
@@ -69,7 +67,6 @@ footer{position:sticky;bottom:0;z-index:10;margin:24px -24px 0;background:#fff;b
 <div id="k">K<svg viewBox="0 0 10 10"><path d="M5 0 6.300 3.700 10 5 6.300 6.300 5 10 3.700 6.300 0 5 3.700 3.700z"/></svg></div>
 <script>{
 const $=i=>document.getElementById(i),now=new Date(),Y=now.getFullYear(),M=now.getMonth();
-const MN='January February March April May June July August September October November December'.split(' ');
 const HELP='<svg viewBox="0 0 24 24"><circle cx="11.5" cy="12.5" r="11"/><path d="M8.5,10c0-1.656,1.343-3,3-3c1.656,0,3,1.344,3,3c0,1.658-1.344,3-3,3v3"/><circle cx="11.5" cy="18.5" r=".5"/></svg>';
 const CAL='<svg viewBox="0 0 24 24"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.110 0-1.990.9-1.990 2L3 19c0 1.100.890 2 2 2h14c1.100 0 2-.9 2-2V5c0-1.100-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>';
 const why={};
@@ -81,9 +78,9 @@ const chips=(n,list,v)=>`<div class="cs">${list.map((l,i)=>`<label class="c"><in
 const addr=(p,v=[])=>`<div class="row">${f(p+'-street','Street Address',{c:'w',ph:'123 Main St',v:v[0]})}${f(p+'-unit','Unit / Apt',{c:'w',w:220,ph:'Apt 2B'})}${f(p+'-city','City',{v:v[1]})}${f(p+'-state','State',{ph:'TX',v:v[2]})}${f(p+'-zip','Zip Code',{ph:'78701',v:v[3]})}</div>`;
 const PNA='Prefer Not to Answer',HOME=['Own','Rent','Living Rent Free'];
 const OWN=['Mortgage principal and interest','Property taxes','Homeowners insurance'];
-// Previous addresses repeat until the start dates reach back 2 years
+// Previous addresses repeat until the time at all addresses adds up to 24 months
 const MAXP=24,PREV=Array.from({length:MAXP},(_,i)=>i+1);
-const month=(id,v='')=>`<div class="f cal" style="max-width:320px"><input id="${id}" class="my" readonly placeholder=" " value="${v}" aria-haspopup="dialog" aria-label="Month and Year"><span>Month and Year</span>${CAL}</div>`;
+const dur=i=>`<div class="du"><label class="f"><input id="dy${i}" inputmode="numeric" placeholder=" " autocomplete="off"><span>Years</span></label><label class="f"><input id="dm${i}" inputmode="numeric" placeholder=" " autocomplete="off"><span>Months</span></label></div>`;
 const other=n=>`<div id="${n}-wrap" hidden>${f(n,'Other Description',{w:400,ph:n=='lang-other'?'Enter your language':'Enter description'})}</div>`;
 
 $('req').insertAdjacentHTML('beforeend',[
@@ -91,10 +88,10 @@ $('req').insertAdjacentHTML('beforeend',[
  q('ch','At this address, do you currently…',cards('ch',HOME),{why:'This helps us and your counselor better understand your position.'}),
  q('rent','What is your monthly rent?',f('rent','Monthly Amount',{$:1,w:320}),{why:'Enter the rent you currently pay each month.'}),
  ...OWN.map((l,i)=>q('own'+i,l+' per month',f('own'+i,l,{$:1,w:320}),{hide:1,why:'Enter each cost separately, including taxes and insurance paid through escrow. Divide annual costs by 12. Enter 0 if a cost does not apply.'})),
- q('since0','When did you start living at this address?',month('since0')),
+ q('len0','How long have you lived here?',dur(0)),
  ...PREV.map(i=>`<div class="pv" id="pv${i}" hidden>`+q('prev'+i,i==1?'What was your previous address?':'What was your address before that?',addr('p'+i),{hide:1})
   +q('ph'+i,i==1?'At your previous address, did you…':'At that address, did you…',cards('ph'+i,HOME),{hide:1})
-  +q('since'+i,'When did you start living there?',month('since'+i),{hide:1})+'</div>'),
+  +q('len'+i,'How long did you live there?',dur(i),{hide:1})+'</div>'),
  q('before','Have you owned a home before?',chips('before',['Yes','No'],'No'),{why:'First time home buyers are eligible for far more assistance programs.'}),
  q('last','When did you last own a home?',chips('last',['Within 3 years','More than 3 years ago']),{hide:1}),
  q('mar','What is your marital status?',chips('mar',['Married','Separated','Unmarried'],'Unmarried')),
@@ -119,17 +116,16 @@ $('opt').insertAdjacentHTML('beforeend',[
 const val=n=>document.querySelector(`[name=${n}]:checked`)?.value||'';
 const has=(n,v)=>[...document.querySelectorAll(`[name=${n}]:checked`)].some(x=>x.value==v);
 const show=(id,on)=>$(id).hidden=!on;
-const since=i=>{const [m,y]=$('since'+i).value.split(' ');return y?+y*12+MN.indexOf(m):null};
-const ORDER='This date must be before you moved to the next address.';
+// [least, most] months this address can be, from what is typed so far; null = nothing typed
+const len=i=>{const y=$('dy'+i).value,m=$('dm'+i).value;return y+m==''?null:m==''?[y*12,y*12+11]:[y*12+ +m,y*12+ +m]};
 function update(){
-  const st=val('ch'),NOW=Y*12+M;
-  let d=since(0),more=d!=null&&NOW-d<24;
-  for(const i of PREV){
-    for(const k of ['prev','since','ph'])show('q-'+k+i,more);show('pv'+i,more);
-    const own=since(i),e=$('e-since'+i),wrong=more&&own!=null&&own>d;
-    if(wrong){e.textContent=ORDER;$('since'+i).closest('.f').classList.add('bad')}
-    else if(e.textContent==ORDER){e.textContent='';$('since'+i).closest('.f').classList.remove('bad')}
-    more=more&&own!=null&&!wrong&&NOW-own<24;d=own;
+  const st=val('ch');
+  let lo=0,hi=0,more=true;
+  for(const i of [0,...PREV]){
+    if(i){for(const k of ['prev','len','ph'])show('q-'+k+i,more);show('pv'+i,more)}
+    const l=more?len(i):null;
+    if(l){lo+=l[0];hi+=l[1]}
+    more=!!l&&hi<24;
   }
   show('q-rent',st=='Rent');OWN.forEach((_,i)=>show('q-own'+i,st=='Own'));
   if(st=='Own')$('before0').checked=true;
@@ -138,12 +134,13 @@ function update(){
   show('asian-l2',has('race','Asian'));show('pac-l2',has('race','Native Hawaiian or Other Pacific Islander'));show('his-l2',val('eth')=='Hispanic or Latino');
   show('asian-other-wrap',has('asian','Other Asian'));show('pac-other-wrap',has('pac','Other Pacific Islander'));show('his-other-wrap',has('his','Other'));show('lang-other-wrap',val('lang')=='Other');
 }
-const fail=(id,msg)=>{const w=$(id).closest('.f');w.classList.add('bad');const h=w.parentElement.querySelector(':scope>.he');(h||$('e-'+id)).textContent=msg};
+const fail=(id,msg)=>{const w=$(id).closest('.f');w.classList.add('bad');const h=w.parentElement.querySelector(':scope>.he');(h||w.closest('.qb').querySelector(':scope>.e')).textContent=msg};
 $('form').addEventListener('input',e=>{const t=e.target,w=t.closest('.f');
-  if(w){w.classList.remove('bad');const h=w.parentElement.querySelector(':scope>.he');if(h)h.textContent=''}
+  if(w){w.classList.remove('bad');w.parentElement.matches('.du')&&w.parentElement.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));const h=w.parentElement.querySelector(':scope>.he');if(h)h.textContent=''}
   if(t.id=='ssn'){const d=t.value.replace(/\D/g,'').slice(0,9);t.value=[d.slice(0,3),d.slice(3,5),d.slice(5)].filter(Boolean).join('-')}
   if(/-state$/.test(t.id))t.value=t.value.toUpperCase().slice(0,2);
   if(/^(rent|own\d)$/.test(t.id))t.value=t.value.replace(/[^\d.]/g,'');
+  if(/^d[ym]\d+$/.test(t.id))t.value=t.value.replace(/\D/g,'').slice(0,2);
   if(t.id=='dep')t.value=t.value.replace(/\D/g,'');
   if(t.name=='race'&&t.checked)document.querySelectorAll('[name=race]').forEach(x=>{if((x.value==PNA)!=(t.value==PNA))x.checked=false});
   const b=t.closest('.l2')||t.closest('.qb');b.querySelectorAll('.e').forEach(x=>x.textContent='');b.classList.remove('oerr');update()});
@@ -153,7 +150,9 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
   const shown=PREV.filter(i=>vis('q-prev'+i));
   for(const p of ['c',...shown.map(i=>'p'+i)])for(const [k,l] of [['street','Street Address'],['city','City'],['state','State'],['zip','Zip Code']]){const v=$(p+'-'+k).value.trim();
     if(!v)fail(p+'-'+k,l+' is required.');else if(k=='zip'&&!/^\d{5}(-\d{4})?$/.test(v))fail(p+'-zip','Enter a valid postal code (e.g. 78701 or 78701-1234).')}
-  for(const i of [0,...shown])if(since(i)==null)fail('since'+i,'Enter the month and year.');
+  for(const i of [0,...shown]){const y=$('dy'+i).value,m=$('dm'+i).value;
+    const bad=y==''&&m==''?['dy','Enter the years and months.']:m==''?['dm','Enter the months, or 0.']:y==''?['dy','Enter the years, or 0.']:+m>11?['dm','Months must be 0 to 11.']:i&&!(+y+ +m)?['dm','Enter at least 1 month.']:null;
+    if(bad){fail(bad[0]+i,bad[1]);if(y==''&&m=='')$('dm'+i).closest('.f').classList.add('bad')}}
   shown.forEach(i=>pick('ph'+i));pick('ch');
   if(vis('q-rent')){const v=$('rent').value;if(!v)fail('rent','Enter your monthly rent.');else if(!(+v>0))fail('rent','Monthly rent must be greater than $0.')}
   OWN.forEach((_,i)=>{if(vis('q-own'+i)&&!$('own'+i).value)fail('own'+i,'Enter a monthly amount, or 0 if this cost does not apply.')});
@@ -166,31 +165,11 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
   if(bad)bad.scrollIntoView({block:'center'});else{const t=$('save');t.textContent='Saved';setTimeout(()=>t.textContent='Save',1800)}
 });
 
-// Month and year picker (design system DatePicker, month/year views)
-let py,cur=null,years=false;
-const mp=document.createElement('div');mp.className='pop';mp.id='mp';mp.hidden=true;mp.setAttribute('role','dialog');mp.setAttribute('aria-label','Choose month and year');
-const idx=()=>+cur.id.slice(5);
-// A previous address cannot start after the one that followed it
-const last=()=>idx()?since(idx()-1):Y*12+M;
-const CH=d=>`<svg viewBox="0 0 24 24" stroke-width="2"><path d="${d}"/></svg>`;
-function draw(){const d=since(idx()),mx=last(),my=Math.floor(mx/12);
-  mp.innerHTML=`<div class="mh"><button type="button" data-y="-1" aria-label="Previous year">${CH('M17 1 6 12l11 11')}</button><button type="button" data-t aria-label="Choose year, ${py}">${py}</button><button type="button" data-y="1" aria-label="Next year"${py>=my?' style="visibility:hidden"':''}>${CH('m7 1 11 11L7 23')}</button></div><div class="mg">`
-  +(years?Array.from({length:my-Y+81},(_,i)=>my-i).map(y=>`<button type="button" data-yr="${y}" class="${y==py?'on':''}">${y}</button>`):MN.map((m,i)=>`<button type="button" data-m="${i}" class="${d==py*12+i?'on':''}"${py*12+i>mx?' disabled':''}>${m.slice(0,3)}</button>`)).join('')+'</div>'}
-const openP=inp=>{if(cur)cur.classList.remove('open');cur=inp;mp.hidden=!inp;
-  if(inp){inp.closest('.f').append(mp);inp.classList.add('open');py=Math.floor(Math.min(since(idx())??last(),last())/12);years=false;draw()}};
-const focusP=()=>mp.querySelector('.on:not(:disabled),[data-m]:not(:disabled)')?.focus({preventScroll:true});
-document.querySelectorAll('.my').forEach(x=>{x.addEventListener('click',()=>openP(cur==x?null:x));
-  x.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '||e.key=='ArrowDown'){e.preventDefault();openP(x);focusP()}})});
-mp.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;const z=b.dataset;
-  if(z.m){const c=cur;c.value=MN[z.m]+' '+py;openP(null);c.dispatchEvent(new Event('input',{bubbles:true}));c.focus({preventScroll:true});return}
-  if(z.y)py=Math.max(Y-80,Math.min(Math.floor(last()/12),py+ +z.y));else if(z.yr){py=+z.yr;years=false}else years=!years;
-  draw();focusP()});
 // "Why?" help popover
 document.addEventListener('click',e=>{const h=e.target.closest('.h'),w=$('why');
-  if(!e.target.closest('.cal'))openP(null);
   if(h&&(w.hidden||w.dataset.k!=h.dataset.why)){w.dataset.k=h.dataset.why;w.innerHTML='<strong>Why?</strong>'+why[h.dataset.why];w.hidden=false;const r=h.getBoundingClientRect();w.style.top=r.bottom+scrollY+4+'px';w.style.left=Math.max(16,Math.min(r.left,innerWidth-w.offsetWidth-16))+'px'}
   else if(!e.target.closest('#why'))w.hidden=true});
-addEventListener('keydown',e=>{if(e.key=='Escape'){openP(null);$('why').hidden=true}});
+addEventListener('keydown',e=>{if(e.key=='Escape')$('why').hidden=true});
 update();
 }</script>
 </body></html>
