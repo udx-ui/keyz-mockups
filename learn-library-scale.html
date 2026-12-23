@@ -65,6 +65,17 @@
   .row-scroll { display: flex; gap: 24px; overflow-x: auto; padding-bottom: 4px; }
 
   /* Browse by Category tiles: a grid holds 7 or 70 */
+  /* Source page (trusted source) */
+  .hero { padding: 24px; border: 1px solid var(--n-200); border-radius: var(--r-lg); background: var(--subtle); }
+  .hero .eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--purple); }
+  .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.3; }
+  .hero p { margin: 0 0 16px; max-width: 720px; font-size: 16px; line-height: 1.6; color: var(--n-700); }
+  /* DS Alert, info variant */
+  .notice { display: flex; align-items: center; gap: 12px; margin: 16px 0 24px; padding: 8px 16px; background: #E9EDFF; border-left: 4px solid #2342EE; border-radius: var(--r-lg); font-size: 16px; font-weight: 500; line-height: 1.5; color: #1225A8; }
+  .notice .ic { width: 36px; height: 36px; flex: none; border-radius: var(--r-full); background: var(--white); color: #2342EE; display: flex; align-items: center; justify-content: center; }
+  .notice .ic .icon { width: 20px; height: 20px; }
+  .meta button.src { position: relative; z-index: 1; padding: 0; border: 0; background: none; font-size: 14px; color: var(--label); }
+  .meta button.src:hover { color: var(--purple); text-decoration: underline; text-underline-offset: 3px; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
   .tile { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: 1px solid var(--n-200); border-radius: var(--r-lg); background: var(--white); text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,.07); transition: box-shadow .15s, border-color .15s; }
   .tile:hover { border-color: var(--purple); box-shadow: 0 6px 20px rgba(15,23,42,.12); }
@@ -173,6 +184,7 @@
   <symbol id="i-filter" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><circle cx="12" cy="8" r=".5"/></symbol>
   <symbol id="i-bm" viewBox="0 0 24 24"><path d="M5 2.5h14v19l-7-5-7 5z"/></symbol>
 </svg>
 
@@ -192,6 +204,11 @@ var FACETS = [
   { key: 's', label: 'Source', get: function (it) { return [it.s]; } },
   { key: 'a', label: 'Audience', get: function (it) { return it.a; } }
 ];
+var SOURCES = {
+  'CFPB': ['the Consumer Financial Protection Bureau', 'consumerfinance.gov', 'https://www.consumerfinance.gov/consumer-tools/', 'Consumer tools from the CFPB'],
+  'FDIC': ['the Federal Deposit Insurance Corporation', 'fdic.gov', 'https://www.fdic.gov/consumer-resource-center', 'Money Smart and banking basics from the FDIC'],
+  'NCUA': ['the National Credit Union Administration', 'mycreditunion.gov', 'https://mycreditunion.gov/', 'Money basics from the NCUA']
+};
 var TOP = 5, PAGE = 24;
 var S = { view: 'home', q: '', sel: { c: [], sc: [], t: [], s: [], a: [] }, open: { c: true, sc: true, t: true, s: false, a: false },
   more: {}, fq: {}, sort: 'rel', shown: PAGE, bm: {}, bmOnly: false, modal: null, y: 120 };
@@ -242,7 +259,7 @@ function counts(f) {
   return c;
 }
 function activeCount() { var n = 0; for (var k in S.sel) n += S.sel[k].length; return n; }
-function goResults(p) { var o = { view: 'results', shown: PAGE, sel: noSel(), bmOnly: false }; for (var k in p) o[k] = p[k]; S.more = {}; S.fq = {}; set(o); window.scrollTo(0, 0); }
+function goResults(p) { var o = { view: 'results', shown: PAGE, sel: noSel(), bmOnly: false, src: null }; for (var k in p) o[k] = p[k]; S.more = {}; S.fq = {}; set(o); window.scrollTo(0, 0); }
 
 /* ---------- cards ---------- */
 var G_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg>';
@@ -257,7 +274,7 @@ function card(it) {
     ? '<button type="button" class="ttl" data-h="' + fn(function (el) { set({ modal: { kind: 'video', it: it }, y: yOf(el) }); }) + '">' + esc(it.ti) + '</button>'
     : '<a class="ttl" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer" data-h="' + fn(function (el) { set({ modal: { kind: 'leave', it: it }, y: yOf(el) }); }) + '">' + esc(it.ti) + '</a>';
   return '<article class="lcard"><div class="bar6" style="background:' + (keyz ? 'var(--keyz-bar)' : 'var(--src-bar)') + '"></div><div class="in"><div class="top"><span class="glyph">' + (keyz ? G_VIDEO : G_LINK) + '</span>' + bm + '</div>' +
-    '<p class="meta"><span class="topic">' + esc(cat) + '</span>' + (keyz ? '' : ' <span class="dot">•</span> <span class="src">' + esc(it.s) + '</span>') + '</p>' + title +
+    '<p class="meta"><span class="topic">' + esc(cat) + '</span>' + (keyz ? '' : ' <span class="dot">•</span> ' + (SOURCES[it.s] ? '<button type="button" class="src" data-h="' + fn(function () { goResults({ sel: { c: [], sc: [], t: [], s: [it.s], a: [] }, src: it.s }); }) + '">' + esc(it.s) + '</button>' : '<span class="src">' + esc(it.s) + '</span>')) + '</p>' + title +
     '<p class="subl">' + esc(it.t) + (sc ? ' · ' + esc(sc) : '') + '</p></div></article>';
 }
 
@@ -310,9 +327,10 @@ function results() {
   if (S.sort === 'az') list.sort(function (a, b) { return a.ti.localeCompare(b.ti); });
   else if (S.sort === 'za') list.sort(function (a, b) { return b.ti.localeCompare(a.ti); });
   var n = activeCount();
-  var title = S.bmOnly ? 'My Bookmarks' : (S.sel.c.length === 1 && n === 1 ? S.sel.c[0] : (S.q.trim() ? 'Results' : 'All Content'));
+  var srcPage = S.src && S.sel.s.length === 1 && S.sel.s[0] === S.src && SOURCES[S.src];
+  var title = srcPage ? S.src : S.bmOnly ? 'My Bookmarks' : (S.sel.c.length === 1 && n === 1 ? S.sel.c[0] : (S.q.trim() ? 'Results' : 'All Content'));
   var h = '<nav class="crumbs"><a class="lnk" href="#">Home</a><span class="sep">/</span><button type="button" class="lnk" data-h="' + fn(function () { set({ view: 'home', q: '', bmOnly: false }); window.scrollTo(0, 0); }) + '">Learn</button><span class="sep">/</span><span class="cur">' + esc(title) + '</span></nav>' +
-    '<h1>' + esc(title) + '</h1><div class="bar">' + searchBox('Search articles and videos') + '</div>';
+    (srcPage ? srcHero(S.src) : '<h1>' + esc(title) + '</h1>') + '<div class="bar">' + searchBox('Search articles and videos') + '</div>';
   h += '<div class="res"><aside class="panel" aria-label="Filters"><div class="panel-h"><h2>Filters</h2>' +
     (n ? '<button type="button" class="lnk" data-h="' + fn(function () { set({ sel: noSel(), shown: PAGE }); }) + '">Clear all</button>' : '') + '</div>' +
     FACETS.map(facetHtml).join('') + '</aside><section>';
@@ -332,6 +350,14 @@ function results() {
     if (list.length > S.shown) h += '<div class="load">Showing ' + S.shown + ' of ' + list.length + '<button type="button" class="btn-outline" data-h="' + fn(function () { set({ shown: S.shown + PAGE }); }) + '">Load More</button></div>';
   }
   return h + '</section></div>';
+}
+
+function srcHero(k) {
+  var d = SOURCES[k];
+  return '<div class="hero"><p class="eyebrow">TRUSTED SOURCE · PUBLIC DOMAIN</p><h1>' + esc(d[3]) + '</h1>' +
+    '<p>[Placeholder editorial copy] Why Keyz recommends ' + esc(k) + ' and what you will find there.</p>' +
+    '<a class="btn-outline" href="' + esc(d[2]) + '" target="_blank" rel="noopener noreferrer" data-h="' + fn(function (el) { set({ modal: { kind: 'leave', it: { s: k, ti: d[3], u: d[2] } }, y: yOf(el) }); }) + '">Visit ' + esc(d[1]) + ' ' + svg('i-out') + '</a></div>' +
+    '<div class="notice" role="note"><span class="ic">' + svg('i-info') + '</span><span>This content is external and in the public domain. Keyz is not responsible for its content.</span></div>';
 }
 
 /* ---------- modals ---------- */
