@@ -567,7 +567,6 @@
         <div class="card">
           <div class="card-head">
             <h2>Case Overview</h2>
-            <button class="link" type="button" id="open-summary">View</button>
           </div>
           <div class="ov-tiles">
             <section class="ov-tile">
@@ -758,6 +757,7 @@
   // Graduate Summary modal
   (function () {
     var m = document.getElementById('summary'), opener = document.getElementById('open-summary');
+    if (!opener) return;
     function close() { m.hidden = true; opener.focus(); }
     opener.addEventListener('click', function () { m.hidden = false; document.getElementById('summary-close').focus(); });
     document.getElementById('summary-close').addEventListener('click', close);
