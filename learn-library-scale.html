@@ -76,11 +76,11 @@
   .notice .ic .icon { width: 20px; height: 20px; }
   .meta button.src { position: relative; z-index: 1; padding: 0; border: 0; background: none; font-size: 14px; color: var(--label); }
   .meta button.src:hover { color: var(--purple); text-decoration: underline; text-underline-offset: 3px; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-  .tile { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: 1px solid var(--n-200); border-left: 4px solid var(--accent); border-radius: var(--r-lg); background: var(--white); text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,.07); transition: box-shadow .15s; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .tile { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border: 1px solid var(--n-200); border-left: 4px solid var(--accent); border-radius: var(--r-lg); background: var(--white); text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,.07); transition: box-shadow .15s; }
   .tile:hover { box-shadow: 0 6px 20px rgba(15,23,42,.12); }
-  .tile b { flex: 1; font-size: 16px; font-weight: 500; color: var(--n-800); }
-  .tile .tic { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tile b { flex: 1; min-width: 0; font-size: 14px; font-weight: 500; color: var(--n-800); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tile .tic { width: 18px; height: 18px; flex: none; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .tile span { font-size: 14px; color: var(--label); white-space: nowrap; }
   /* Video cards with the real YouTube thumbnail */
   .vthumb { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--slate-100); overflow: hidden; }
