@@ -408,7 +408,7 @@ function results() {
     }); });
     h += '<button type="button" class="lnk" data-h="' + fn(function () { set({ sel: noSel(), shown: PAGE }); }) + '">Clear all</button></div>';
   }
-  if (!list.length) h += S.bmOnly && !n && !S.q ? '<div class="empty">Nothing saved yet. Tap the bookmark on any card to keep it here.</div>' : '<div class="empty"><p class="t">No matches</p>Try a different word or clear your filters.</div>';
+  if (!list.length) h += S.bmOnly && !n && !S.q ? '<div class="empty">Nothing saved yet. Click the bookmark on any card to keep it here.</div>' : '<div class="empty"><p class="t">No matches</p>Try a different word or clear your filters.</div>';
   else {
     h += '<div class="grid">' + list.slice(0, S.shown).map(card).join('') + '</div>';
     if (list.length > S.shown) h += '<div class="load">Showing ' + S.shown + ' of ' + list.length + '<button type="button" class="btn-outline" data-h="' + fn(function () { set({ shown: S.shown + PAGE }); }) + '">Load More</button></div>';
@@ -432,7 +432,7 @@ function layer() {
   var h = '<div class="modal-back" style="height:' + docH + 'px" data-h="' + fn(close) + '"></div><div class="modal-pos" style="top:' + top + 'px"><div class="modal" role="dialog" aria-modal="true">';
   if (m.kind === 'video') {
     h += '<div class="modal-head"><div class="t"><p class="eb"><span style="color:var(--purple);font-weight:600">' + esc(catOf(it)) + '</span> • ' + esc(it.s) + '</p><h2>' + esc(it.ti) + '</h2></div><button type="button" class="modal-x" aria-label="Close" data-h="' + fn(close) + '">' + svg('i-close') + '</button></div>' +
-      (ytId(it.u) ? '<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + ytId(it.u) + '?rel=0" title="' + esc(it.ti) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' : '') + '<div class="actions"><a class="btn-outline" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer" data-h="' + fn(function () { openExt(it.u); }) + '">Watch on YouTube</a><button type="button" class="btn-primary" data-h="' + fn(close) + '">Done</button></div>';
+      (ytId(it.u) ? '<div class="video-frame"><iframe src="https://www.youtube.com/embed/' + ytId(it.u) + '?rel=0" title="' + esc(it.ti) + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' : '') + '<div class="actions"><button type="button" class="btn-primary" data-h="' + fn(close) + '">Done</button></div>';
   } else {
     var d = host(it.u);
     h += '<div class="modal-head"><div class="t"><p class="eb">' + (it.cs ? '<span style="color:var(--purple);font-weight:600">' + esc(catOf(it)) + '</span> • ' : '') + esc(it.s) + '</p><h2>You\'re Leaving Keyz</h2></div><button type="button" class="modal-x" aria-label="Close" data-h="' + fn(close) + '">' + svg('i-close') + '</button></div>' +
