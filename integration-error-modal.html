@@ -218,8 +218,8 @@ function render() {
   document.getElementById('optA').innerHTML =
     '<div style="display:flex;justify-content:flex-end;padding:16px 16px 0"><button type="button" class="x" aria-label="Close">' + ic('i-x') + '</button></div>' +
     '<div class="center-body"><div class="badge err">' + ic(issue ? 'i-cloud' : 'i-cog') + '</div>' +
-    '<h3 class="t-err">' + title() + '</h3><p class="msg">' + msg + '</p>' + more('A') + '</div>' +
-    '<div class="m-foot center"><button type="button" class="btn primary">Retry</button>' + (issue ? '<button type="button" class="btn secondary" data-report="1">Report Issue</button>' : '') + '<button type="button" class="btn ghost">Go to Home</button></div>';
+    '<h3 class="t-err">' + title() + '</h3><p class="msg">' + msg + '</p>' + (issue ? more('A') : '') + '</div>' +
+    '<div class="m-foot center"><button type="button" class="btn primary">Retry</button>' + (issue && SERVICES[S.svc][0] !== 'Keyz' ? '<button type="button" class="btn secondary" data-report="1">Report Issue</button>' : '') + '<button type="button" class="btn ghost">Go to Home</button></div>';
 
 }
 
