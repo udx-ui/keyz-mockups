@@ -76,11 +76,27 @@
   .notice .ic .icon { width: 20px; height: 20px; }
   .meta button.src { position: relative; z-index: 1; padding: 0; border: 0; background: none; font-size: 14px; color: var(--label); }
   .meta button.src:hover { color: var(--purple); text-decoration: underline; text-underline-offset: 3px; }
-  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-  .tile { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: 1px solid var(--n-200); border-radius: var(--r-lg); background: var(--white); text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,.07); transition: box-shadow .15s, border-color .15s; }
-  .tile:hover { border-color: var(--purple); box-shadow: 0 6px 20px rgba(15,23,42,.12); }
-  .tile b { font-size: 16px; font-weight: 500; color: var(--n-800); }
-  .tile span { font-size: 14px; color: var(--label); white-space: nowrap; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 18px 16px 16px; border: 1px solid var(--n-200); border-radius: var(--r-lg); background: var(--white); text-align: left; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.07); transition: box-shadow .15s, transform .15s; }
+  .tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--bar); }
+  .tile:hover { box-shadow: 0 6px 20px rgba(15,23,42,.12); transform: translateY(-1px); }
+  .tile .ti { width: 44px; height: 44px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; background: var(--tint); color: var(--accent); }
+  .tile .ti svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tile b { font-size: 16px; font-weight: 600; color: var(--n-800); }
+  .tile .n { font-size: 14px; color: var(--n-700); }
+  .tile .subs { font-size: 12px; line-height: 1.5; color: var(--label); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  /* Video cards with the real YouTube thumbnail */
+  .vthumb { position: relative; display: block; aspect-ratio: 16 / 9; background: var(--slate-100); overflow: hidden; }
+  .vthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vthumb .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; border-radius: var(--r-full); background: rgba(63,15,183,.9); color: var(--white); display: flex; align-items: center; justify-content: center; }
+  .vthumb .play svg { width: 18px; height: 18px; margin-left: 2px; }
+  .lcard.video .act { position: absolute; top: 8px; right: 8px; z-index: 2; }
+  .row-scroll { align-items: flex-start; }
+  .lcard.video .vthumb { aspect-ratio: auto; height: 120px; }
+  .lcard.video .in { padding: 12px 14px 14px; }
+  .lcard.video .ttl { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .video-frame { margin-top: 16px; aspect-ratio: 16 / 9; border-radius: var(--r-md); overflow: hidden; background: var(--n-900); }
+  .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
 
   /* Cards */
   .lcard { position: relative; border: 1px solid var(--n-200); border-radius: var(--r-lg); background: var(--white); box-shadow: 0 1px 3px rgba(0,0,0,.07); transition: box-shadow .15s ease; overflow: hidden; }
@@ -209,6 +225,31 @@ var SOURCES = {
   'FDIC': ['the Federal Deposit Insurance Corporation', 'fdic.gov', 'https://www.fdic.gov/consumer-resource-center', 'Money Smart and banking basics from the FDIC'],
   'NCUA': ['the National Credit Union Administration', 'mycreditunion.gov', 'https://mycreditunion.gov/', 'Money basics from the NCUA']
 };
+var LOOK = {
+  purple: { bar: 'linear-gradient(90deg,#3F0FB7,#8E72F4)', accent: '#3F0FB7', tint: '#F1EEFC' },
+  blue: { bar: 'linear-gradient(90deg,#2342EE,#8FB1FF)', accent: '#2342EE', tint: '#E8EDFF' },
+  green: { bar: 'linear-gradient(90deg,#008800,#6EE09A)', accent: '#008800', tint: '#E4F7EA' },
+  orange: { bar: 'linear-gradient(90deg,#ED6C02,#F9B84A)', accent: '#C2570A', tint: '#FDF1E3' },
+  slate: { bar: 'linear-gradient(90deg,#334155,#94A3B8)', accent: '#334155', tint: '#F1F5F9' }
+};
+var ICONS = {
+  home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+  card: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><line x1="2.5" y1="10" x2="21.5" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/>',
+  bank: '<path d="M3 9l9-5 9 5"/><line x1="4" y1="20" x2="20" y2="20"/><line x1="6" y1="10" x2="6" y2="17"/><line x1="10" y1="10" x2="10" y2="17"/><line x1="14" y1="10" x2="14" y2="17"/><line x1="18" y1="10" x2="18" y2="17"/>',
+  debt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/>',
+  shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  play: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/>'
+};
+var CAT = {
+  'Keyz': ['purple', 'play'],
+  'Mortgages': ['purple', 'home'], 'Reverse Mortgages': ['purple', 'home'], 'Homebuying Process': ['purple', 'home'], 'Home Ownership': ['purple', 'home'],
+  'Credit': ['blue', 'card'], 'Credit Cards': ['blue', 'card'], 'Credit and Loans': ['blue', 'card'], 'Consumer Loans & Credit': ['blue', 'card'],
+  'Bank Accounts': ['green', 'bank'], 'Credit Unions': ['green', 'bank'], 'Deposit Services': ['green', 'bank'],
+  'Debt Collection': ['orange', 'debt'], 'Dealing with Debt': ['orange', 'debt'],
+  'Fraud and Scams': ['slate', 'shield']
+};
+function look(c) { var x = CAT[c] || ['slate', 'card']; var l = LOOK[x[0]]; return { bar: l.bar, accent: l.accent, tint: l.tint, icon: ICONS[x[1]] }; }
+function ytId(u) { var m = String(u).match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/); return m ? m[1] : ''; }
 var TOP = 5, PAGE = 24;
 var S = { view: 'home', q: '', sel: { c: [], sc: [], t: [], s: [], a: [] }, open: { c: true, sc: true, t: true, s: false, a: false },
   more: {}, fq: {}, sort: 'rel', shown: PAGE, bm: {}, bmOnly: false, modal: null, y: 120 };
@@ -273,9 +314,15 @@ function card(it) {
   var title = keyz
     ? '<button type="button" class="ttl" data-h="' + fn(function (el) { set({ modal: { kind: 'video', it: it }, y: yOf(el) }); }) + '">' + esc(it.ti) + '</button>'
     : '<a class="ttl" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer" data-h="' + fn(function (el) { set({ modal: { kind: 'leave', it: it }, y: yOf(el) }); }) + '">' + esc(it.ti) + '</a>';
-  return '<article class="lcard"><div class="bar6" style="background:' + (keyz ? 'var(--keyz-bar)' : 'var(--src-bar)') + '"></div><div class="in"><div class="top"><span class="glyph">' + (keyz ? G_VIDEO : G_LINK) + '</span>' + bm + '</div>' +
-    '<p class="meta"><span class="topic">' + esc(cat) + '</span>' + (keyz ? '' : ' <span class="dot">•</span> ' + (SOURCES[it.s] ? '<button type="button" class="src" data-h="' + fn(function () { goResults({ sel: { c: [], sc: [], t: [], s: [it.s], a: [] }, src: it.s }); }) + '">' + esc(it.s) + '</button>' : '<span class="src">' + esc(it.s) + '</span>')) + '</p>' + title +
-    '<p class="subl">' + esc(it.t) + (sc ? ' · ' + esc(sc) : '') + '</p></div></article>';
+  var lk = look(cat);
+  var meta = '<p class="meta"><span class="topic">' + esc(cat) + '</span>' + (keyz ? '' : ' <span class="dot">•</span> ' + (SOURCES[it.s] ? '<button type="button" class="src" data-h="' + fn(function () { goResults({ sel: { c: [], sc: [], t: [], s: [it.s], a: [] }, src: it.s }); }) + '">' + esc(it.s) + '</button>' : '<span class="src">' + esc(it.s) + '</span>')) + '</p>';
+  var subl = '<p class="subl">' + esc(it.t) + (sc ? ' · ' + esc(sc) : '') + '</p>';
+  if (keyz) {
+    var vid = ytId(it.u);
+    return '<article class="lcard video">' + bm + '<span class="vthumb">' + (vid ? '<img src="https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg" alt="" loading="lazy">' : '') +
+      '<span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5z" fill="currentColor"/></svg></span></span><div class="in">' + meta + title + subl + '</div></article>';
+  }
+  return '<article class="lcard"><div class="bar6" style="background:' + lk.bar + '"></div><div class="in"><div class="top"><span class="glyph" style="background:' + lk.tint + ';color:' + lk.accent + '">' + G_LINK + '</span>' + bm + '</div>' + meta + title + subl + '</div></article>';
 }
 
 /* ---------- home ---------- */
@@ -294,7 +341,14 @@ function home() {
   h += '<div class="sec"><div class="sec-h"><h2>Keyz Videos</h2><span class="count">' + videos.length + ' resources</span><button type="button" class="lnk" data-h="' + fn(function () { goResults({ sel: { c: ['Keyz'], sc: [], t: [], s: [], a: [] } }); }) + '">View all' + svg('i-chev') + '</button></div>' +
     '<div class="row-scroll">' + videos.map(card).join('') + '</div></div>';
   h += '<div class="sec"><div class="sec-h"><h2>Browse by Category</h2><span class="count">' + Object.keys(cats).length + ' categories</span><button type="button" class="lnk" data-h="' + fn(function () { goResults({}); }) + '">View all' + svg('i-chev') + '</button></div><div class="tiles">' +
-    Object.keys(cats).sort().map(function (c) { return '<button type="button" class="tile" data-h="' + fn(function () { goResults({ sel: { c: [c], sc: [], t: [], s: [], a: [] } }); }) + '"><b>' + esc(c) + '</b><span>' + cats[c] + '</span></button>'; }).join('') + '</div></div>';
+    Object.keys(cats).sort().map(function (c) {
+      var lk = look(c), sc = {};
+      ITEMS.forEach(function (it) { it.ps.forEach(function (p) { var a = p.split('|'); if (a[0] === c) sc[a[1]] = (sc[a[1]] || 0) + 1; }); });
+      var top = Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a]; }).slice(0, 3);
+      return '<button type="button" class="tile" style="--bar:' + lk.bar + '" data-h="' + fn(function () { goResults({ sel: { c: [c], sc: [], t: [], s: [], a: [] } }); }) + '">' +
+        '<span class="ti" style="--tint:' + lk.tint + ';--accent:' + lk.accent + '"><svg viewBox="0 0 24 24">' + lk.icon + '</svg></span><b>' + esc(c) + '</b><span class="n">' + cats[c] + (cats[c] === 1 ? ' resource' : ' resources') + '</span>' +
+        (top.length ? '<span class="subs">' + esc(top.join(' · ')) + '</span>' : '') + '</button>';
+    }).join('') + '</div></div>';
   return h;
 }
 
@@ -368,7 +422,7 @@ function layer() {
   var h = '<div class="modal-back" style="height:' + docH + 'px" data-h="' + fn(close) + '"></div><div class="modal-pos" style="top:' + top + 'px"><div class="modal" role="dialog" aria-modal="true">';
   if (m.kind === 'video') {
     h += '<div class="modal-head"><div class="t"><p class="eb"><span style="color:var(--purple);font-weight:600">Keyz</span></p><h2>' + esc(it.ti) + '</h2></div><button type="button" class="modal-x" aria-label="Close" data-h="' + fn(close) + '">' + svg('i-close') + '</button></div>' +
-      '<div class="video-ph">[Keyz YouTube video plays here]</div><div class="actions"><a class="btn-outline" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer" data-h="' + fn(function () { openExt(it.u); }) + '">Watch on YouTube</a><button type="button" class="btn-primary" data-h="' + fn(close) + '">Done</button></div>';
+      (ytId(it.u) ? '<div class="video-frame"><span class="vthumb"><img src="https://i.ytimg.com/vi/' + ytId(it.u) + '/hqdefault.jpg" alt=""><span class="play"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7V5z" fill="currentColor"/></svg></span></span></div>' : '') + '<div class="actions"><a class="btn-outline" href="' + esc(it.u) + '" target="_blank" rel="noopener noreferrer" data-h="' + fn(function () { openExt(it.u); }) + '">Watch on YouTube</a><button type="button" class="btn-primary" data-h="' + fn(close) + '">Done</button></div>';
   } else {
     var d = host(it.u);
     h += '<div class="modal-head"><div class="t"><p class="eb">' + esc(it.s) + '</p><h2>You\'re Leaving Keyz</h2></div><button type="button" class="modal-x" aria-label="Close" data-h="' + fn(close) + '">' + svg('i-close') + '</button></div>' +
