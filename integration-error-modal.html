@@ -87,7 +87,7 @@
   .lnk:hover { text-decoration: underline; text-underline-offset: 4px; }
   .lnk svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .15s; }
   .lnk[aria-expanded="true"] svg { transform: rotate(180deg); }
-  .details { width: 100%; margin-top: 4px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; padding: 16px; background: var(--subtle); border: 1px solid var(--divider); border-radius: var(--r-md); text-align: left; }
+  .details { width: 100%; margin-top: 4px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 24px; padding: 16px; background: var(--subtle); border: 1px solid var(--divider); border-radius: var(--r-md); text-align: left; }
   .details .lb { font-size: 14px; color: var(--label); }
   .details .vl { font-size: 16px; color: var(--n-700); margin-top: 2px; word-break: break-word; }
   .more-row { margin-top: 16px; }
@@ -163,7 +163,13 @@ var SERVICES = [
 var S = { portal: 'client', kind: 'issue', svc: 0, open: {} };
 
 // Sample values for the mockup
-function details() { return [['Order ID', 'ORD-20261223-0457'], ['Time Stamp', '12/23/2026 11:37 AM ET'], ['Record ID', 'REC-88231'], ['Record Number/ID', '100045872'], ['Environment', 'Production'], ['Status Code', /^\d{3}$/.test(S.kind) ? S.kind : '503']]; }
+function details() {
+  var code = /^\d{3}$/.test(S.kind) ? S.kind : '503';
+  var page = { '404': '/client/learn/fha-loans', '500': '/client/my-data', '400': '/partner/cases/KZ-10482/readiness-check' }[S.kind] || (S.portal === 'partner' ? '/partner/cases/KZ-10482/readiness-check' : '/client/onboarding/payment');
+  var svc = (S.kind === 'issue' || S.kind === 'maint') ? SERVICES[S.svc][0] : (S.kind === '400' ? 'Keyz Check LPA evaluation' : '--');
+  var vend = S.kind === 'issue' ? 'Service temporarily unavailable' : S.kind === '400' ? 'Request rejected by provider' : '--';
+  return [['Order ID', 'ORD-20261223-0457'], ['Time Stamp', '12/23/2026 11:37 AM ET'], ['Record ID', 'REC-88231'], ['Record Number/ID', '100045872'], ['Environment', 'Production'], ['Status Code', code], ['Page', page], ['Service', svc], ['User Email', S.portal === 'partner' ? 'jordan.lee@partner-example.com' : 'alex.morgan@example.com'], ['Browser and Device', 'Chrome 131, macOS'], ['Vendor Error Message', vend]];
+}
 
 function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 function ic(id) { return '<svg><use href="#' + id + '"/></svg>'; }
