@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration Error Modal</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Keyz Design System tokens */
+  :root {
+    --p: #3F0FB7; --p-hover: #2E098B; --p-50: #F3EEFF;
+    --n-900: #020617; --n-700: #1E293B; --n-600: #334155; --n-200: #CBD5E1;
+    --label: #64748B; --divider: #E2E8F0; --white: #FFFFFF; --subtle: #F8FAFC;
+    --err: #C00000; --err-bg: #FEF2F2; --err-text: #991B1B;
+    --warn: #ED6C02; --warn-bg: #FFF1DA; --warn-text: #92400E;
+    --r-sm: 4px; --r-md: 8px; --r-lg: 12px; --r-xl: 16px; --r-full: 9999px; --font: Inter, sans-serif;
+  }
+  body.partner { --p: #2342EE; --p-hover: #1633CF; --p-50: #E9EDFF; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: var(--font); color: var(--n-700); background: var(--white); -webkit-font-smoothing: antialiased; }
+  [hidden] { display: none !important; }
+  button, select { font-family: inherit; }
+  button { cursor: pointer; }
+  .page { padding: 24px; }
+  h1 { margin: 0; font-size: 28px; font-weight: 500; color: var(--n-900); }
+  .sub { margin: 4px 0 20px; font-size: 16px; }
+
+  /* Controls */
+  .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; padding-bottom: 20px; border-bottom: 1px solid var(--divider); }
+  .ctl label { display: block; font-size: 14px; color: var(--label); margin-bottom: 6px; }
+  .seg { display: inline-flex; border: 1px solid var(--n-200); border-radius: var(--r-sm); overflow: hidden; }
+  .seg button { height: 44px; padding: 0 16px; border: 0; background: var(--white); font-size: 16px; color: var(--n-700); }
+  .seg button + button { border-left: 1px solid var(--n-200); }
+  .seg button[aria-pressed="true"] { background: var(--p-50); color: var(--p); font-weight: 500; }
+  .ctl select { height: 44px; min-width: 300px; padding: 0 12px; border: 1px solid var(--n-200); border-radius: var(--r-sm); background: var(--white); font-size: 16px; color: var(--n-900); }
+
+  /* Option layout */
+  .opt { margin-top: 32px; }
+  .opt h2 { margin: 0; font-size: 20px; font-weight: 600; color: var(--n-900); }
+  .opt p.note { margin: 4px 0 12px; font-size: 16px; }
+  .stage { background: rgba(15, 23, 42, 0.5); border-radius: var(--r-lg); padding: 40px 16px; display: flex; justify-content: center; }
+
+  /* DS Modal, size sm = 700 */
+  .modal { width: 100%; max-width: 700px; background: var(--white); border-radius: var(--r-xl); box-shadow: 0 16px 40px rgba(0,0,0,.18); }
+  .m-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 20px 24px 16px; border-bottom: 1px solid var(--divider); }
+  .m-head h3 { margin: 0; font-size: 22px; font-weight: 500; color: var(--n-900); }
+  .m-body { padding: 16px 24px; }
+  .m-foot { display: flex; gap: 8px; justify-content: flex-end; padding: 20px 24px 24px; }
+  .m-foot.center { justify-content: center; }
+  .m-foot { gap: 16px; }
+  .m-foot .btn.ghost { padding: 0 12px; margin-left: -12px; }
+  .x { width: 32px; height: 32px; border: 0; background: none; border-radius: var(--r-sm); color: #475569; display: flex; align-items: center; justify-content: center; }
+  .x:hover { background: var(--subtle); }
+  .x svg { width: 20px; height: 20px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+  /* DS Buttons, size sm */
+  .btn { height: 40px; padding: 0 20px; border-radius: var(--r-sm); font-size: 16px; font-weight: 500; border: 1px solid transparent; }
+  .btn.primary { background: var(--p); color: var(--white); }
+  .btn.primary:hover { background: var(--p-hover); }
+  .btn.secondary { background: var(--white); color: var(--p); border-color: var(--p); }
+  .btn.secondary:hover, .btn.ghost:hover { background: var(--p-50); }
+  .btn.ghost { background: none; color: var(--p); }
+
+  /* Centered error content (DS ErrorModal) */
+  .center-body { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; padding: 8px 24px 8px; }
+  .badge { width: 96px; height: 96px; border-radius: var(--r-full); display: flex; align-items: center; justify-content: center; flex: none; }
+  .badge svg { width: 52px; height: 52px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .badge.err { background: var(--err-bg); color: var(--err); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .t-err { margin: 0; font-size: 22px; font-weight: 600; color: var(--err); }
+  .t-neutral { margin: 0; font-size: 22px; font-weight: 600; color: var(--n-900); }
+  .msg { margin: 0; font-size: 16px; line-height: 1.5; color: var(--n-700); max-width: 460px; }
+
+  /* DS Alert */
+  .alert { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: var(--r-lg); border-left: 4px solid; font-size: 16px; line-height: 1.5; }
+  .alert .ic { width: 36px; height: 36px; border-radius: var(--r-full); background: var(--white); display: flex; align-items: center; justify-content: center; flex: none; }
+  .alert .ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .alert.err { background: var(--err-bg); border-color: var(--err); color: var(--err-text); }
+  .alert.err .ic { color: var(--err); }
+  .alert.warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn-text); }
+  .alert.warn .ic { color: var(--warn); }
+  .alert p { margin: 0; padding-top: 6px; }
+
+  /* View more + details (label/value) */
+  .lnk { padding: 0; border: 0; background: none; font-size: 16px; color: var(--p); display: inline-flex; align-items: center; gap: 4px; }
+  .lnk:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .lnk svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform .15s; }
+  .lnk[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .details { width: 100%; margin-top: 4px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; padding: 16px; background: var(--subtle); border: 1px solid var(--divider); border-radius: var(--r-md); text-align: left; }
+  .details .lb { font-size: 14px; color: var(--label); }
+  .details .vl { font-size: 16px; color: var(--n-700); margin-top: 2px; word-break: break-word; }
+  .more-row { margin-top: 16px; }
+
+  /* DS full-page error templates (404, 500) */
+  .stage.page-mode { background: #F1F5F9; padding: 24px; }
+  .epage { width: 100%; max-width: 480px; display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--white); border-radius: var(--r-xl); padding: 40px 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+  .epage svg.ill { width: 220px; height: auto; }
+  .epage h3 { margin: 24px 0 12px; font-size: 24px; font-weight: 700; line-height: 1.25; color: var(--n-900); }
+  .epage p { margin: 0 0 32px; font-size: 16px; line-height: 1.5; color: var(--n-700); }
+  .epage .btn { height: 48px; padding: 0 24px; }
+  .epage .more-row { margin: -16px 0 0; }
+  .epage .details { margin: 12px 0 0; grid-template-columns: 1fr 1fr; }
+  .epage .details + .btn, .epage .more-row + .btn { margin-top: 24px; }
+  .epage .plink { margin-top: 16px; font-size: 16px; color: var(--p); text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; padding: 0; }
+  /* DS Toast (success): green, thumbs-up circle, 4s */
+  .toast { position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 500; display: inline-flex; align-items: center; padding-left: 24px; max-width: calc(100vw - 32px); animation: kzToastIn .2s ease; }
+  .toast .ic { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: var(--r-full); background: #1F7A3A; border: 3px solid var(--white); color: var(--white); display: flex; align-items: center; justify-content: center; z-index: 1; }
+  .toast .ic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .toast .box { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 16px; min-width: 300px; max-width: 440px; padding: 28px 24px 28px 40px; border-radius: var(--r-lg); background: #1F7A3A; box-shadow: 0 8px 24px rgba(0,0,0,.10); }
+  .toast .tt { flex: 1; font-size: 14px; font-weight: 700; color: var(--white); }
+  .toast .prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
+  .toast .prog div { height: 100%; background: rgba(255,255,255,.4); animation: kzShrink 4s linear forwards; }
+  @keyframes kzToastIn { from { opacity: 0; transform: translate(-50%, -8px) scale(.97); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
+  @keyframes kzShrink { from { width: 100%; } to { width: 0; } }
+  @media (max-width: 600px) {
+    .page { padding: 16px; }
+    .details { grid-template-columns: 1fr 1fr; }
+    .ctl select { min-width: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H8a5 5 0 1 1 1.1-9.9A6 6 0 0 1 20.6 11 4 4 0 0 1 17.5 19z"/><path d="M12 10v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3"/><path d="m16 7 3 3"/><path d="m18 5 2 2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<div id="toast"></div>
+<div class="page">
+  <h1>Integration Error Modal</h1>
+  <div class="sub">SCRUM-330. Design System Error Modal. Use the controls to switch portal, error and service.</div>
+
+  <div class="controls">
+    <div class="ctl"><label>Portal</label><div class="seg" id="portal"><button type="button" data-v="client" aria-pressed="true">Client</button><button type="button" data-v="partner" aria-pressed="false">Partner</button></div></div>
+    <div class="ctl"><label>Error</label><div class="seg" id="kind"><button type="button" data-v="issue" aria-pressed="true">Service Issue</button><button type="button" data-v="maint" aria-pressed="false">Maintenance</button><button type="button" data-v="400" aria-pressed="false">400</button><button type="button" data-v="404" aria-pressed="false">404</button><button type="button" data-v="500" aria-pressed="false">500</button><button type="button" data-v="expired" aria-pressed="false">Session Expired</button><button type="button" data-v="invalid" aria-pressed="false">Session Invalid</button></div></div>
+    <div class="ctl" id="svcctl"><label>Service</label><select id="svc"></select></div>
+  </div>
+
+  <section class="opt">
+        <div class="stage" id="stage"><div class="modal" id="optA"></div><div class="epage" id="epage" hidden></div></div>
+  </section>
+
+
+</div>
+
+<script>
+var SERVICES = [
+  ['payment processing', 'Client: Authorize.Net'],
+  ['identity verification', 'Client: Veriff'],
+  ['automated asset and account connection', 'Client: AccountChek'],
+  ['automated employment verification', 'Client: Argyle'],
+  ['soft credit check/credit history', 'Client: Informative Research'],
+  ['Keyz Check LPA evaluation', 'Partner: Freddie Mac LPA + Total Scorecard'],
+  ['Keyz', 'Keyz system']
+];
+var S = { portal: 'client', kind: 'issue', svc: 0, open: {} };
+
+// Sample values for the mockup
+function details() { return [['Order ID', 'ORD-20261223-0457'], ['Time Stamp', '12/23/2026 11:37 AM ET'], ['Record ID', 'REC-88231'], ['Record Number/ID', '100045872'], ['Environment', 'Production'], ['Status Code', /^\d{3}$/.test(S.kind) ? S.kind : '503']]; }
+
+function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+function ic(id) { return '<svg><use href="#' + id + '"/></svg>'; }
+
+function message() {
+  var s = SERVICES[S.svc][0], keyz = s === 'Keyz';
+  if (keyz) return S.kind === 'issue'
+    ? 'Keyz is temporarily unavailable due to experiencing a technical issue that we are working to resolve. Please attempt to access Keyz again later. We apologize any inconvenience this has caused!'
+    : 'Keyz is temporarily unavailable due to scheduled maintenance. Please attempt to access Keyz again later. We apologize any inconvenience this has caused!';
+  return S.kind === 'issue'
+    ? 'Our ' + s + ' provider is temporarily unavailable due to experiencing a technical issue that we and our vendor partners are working to resolve. Please attempt to access ' + s + ' again later. We apologize any inconvenience this has caused!'
+    : 'Our ' + s + ' provider is temporarily unavailable due to scheduled maintenance on their side.  Please attempt to access ' + s + ' again later. We apologize any inconvenience this has caused!';
+}
+function title() { return S.kind === 'issue' ? 'Service Unavailable' : S.kind === 'maint' ? 'Scheduled Maintenance' : 'Invalid Request'; }
+var SVG404 = '<svg class="ill" viewBox="0 0 220 220" aria-hidden="true"> <rect width="220" height="220" rx="20" fill="#FEF3F2" /> <rect x="50" y="24" width="120" height="148" rx="6" fill="#FDA29B" /> <rect x="62" y="36" width="96" height="128" rx="5" fill="#F97066" /> <path d="M62 44 Q110 12 158 44" fill="#F04438" /> <rect x="74" y="50" width="72" height="40" rx="4" fill="#F04438" opacity="0.5" /> <rect x="74" y="98" width="72" height="50" rx="4" fill="#F04438" opacity="0.5" /> <ellipse cx="110" cy="122" rx="13" ry="13" fill="#FEF3F2" /> <circle cx="110" cy="118" r="6" fill="#F04438" /> <rect x="107" y="122" width="6" height="10" rx="2" fill="#F04438" /> <circle cx="136" cy="112" r="5" fill="#FEE4E2" opacity="0.8" /> <rect x="70" y="184" width="80" height="22" rx="11" fill="#F04438" /> <text x="110" y="199" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" font-family="Inter, sans-serif">404</text> </svg>';
+var SVG500 = '<svg class="ill" viewBox="0 0 220 240" aria-hidden="true"> <defs> <clipPath id="kz-500-clip"> <rect width="220" height="240" rx="20" /> </clipPath> <style> @keyframes kz-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } } @keyframes kz-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } } @keyframes kz-alarm { 0%,100% { opacity: 1; } 50% { opacity: 0.15; } } @keyframes kz-fire1 { 0%,100% { transform: scaleY(1) skewX(0deg); } 50% { transform: scaleY(1.18) skewX(6deg); } } @keyframes kz-fire2 { 0%,100% { transform: scaleY(1) skewX(0deg); } 50% { transform: scaleY(0.88) skewX(-8deg); } } @keyframes kz-fire3 { 0%,100% { transform: scaleY(1) skewX(0deg); } 50% { transform: scaleY(1.1) skewX(5deg); } } @keyframes kz-sweat { 0%,50% { opacity: 0; transform: translateY(0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } } @keyframes kz-screw { 0% { transform: translate(0,0) rotate(0deg); } 100% { transform: translate(18px,-16px) rotate(280deg); } } @keyframes kz-screw2 { 0% { transform: translate(0,0) rotate(0deg); } 100% { transform: translate(-16px,-18px) rotate(-300deg); } } @keyframes kz-smoke { 0% { transform: translateY(0) scale(1); opacity: 0.6; } 100% { transform: translateY(-22px) scale(1.5); opacity: 0; } } .kz-shake { animation: kz-shake 0.18s linear infinite; transform-box: fill-box; transform-origin: center; } .kz-spin { animation: kz-spin 1.1s linear infinite; transform-box: fill-box; transform-origin: center; } .kz-alarm { animation: kz-alarm 0.6s ease-in-out infinite; transform-box: fill-box; } .kz-fire1 { animation: kz-fire1 0.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; } .kz-fire2 { animation: kz-fire2 0.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center bottom; } .kz-fire3 { animation: kz-fire3 0.6s ease-in-out 0.1s infinite; transform-box: fill-box; transform-origin: center bottom; } .kz-sweat { animation: kz-sweat 1.8s ease-in-out infinite; transform-box: fill-box; } .kz-sweat2 { animation: kz-sweat 1.8s ease-in-out 0.6s infinite; transform-box: fill-box; } .kz-screw { animation: kz-screw 1.2s ease-out infinite; transform-box: fill-box; transform-origin: center; } .kz-screw2 { animation: kz-screw2 1.5s ease-out 0.3s infinite; transform-box: fill-box; transform-origin: center; } .kz-smoke { animation: kz-smoke 1.4s ease-out infinite; transform-box: fill-box; } .kz-smoke2 { animation: kz-smoke 1.4s ease-out 0.5s infinite; transform-box: fill-box; } .kz-smoke3 { animation: kz-smoke 1.4s ease-out 0.9s infinite; transform-box: fill-box; } </style> </defs> <rect width="220" height="240" rx="20" fill="#FEF3F2" /> <circle cx="100" cy="28" r="8" fill="#FDA29B" opacity="0.5" class="kz-smoke" clip-path="url(#kz-500-clip)" /> <circle cx="118" cy="22" r="6" fill="#FDA29B" opacity="0.4" class="kz-smoke2" clip-path="url(#kz-500-clip)" /> <circle cx="134" cy="26" r="7" fill="#FDA29B" opacity="0.45" class="kz-smoke3" clip-path="url(#kz-500-clip)" /> <g class="kz-shake"> <rect x="44" y="38" width="132" height="142" rx="10" fill="#F04438" /> <rect x="44" y="38" width="132" height="16" rx="10" fill="#F97066" /> <rect x="44" y="164" width="132" height="16" rx="5" fill="#D92D20" /> <rect x="54" y="52" width="112" height="40" rx="6" fill="#F97066" /> <rect x="54" y="52" width="112" height="12" rx="6" fill="#FDA29B" opacity="0.4" /> <circle cx="82" cy="74" r="11" fill="#FEF3F2" /> <circle cx="114" cy="74" r="11" fill="#FEF3F2" /> <circle cx="80" cy="71" r="5" fill="#D92D20" /> <circle cx="112" cy="71" r="5" fill="#D92D20" /> <circle cx="78" cy="69" r="1.5" fill="white" /> <circle cx="110" cy="69" r="1.5" fill="white" /> <line x1="74" y1="61" x2="89" y2="65" stroke="#D92D20" stroke-width="2.5" stroke-linecap="round" /> <line x1="120" y1="61" x2="105" y2="65" stroke="#D92D20" stroke-width="2.5" stroke-linecap="round" /> <path d="M126 80 Q133 88 140 80" fill="none" stroke="#FEF3F2" stroke-width="2" stroke-linecap="round" /> <rect x="129" y="80" width="4" height="5" rx="1" fill="#FEF3F2" /> <rect x="135" y="80" width="4" height="5" rx="1" fill="#FEF3F2" /> <rect x="54" y="98" width="112" height="38" rx="6" fill="#F97066" /> <rect x="54" y="98" width="112" height="12" rx="6" fill="#FDA29B" opacity="0.4" /> <circle cx="76" cy="117" r="13" fill="#D92D20" /> <circle cx="76" cy="117" r="9" fill="#F04438" /> <g class="kz-spin"> <ellipse cx="76" cy="110" rx="3" ry="7" fill="#FEF3F2" opacity="0.85" /> <ellipse cx="76" cy="110" rx="3" ry="7" fill="#FEF3F2" opacity="0.85" transform="rotate(60 76 117)" /> <ellipse cx="76" cy="110" rx="3" ry="7" fill="#FEF3F2" opacity="0.85" transform="rotate(120 76 117)" /> <ellipse cx="76" cy="110" rx="3" ry="7" fill="#FEF3F2" opacity="0.85" transform="rotate(180 76 117)" /> <ellipse cx="76" cy="110" rx="3" ry="7" fill="#FEF3F2" opacity="0.85" transform="rotate(240 76 117)" /> <ellipse cx="76" cy="110" rx="3" ry="7" fill="#FEF3F2" opacity="0.85" transform="rotate(300 76 117)" /> <circle cx="76" cy="117" r="3" fill="#D92D20" /> </g> <rect x="98" y="104" width="60" height="6" rx="3" fill="#FEF3F2" opacity="0.35" /> <rect x="98" y="114" width="42" height="6" rx="3" fill="#FEF3F2" opacity="0.22" /> <rect x="98" y="124" width="52" height="6" rx="3" fill="#FEF3F2" opacity="0.28" /> <rect x="54" y="142" width="112" height="38" rx="6" fill="#F97066" /> <rect x="54" y="142" width="112" height="12" rx="6" fill="#FDA29B" opacity="0.4" /> <ellipse cx="76" cy="159" rx="11" ry="8" fill="#D92D20" class="kz-alarm" /> <ellipse cx="76" cy="157" rx="7" ry="4" fill="#F97066" class="kz-alarm" /> <circle cx="76" cy="159" r="14" fill="none" stroke="#F04438" stroke-width="2.5" opacity="0.3" class="kz-alarm" /> <circle cx="100" cy="156" r="4" fill="#FEF3F2" opacity="0.5" /> <circle cx="112" cy="156" r="4" fill="#FEF3F2" opacity="0.3" class="kz-alarm" /> <rect x="122" y="152" width="36" height="6" rx="3" fill="#FEF3F2" opacity="0.22" /> <rect x="122" y="162" width="26" height="6" rx="3" fill="#FEF3F2" opacity="0.16" /> <line x1="84" y1="180" x2="76" y2="200" stroke="#D92D20" stroke-width="8" stroke-linecap="round" /> <line x1="110" y1="180" x2="110" y2="202" stroke="#D92D20" stroke-width="8" stroke-linecap="round" /> <line x1="136" y1="180" x2="144" y2="200" stroke="#D92D20" stroke-width="8" stroke-linecap="round" /> <ellipse cx="73" cy="203" rx="11" ry="6" fill="#7C3AED" /> <ellipse cx="110" cy="205" rx="11" ry="6" fill="#7C3AED" /> <ellipse cx="147" cy="203" rx="11" ry="6" fill="#7C3AED" /> </g> <g clip-path="url(#kz-500-clip)"> <g class="kz-fire1"> <path d="M46 176 Q34 158 42 142 Q48 154 54 144 Q60 130 54 118 Q68 134 66 152 Q72 138 70 126 Q82 146 78 164 Q84 150 82 138 Q94 156 90 174 Q92 184 86 190 Q68 200 50 190 Q42 184 46 176Z" fill="#F04438" /> </g> <g class="kz-fire2"> <path d="M52 174 Q44 160 50 148 Q54 158 58 148 Q62 138 60 128 Q70 142 68 156 Q74 144 72 134 Q80 150 76 166 Q80 176 74 182 Q62 190 52 182 Q48 178 52 174Z" fill="#F97066" /> </g> <g class="kz-fire3"> <path d="M58 172 Q54 162 58 152 Q62 160 64 152 Q68 144 66 136 Q74 148 72 160 Q76 152 76 144 Q82 156 80 166 Q82 174 76 178 Q66 184 58 178 Q56 174 58 172Z" fill="#FEC84B" /> </g> </g> <g class="kz-screw"> <rect x="172" y="68" width="7" height="7" rx="2" fill="#D92D20" /> <line x1="175" y1="66" x2="175" y2="77" stroke="#F97066" stroke-width="1.5" /> <line x1="171" y1="71" x2="181" y2="71" stroke="#F97066" stroke-width="1.5" /> </g> <g class="kz-screw2"> <rect x="40" y="98" width="7" height="7" rx="2" fill="#D92D20" /> <line x1="43" y1="96" x2="43" y2="107" stroke="#F97066" stroke-width="1.5" /> <line x1="39" y1="101" x2="49" y2="101" stroke="#F97066" stroke-width="1.5" /> </g> <g class="kz-sweat"> <ellipse cx="184" cy="52" rx="4" ry="7" fill="#93C5FD" /> <ellipse cx="184" cy="47" rx="4" ry="3" fill="#BFDBFE" /> </g> <g class="kz-sweat2"> <ellipse cx="32" cy="64" rx="4" ry="7" fill="#93C5FD" /> <ellipse cx="32" cy="59" rx="4" ry="3" fill="#BFDBFE" /> </g> <rect x="70" y="210" width="80" height="22" rx="11" fill="#F04438" /> <text x="110" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#FFFFFF" font-family="Inter, sans-serif">500</text> </svg>';
+
+function more(id) {
+  var open = !!S.open[id];
+  return '<div class="more-row"><button type="button" class="lnk" data-more="' + id + '" aria-expanded="' + open + '">' + (open ? 'View less' : 'View more') + ic('i-down') + '</button></div>' +
+    (open ? '<div class="details">' + details().map(function (d) { return '<div><div class="lb">' + d[0] + '</div><div class="vl">' + d[1] + '</div></div>'; }).join('') + '</div>' : '');
+}
+
+function render() {
+  document.body.classList.toggle('partner', S.portal === 'partner');
+  var k = S.kind, isPage = k === '404' || k === '500';
+  document.getElementById('svcctl').hidden = !(k === 'issue' || k === 'maint');
+  document.getElementById('stage').classList.toggle('page-mode', isPage);
+  document.getElementById('optA').hidden = isPage;
+  var ep = document.getElementById('epage'); ep.hidden = !isPage;
+  if (k === '404') { ep.innerHTML = SVG404 + '<h3>Oops. Wrong Key.</h3><p>The page you\'re looking for has moved, vanished, or possibly never existed. Either way - this key is definitely not opening that lock.</p>' + more('P') + '<button type="button" class="btn primary">Go to Home</button><button type="button" class="plink" data-report="1">Report Issue</button>'; return; }
+  if (k === '500') { ep.innerHTML = SVG500 + '<h3>Something Went Wrong.</h3><p>Our servers hit an unexpected snag. This isn\'t your fault - we\'re already on it. Try again in a moment or head back home.</p>' + more('P') + '<button type="button" class="btn primary">Retry</button><button type="button" class="plink">Go to Home</button><button type="button" class="plink" data-report="1">Report Issue</button>'; return; }
+  if (k === 'expired' || k === 'invalid') {
+    var exp = k === 'expired';
+    document.getElementById('optA').innerHTML =
+      '<div class="center-body" style="padding-top:40px"><div class="badge err">' + ic(exp ? 'i-lock' : 'i-key') + '</div>' +
+      '<h3 class="t-err">' + (exp ? 'Your Session Has Expired' : 'Session Invalid') + '</h3><p class="msg">' + (exp ? 'Your session is no longer valid. Please sign in again to continue.' : 'Your session is no longer valid. Please sign in again.') + '</p></div>' +
+      '<div class="m-foot center"><button type="button" class="btn primary">Sign In Again</button></div>';
+    return;
+  }
+  if (k === '400') {
+    document.getElementById('optA').innerHTML =
+      '<div style="display:flex;justify-content:flex-end;padding:16px 16px 0"><button type="button" class="x" aria-label="Close">' + ic('i-x') + '</button></div>' +
+      '<div class="center-body"><div class="badge err">' + ic('i-error') + '</div>' +
+      '<h3 class="t-err">Invalid Request</h3><p class="msg">Invalid request. Please check the details and try again.</p>' + more('A') + '</div>' +
+      '<div class="m-foot center"><button type="button" class="btn primary">Try Again</button><button type="button" class="btn secondary" data-report="1">Report Issue</button><button type="button" class="btn ghost">Go to Home</button></div>';
+    return;
+  }
+  var issue = k === 'issue', msg = esc(message());
+
+  // A: DS ErrorModal as is
+  document.getElementById('optA').innerHTML =
+    '<div style="display:flex;justify-content:flex-end;padding:16px 16px 0"><button type="button" class="x" aria-label="Close">' + ic('i-x') + '</button></div>' +
+    '<div class="center-body"><div class="badge err">' + ic(issue ? 'i-cloud' : 'i-cog') + '</div>' +
+    '<h3 class="t-err">' + title() + '</h3><p class="msg">' + msg + '</p>' + more('A') + '</div>' +
+    '<div class="m-foot center"><button type="button" class="btn primary">Retry</button>' + (issue ? '<button type="button" class="btn secondary" data-report="1">Report Issue</button>' : '') + '<button type="button" class="btn ghost">Go to Home</button></div>';
+
+}
+
+var sel = document.getElementById('svc');
+sel.innerHTML = SERVICES.map(function (s, i) { return '<option value="' + i + '">' + esc(s[1]) + '</option>'; }).join('');
+sel.onchange = function () { S.svc = +sel.value; render(); };
+['portal', 'kind'].forEach(function (k) {
+  document.getElementById(k).addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    S[k] = b.dataset.v;
+    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    render();
+  });
+});
+var toastTimer = null;
+function showToast(title) {
+  var t = document.getElementById('toast');
+  t.innerHTML = '<div class="toast" role="status" aria-live="polite"><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 10v11H3V10h4zM7 10l4-8a3 3 0 0 1 3 3v4h6a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 18.6 21H7"/></svg></span><div class="box"><span class="tt">' + esc(title) + '</span><div class="prog"><div></div></div></div></div>';
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.innerHTML = ''; }, 4000);
+}
+document.addEventListener('click', function (e) {
+  if (e.target.closest('[data-report]')) { showToast("Thanks. We've let our team know."); return; }
+  var b = e.target.closest('[data-more]'); if (!b) return;
+  S.open[b.dataset.more] = !S.open[b.dataset.more]; render();
+});
+render();
+</script>
+</body>
+</html>
