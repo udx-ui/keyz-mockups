@@ -227,8 +227,17 @@ const SOURCES = {
 </script>
 <script>
 var S = { view: 'home', chip: 'all', topic: null, sub: 'all', source: null, search: '', filtersOpen: false,
-  fFormats: {}, fSource: 'all', fLang: 'all', bm: {}, dismissed: {}, modal: null, leave: null, toast: null, y: 120 };
+  fFormats: {}, fSource: 'all', fSub: 'all', bm: {}, dismissed: {}, modal: null, leave: null, toast: null, y: 120 };
 var toastTimer = null, UID = 0, H = {};
+/* Open an outside link. Prototype tools such as Justinmind show this page inside a frame that can block new tabs,
+   so try a new tab first, then the top window, then this frame. */
+function openExt(url) {
+  var w = null;
+  try { w = window.open(url, '_blank'); } catch (x) {}
+  if (w) { try { w.opener = null; } catch (x) {} return; }
+  try { window.top.location.href = url; return; } catch (x) {}
+  window.location.href = url;
+}
 function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function set(p) { for (var k in p) S[k] = p[k]; render(); }
 function fn(f) { var id = 'h' + (++UID); H[id] = f; return id; }
@@ -250,7 +259,7 @@ function passes(it) {
   var fsel = Object.keys(S.fFormats).filter(function (k) { return S.fFormats[k]; });
   if (fsel.length && fsel.indexOf(it.format) < 0) return false;
   if (S.fSource !== 'all' && (it.source || 'Keyz') !== S.fSource) return false;
-  if (S.fLang !== 'all' && (it.lang || 'en') !== S.fLang) return false;
+  if (S.fSub !== 'all' && (it.topic + '|' + it.sub) !== S.fSub) return false;
   return true;
 }
 function leaveFor(info) { return function (el) { info.copied = false; set({ leave: info, y: yOf(el) }); }; }
@@ -299,22 +308,29 @@ function goHome() { set({ view: 'home', topic: null, source: null, sub: 'all' })
 function homeView() {
   var bmCount = Object.keys(S.bm).length, isAll = S.chip === 'all', isBm = S.chip === 'bookmarks';
   var fsel = Object.keys(S.fFormats).filter(function (k) { return S.fFormats[k]; });
-  var active = fsel.length + (S.fSource !== 'all' ? 1 : 0) + (S.fLang !== 'all' ? 1 : 0);
+  var active = fsel.length + (S.fSource !== 'all' ? 1 : 0) + (S.fSub !== 'all' ? 1 : 0);
   var narrowing = active > 0 || !!S.search.trim();
   var h = crumbs() + '<h1>Learn</h1><p class="sub">Videos, articles, and guides to help you get mortgage ready. Some are ours, some come from trusted sources, and we always say which.</p>';
   h += '<div class="search"><input id="q" aria-label="Search the library" placeholder="Search articles, videos and guides" value="' + esc(S.search) + '">' + svg('i-search', 'icon mag') +
     (S.search ? '<button type="button" class="clear" aria-label="Clear search" data-h="' + fn(function () { set({ search: '' }); }) + '"><svg><use href="#i-x"/></svg></button>' : '') + '</div>';
-  var chips = [['all', 'All']].concat(TOPICS).map(function (t) { return chip(t[1], S.chip === t[0], fn(function () { set({ chip: t[0] }); })); }).join('') +
+  var chips = [['all', 'All']].concat(TOPICS).map(function (t) { return chip(t[1], S.chip === t[0], fn(function () { set({ chip: t[0], fSub: 'all' }); })); }).join('') +
     chip('My Bookmarks', isBm, fn(function () { set({ chip: 'bookmarks' }); }), bmCount);
   h += '<div class="toolbar">' + chips + '<span class="grow"></span><button type="button" class="btn-outline sm" aria-expanded="' + S.filtersOpen + '" data-h="' + fn(function () { set({ filtersOpen: !S.filtersOpen }); }) + '">' + svg('i-filter') + 'Filters' + (active ? '<span class="cnt">' + active + '</span>' : '') + '</button></div>';
   if (S.filtersOpen) {
     var fchips = FORMATS.map(function (f) { return chip(f[1], !!S.fFormats[f[0]], fn(function () { S.fFormats[f[0]] = !S.fFormats[f[0]]; render(); })); }).join('');
     var opts = '<option value="all">All sources</option>' + ['Keyz'].concat(Object.keys(SOURCES)).map(function (n) { return '<option value="' + esc(n) + '"' + (S.fSource === n ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('');
-    var langs = [['all', 'All'], ['en', 'English'], ['es', 'Español']].map(function (l) { return '<button type="button" aria-pressed="' + (S.fLang === l[0]) + '" data-h="' + fn(function () { set({ fLang: l[0] }); }) + '">' + l[1] + '</button>'; }).join('');
+    var subOpt = function (t) {
+      var seen = [];
+      LIB.forEach(function (x) { if (x.topic === t && x.sub && seen.indexOf(x.sub) < 0) seen.push(x.sub); });
+      return seen.map(function (x) { var v = t + '|' + x; return '<option value="' + esc(v) + '"' + (S.fSub === v ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join('');
+    };
+    var subs = '<option value="all">All sub-categories</option>' + (S.chip === 'all'
+      ? TOPICS.map(function (t) { return '<optgroup label="' + esc(t[1]) + '">' + subOpt(t[0]) + '</optgroup>'; }).join('')
+      : subOpt(S.chip));
     h += '<div class="filters"><div class="fgroup" role="group" aria-label="Format"><span class="lbl">Format</span><div class="row">' + fchips + '</div></div>' +
       '<label class="fgroup"><span class="lbl">Source</span><select id="fsrc">' + opts + '</select></label>' +
-      '<div class="fgroup" role="group" aria-label="Language"><span class="lbl">Language</span><div class="seg">' + langs + '</div></div>' +
-      '<div class="end"><button type="button" class="lnk" data-h="' + fn(function () { set({ fFormats: {}, fSource: 'all', fLang: 'all' }); }) + '">Clear all</button></div></div>';
+      '<label class="fgroup"><span class="lbl">Sub-category</span><select id="fsub">' + subs + '</select></label>' +
+      '<div class="end"><button type="button" class="lnk" data-h="' + fn(function () { set({ fFormats: {}, fSource: 'all', fSub: 'all' }); }) + '">Clear all</button></div></div>';
   }
   var sections = isBm ? [] : TOPICS.filter(function (t) { return isAll || S.chip === t[0]; }).map(function (t) {
     return { t: t, items: LIB.filter(function (i) { return i.topic === t[0] && passes(i); }) };
@@ -378,7 +394,7 @@ function layer() {
       '<p class="body"><b>' + esc(l.title) + '</b> is on ' + esc(l.domain) + '. Keyz doesn\'t run that site, so it opens outside your portal.</p>' +
       '<label class="fl" for="kz-leave-url">Link</label><input id="kz-leave-url" class="ro" type="text" readonly value="' + esc(l.url) + '">' +
       (l.copied ? '<p class="copied" role="status">Link copied. Paste it into a new browser tab.</p>' : '') +
-      '<div class="actions"><a class="btn-primary" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" data-h="' + fn(function () { setTimeout(close, 0); return true; }) + '">Open ' + esc(l.domain) + ' ' + svg('i-out') + '</a>' +
+      '<div class="actions"><a class="btn-primary" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer" data-h="' + fn(function () { openExt(l.url); setTimeout(close, 0); }) + '">Open ' + esc(l.domain) + ' ' + svg('i-out') + '</a>' +
       '<button type="button" class="btn-outline" data-h="' + fn(copyLink) + '">Copy Link</button><button type="button" class="btn-text" data-h="' + fn(close) + '">Cancel</button></div></div></div>';
   }
   if (S.toast) {
@@ -404,6 +420,7 @@ function render() {
   var q = document.getElementById('q');
   if (q) { q.oninput = function () { S.search = q.value; render(); }; if (focusQ) { q.focus(); q.setSelectionRange(caret, caret); } }
   var fs = document.getElementById('fsrc'); if (fs) fs.onchange = function () { set({ fSource: fs.value }); };
+  var fb = document.getElementById('fsub'); if (fb) fb.onchange = function () { set({ fSub: fb.value }); };
 }
 document.addEventListener('click', function (e) {
   var el = e.target.closest('[data-h]'); if (!el) return;
