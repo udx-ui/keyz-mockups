@@ -752,9 +752,12 @@
       <aside class="demo chat-demo" aria-label="Prototype controls">
         <div class="demo-h">Prototype: Messages concept</div>
         <div class="resp-demo-opts">
-          <button type="button" class="opt" data-phase="1" aria-pressed="true">Phase 1: Chat + Reply</button>
-          <button type="button" class="opt" data-phase="2" aria-pressed="false">Phase 2: Cards</button>
-          <button type="button" class="opt" data-phase="3" aria-pressed="false">Phase 3: Add People</button>
+          <button type="button" class="opt" data-phase="2" aria-pressed="true">Phase 1</button>
+          <button type="button" class="opt" data-phase="3" aria-pressed="false">Phase 2: Add People</button>
+        </div>
+        <div class="resp-demo-opts" style="margin-top:8px">
+          <button type="button" class="opt" data-view="first" aria-pressed="false">First Message</button>
+          <button type="button" class="opt" data-view="few" aria-pressed="true">After a Few Messages</button>
         </div>
       </aside>
       <div class="card resp-card" id="chat">
@@ -895,7 +898,6 @@
       <div class="modal-head"><h2 id="ch-add-title">Add People</h2>
         <button class="modal-x" type="button" id="ch-add-x" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
       <div id="ch-add-list"></div>
-      <label class="ch-opt"><input type="checkbox" id="ch-add-history" checked> Show earlier messages to the people you add</label>
       <p class="hint" id="ch-add-hint" hidden></p>
       <div class="modal-actions"><button class="btn-primary" type="button" id="ch-add-ok">Add</button><button class="btn-cancel" type="button" id="ch-add-cancel">Cancel</button></div>
     </div>
@@ -1232,7 +1234,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
   })();
   // Responses as one conversation (messages concept): this case's client and you, oldest to newest.
-  // Reply on any message quotes it. Needs Reply: the client wrote last and nobody on your side has written after.
+  // Reply on any message quotes it. Needs Reply: only on the client's first question, until someone on your side answers.
   // Phase 2 adds cards (Loan Options, Documents Requested) and status lines; Phase 3 adds Add People.
   (function () {
     var root = document.getElementById('chat');
@@ -1249,8 +1251,8 @@
     var DOCS = '<div class="ch-card"><div class="ch-card-h">Documents Requested<span class="badge-ok">1 of 2 uploaded</span></div>' +
       '<div class="ch-doc"><svg class="icon"><use href="#i-document"/></svg><span class="nm">Two most recent pay stubs</span><span class="badge-ok">Uploaded</span></div>' +
       '<div class="ch-doc"><svg class="icon"><use href="#i-document"/></svg><span class="nm">Last two months of bank statements</span><span class="badge-warn">Waiting</span></div></div>';
-    function seed() {
-      return { people: [], items: [
+    function seed(view) {
+      var all = [
         { id: 'm1', day: 'Nov 2, 2026', kind: 'client', at: '10:14 AM', text: '<p>Hi, I just finished the Keyz program and I am looking at homes around $325,000. What loan options would I qualify for, and how much cash would I need at closing?</p>' },
         { id: 'm2', day: 'Nov 3, 2026', kind: 'me', at: '2:30 PM', reply: 'm1', text: '<p>Both options fit your numbers. The FHA option needs less cash at closing; the Conventional option has a lower long-term cost.</p>', card: 'loan' },
         { id: 'm3', kind: 'client', at: '6:40 PM', reply: 'm2', text: '<p>Thanks! What would the monthly payment be on the FHA option?</p>' },
@@ -1258,9 +1260,10 @@
         { id: 'm5', kind: 'me', at: '11:20 AM', text: '<p>To finish the pre-approval I need two things from you.</p>', card: 'docs' },
         { id: 'e1', kind: 'event', phase: 2, at: '11/04/2026', text: 'Status changed to <b>Pre-Approved</b>' },
         { id: 'm6', day: 'Nov 5, 2026', kind: 'client', at: '9:02 AM', reply: 'm2', text: '<p>If I go with the FHA option, can the down payment assistance be applied toward my closing costs?</p>' }
-      ]};
+      ];
+      return { people: [], items: view === 'first' ? all.slice(0, 1) : all };
     }
-    var st = { phase: 1, c: seed(), replyTo: null, pendingCard: null };
+    var st = { phase: 2, view: 'few', c: seed('few'), replyTo: null, pendingCard: null };
     function strip(h) { var d = document.createElement('div'); d.innerHTML = h; return d.textContent; }
     function initials(n) { return n.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2); }
     function msgs() { return st.c.items.filter(function (i) { return i.kind !== 'event'; }); }
@@ -1269,7 +1272,7 @@
       if (i.kind === 'client') return { name: CLIENT, role: '' };
       var p = ADDABLE.filter(function (a) { return a.kind === i.kind; })[0]; return { name: p.name, role: p.role };
     }
-    function needsReply() { var m = msgs(), l = m[m.length - 1]; return l && (l.kind === 'client' || l.kind === 'cc'); }
+    function firstQ() { var m = msgs(), f = m.filter(function (x) { return x.kind === 'client'; })[0]; if (!f) return null; var after = m.slice(m.indexOf(f) + 1); return after.some(function (x) { return x.kind === 'me' || x.kind === 'tm'; }) ? null : f; }
 
     function renderHead() {
       var html = '<h2 class="resp-h">Messages</h2>';
@@ -1291,7 +1294,7 @@
         var a = author(i), q = i.reply && byId[i.reply], card = i.card && st.phase >= 2 ? (i.card === 'loan' ? LOAN : DOCS) : '';
         html += '<div class="ch-m ' + i.kind + '" id="ch-' + i.id + '"><span class="ch-av ' + i.kind + '">' + initials(a.name) + '</span><div class="ch-bub">' +
           '<div class="ch-meta">' + (i.kind === 'me' ? 'You' : a.name) + (a.role ? ' <span class="role">(' + a.role + ')</span>' : '') + ' &middot; ' + i.at +
-          (i === last && needsReply() ? ' <span class="badge-warn">Needs Reply</span>' : '') + '</div>' +
+          (i === firstQ() ? ' <span class="badge-warn">Needs Reply</span>' : '') + '</div>' +
           (q ? '<button type="button" class="ch-quote" data-jump="' + q.id + '"><span class="qn">' + (q.kind === 'me' ? 'You' : author(q).name) + '</span><span class="qt">' + strip(q.text) + '</span></button>' : '') +
           '<div class="ch-body">' + i.text + '</div>' + card + '</div>' +
           '<div class="ch-act"><button type="button" data-reply="' + i.id + '"><svg class="icon"><use href="#i-arrow-left"/></svg>Reply</button></div></div>';
@@ -1308,10 +1311,17 @@
     function render() { renderHead(); renderStream(); renderReplying(); }
 
     // Prototype: phases
-    document.querySelectorAll('.chat-demo .opt').forEach(function (o) {
+    document.querySelectorAll('.chat-demo [data-phase]').forEach(function (o) {
       o.addEventListener('click', function () {
-        st.phase = +o.dataset.phase; st.c = seed(); st.replyTo = null; st.pendingCard = null;
-        document.querySelectorAll('.chat-demo .opt').forEach(function (x) { x.setAttribute('aria-pressed', x === o ? 'true' : 'false'); });
+        st.phase = +o.dataset.phase; st.c = seed(st.view); st.replyTo = null; st.pendingCard = null;
+        document.querySelectorAll('.chat-demo [data-phase]').forEach(function (x) { x.setAttribute('aria-pressed', x === o ? 'true' : 'false'); });
+        render();
+      });
+    });
+    document.querySelectorAll('.chat-demo [data-view]').forEach(function (o) {
+      o.addEventListener('click', function () {
+        st.view = o.dataset.view; st.c = seed(st.view); st.replyTo = null; st.pendingCard = null;
+        document.querySelectorAll('.chat-demo [data-view]').forEach(function (x) { x.setAttribute('aria-pressed', x === o ? 'true' : 'false'); });
         render();
       });
     });
@@ -1361,7 +1371,7 @@
       var chosen = ADDABLE.filter(function (a) { return picks[a.id]; });
       if (!chosen.length) { $('ch-add-hint').textContent = 'Choose at least one person to add.'; $('ch-add-hint').hidden = false; return; }
       chosen.forEach(function (a) { st.c.people.push(a); });
-      st.c.items.push({ id: 'e' + Date.now(), kind: 'event', at: 'Today', text: 'You added <b>' + chosen.map(function (a) { return a.name + ' (' + a.role.replace(', your team', '') + ')'; }).join(', ') + '</b>' + ($('ch-add-history').checked ? '. They can see earlier messages.' : '. They see messages from now on.') });
+      st.c.items.push({ id: 'e' + Date.now(), kind: 'event', at: 'Today', text: 'You added <b>' + chosen.map(function (a) { return a.name + ' (' + a.role.replace(', your team', '') + ')'; }).join(', ') + '</b>. They can see earlier messages.' });
       if (chosen.some(function (a) { return a.id === 'hc'; })) st.c.items.push({ id: 'h' + Date.now(), kind: 'hc', at: now(), text: '<p>Hi Rhonda, Denise here. Yes, your down payment assistance can go toward closing costs. Happy to walk you through it.</p>' });
       closeAdd(); render();
     });
